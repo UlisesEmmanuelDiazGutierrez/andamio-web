@@ -7,7 +7,7 @@
 // las cifras escritas a mano en index.html (#mantenimiento, héroe, fundador, extras) se cambian aparte.
 const PRECIOS = {
   Presencia: { pagina: 5900, entrada: 1500, mes: 370 },   // 1,500 + 12 × 370 = 5,940
-  Negocio: { pagina: 14900, entrada: 3500, mes: 960 },    // 3,500 + 12 × 960 = 15,020
+  Negocio: { pagina: 12900, entrada: 3000, mes: 830 },    // 3,000 + 12 × 830 = 12,960
   Tienda: { pagina: 29900 },                              // solo de contado: 50% y 50%
 };
 const PLAZO = 12;
