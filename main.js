@@ -70,6 +70,56 @@ if (TESTIMONIOS.length) {
   document.getElementById('opiniones').hidden = false;
 }
 
+// ---- Ejemplos por paquete: los botones de cada plan filtran las demos ----
+const tplItems = [...document.querySelectorAll('.tpl[data-paquetes]')];
+const tplFiltro = document.querySelector('.tpl-filter');
+const tplTodo = document.querySelector('.tpl-all');
+function filtrarDemos(paquete) {
+  tplItems.forEach((li) => { li.hidden = paquete ? !li.dataset.paquetes.split(' ').includes(paquete) : li.classList.contains('tpl-more') && verGiros?.getAttribute('aria-expanded') !== 'true'; });
+  if (!tplFiltro) return;
+  tplFiltro.hidden = !paquete;
+  if (tplTodo) tplTodo.hidden = !!paquete || verGiros?.getAttribute('aria-expanded') === 'true';
+  if (paquete) {
+    const n = tplItems.filter((li) => !li.hidden).length;
+    tplFiltro.querySelector('span').textContent = paquete === 'Tienda'
+      ? 'Ejemplo para Tienda: la demo de restaurante ya recibe pedidos; tu tienda suma catálogo, carrito y pago en línea.'
+      : `${n} ejemplos de giros que suelen elegir ${paquete}.`;
+  }
+}
+document.querySelectorAll('.plan-demos').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  filtrarDemos(a.dataset.filtro);
+  const destino = tplFiltro && !tplFiltro.hidden ? tplFiltro : document.getElementById('plantillas');
+  scrollTo({ top: destino.getBoundingClientRect().top + scrollY - 90, behavior: reduceMotion ? 'auto' : 'smooth' });
+  history.replaceState(null, '', '#plantillas');
+  tplItems.filter((li) => !li.hidden).forEach((li) => { li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash'); });
+  setTimeout(() => tplFiltro?.querySelector('button').focus({ preventScroll: true }), reduceMotion ? 0 : 600);
+}));
+document.getElementById('tpl-todos')?.addEventListener('click', () => {
+  if (verGiros) verGiros.setAttribute('aria-expanded', 'true');
+  filtrarDemos(null);
+  tplItems.forEach((li) => { li.hidden = false; });
+});
+
+// ---- Navegación: marca la sección en la que estás ----
+const navLinks = [...document.querySelectorAll('.nav nav a[href^="#"]')];
+const navSecciones = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const linkPrecios = document.querySelector('.nav-precios');
+if ('IntersectionObserver' in window && navSecciones.length) {
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
+      navLinks.forEach((a) => { if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'true'); });
+      if (e.target.id === 'paquetes') linkPrecios?.classList.add('seen');
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  navSecciones.forEach((sec) => io.observe(sec));
+  // Antes de la primera sección enlazada (hero, problema) no se marca nada
+  const primera = navSecciones.reduce((a, b) => (a.offsetTop < b.offsetTop ? a : b));
+  addEventListener('scroll', () => { if (scrollY + innerHeight * 0.45 < primera.offsetTop) navLinks.forEach((a) => a.removeAttribute('aria-current')); }, { passive: true });
+}
+
 // ---- Borde de la barra al hacer scroll ----
 const nav = document.querySelector('.nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
@@ -322,6 +372,7 @@ async function startScene(THREE) {
     });
 
     renderer.render(scene, camera);
+    document.documentElement.classList.add('scene-ready');
     if (visible && (!reduceMotion || t < 1)) requestAnimationFrame(tick);
     else running = false;
   }
