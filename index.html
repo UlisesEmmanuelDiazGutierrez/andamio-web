@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andamio · Páginas web para negocios en México</title>
+  <!-- MARCA: si cambias el nombre de la marca, cámbialo aquí (title y og:), en CONTACTO.marca de main.js y en MARCA de herramientas/generar_plantillas.py -->
+  <meta name="description" content="Páginas web para negocios en México, hechas por un equipo de tres personas en Guadalajara. Precios finales: desde $5,900 MXN de contado o $1,500 de entrada y 12 pagos de $370, con dominio y hosting el primer año.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Andamio">
+  <meta property="og:title" content="Andamio · Páginas web para negocios en México">
+  <meta property="og:description" content="Prueba la demo de tu giro con el nombre de tu negocio. Tu página desde $1,500 de entrada y 12 pagos de $370. Entrega desde 7 días hábiles.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#141B3D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=14">
+  <!-- Cloudflare Web Analytics (gratis, sin cookies):
+       1. Entra a dash.cloudflare.com > Analytics & Logs > Web Analytics > Add a site.
+       2. Escribe tu dominio y copia el token que te da.
+       3. Pega el token en data-cf-beacon y quita los signos de comentario de la línea de abajo.
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "PEGA_AQUI_TU_TOKEN"}'></script>
+  -->
+</head>
+<body>
+  <a class="skip" href="#paquetes">Saltar a los paquetes</a>
+
+  <header class="nav">
+    <a class="brand" href="#inicio" aria-label="Inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 16 19l11 6-11 6z" fill="#FFC93C"/><path d="M5 18 16 12l11 6-11 6z" fill="#2F4BFF"/><path d="M5 11 16 5l11 6-11 6z" fill="currentColor"/></svg>
+      <span data-fill="marca">Andamio</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#plantillas">Demos</a>
+      <a href="#paquetes">Precios</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-small" data-wa="Hola, quiero cotizar una página web." href="#contacto">Cotizar</a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Que te encuentren en Google y te escriban por WhatsApp.</h1>
+        <p class="lead">Tu página con la herramienta de tu giro (citas, cotizador o pedidos), lista desde 7 días hábiles. Precio final desde el primer día y el dominio a tu nombre.</p>
+        <div class="actions">
+          <a class="btn" href="#diag">Ver mi página de ejemplo</a>
+          <a class="btn btn-ghost" data-wa="Hola, quiero cotizar una página web." href="#contacto">Escribir por WhatsApp</a>
+        </div>
+        <ul class="facts">
+          <li><strong>7 días hábiles</strong> para entregar Presencia; 14 para Negocio</li>
+          <li><strong>Dominio, hosting y SSL</strong> incluidos el primer año</li>
+          <li><strong>Desde $370 al mes</strong>, con $1,500 de entrada</li>
+        </ul>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <canvas id="stack3d"></canvas>
+        <div class="stage-fallback">
+          <div class="mini-stack big" style="--n:4"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <p class="stage-caption">Mueve el cursor sobre las capas. Así se construye cada página: estructura, diseño, contenido y publicación.</p>
+    </section>
+
+
+    <section id="plantillas" class="templates">
+      <div class="section-head">
+        <h2>Demos interactivas por giro</h2>
+        <p>No son capturas: son páginas que funcionan. Abre la de tu giro, prueba su herramienta y, con el diagnóstico de abajo, ponle el nombre de tu negocio. Partimos de ella y la adaptamos a tu marca.</p>
+      </div>
+      <ul class="stats">
+        <li><strong data-count="3">3</strong><span>paquetes con precio final publicado</span></li>
+        <li><strong data-count="10">10</strong><span>giros con plantilla lista</span></li>
+        <li><strong data-count="7" data-suffix=" días">7 días</strong><span>hábiles para entregar Presencia</span></li>
+        <li><strong data-count="24" data-suffix=" h">24 h</strong><span>máximo para responderte, de lunes a viernes</span></li>
+      </ul>
+      <ul class="tpl-list">
+        <li class="tpl" style="--a:#0E7C7B;--b:#D5EEEA">
+          <a href="plantillas/consultorio-dental.html" target="_blank" rel="noopener">
+            <img class="tpl-photo" src="plantillas/img/mini/consultorio-dental.webp" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Consultorio dental</span>
+            <span class="tpl-what">Calculadora de meses sin intereses: el paciente ve cuánto pagará al mes antes de agendar.</span>
+            <span class="tpl-meta">Paquete sugerido: Negocio · Ejemplo: Sonrisa Clara</span>
+            <span class="tpl-go">Ver demo</span>
+          </a>
+        </li>
+        <li class="tpl" style="--a:#20432F;--b:#DCD3C0">
+          <a href="plantillas/inmobiliaria.html" target="_blank" rel="noopener">
+            <img class="tpl-photo" src="plantillas/img/mini/inmobiliaria.webp" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Inmobiliaria</span>
+            <span class="tpl-what">Filtro de venta o renta, calculadora de mensualidad y formulario para captar a quien quiere vender.</span>
+            <span class="tpl-meta">Paquete sugerido: Negocio · Ejemplo: Habita Bienes Raíces</span>
+            <span class="tpl-go">Ver demo</span>
+          </a>
+        </li>
+        <li class="tpl" style="--a:#1F2A44;--b:#E4DCCB">
+          <a href="plantillas/despacho-contable.html" target="_blank" rel="noopener">
+            <img class="tpl-photo" src="plantillas/img/mini/despacho-contable.webp" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Despacho contable o legal</span>
+            <span class="tpl-what">Diagnóstico de tres preguntas que recomienda un plan con precio y las fechas clave ante el SAT.</span>
+            <span class="tpl-meta">Paquete sugerido: Negocio · Ejemplo: Ortiz Contadores</span>
+            <span class="tpl-go">Ver demo</span>
+          </a>
+        </li>
+        <li class="tpl" style="--a:#24323D;--b:#F2D58A">
+          <a href="plantillas/constructora.html" target="_blank" rel="noopener">
+            <img class="tpl-photo" src="plantillas/img/mini/constructora.webp" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Construcción y remodelación</span>
+            <span class="tpl-what">Calculadora de obra: rango de precio y duración según tipo, metros y acabados.</span>
+            <span class="tpl-meta">Paquete sugerido: Negocio · Ejemplo: Obra Fina</span>
+            <span class="tpl-go">Ver demo</span>
+          </a>
+        </li>
+        <li class="tpl" style="--a:#9D174D;--b:#FBE1EC">
+          <a href="plantillas/academia.html" target="_blank" rel="noopener">
+            <img class="tpl-photo" src="plantillas/img/mini/academia.webp" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Escuela o academia</span>
+            <span class="tpl-what">Buscador de grupos por edad y curso, con los lugares que quedan en cada uno.</span>
+            <span class="tpl-meta">Paquete sugerido: Negocio · Ejemplo: Academia Lumen</span>
+            <span class="tpl-go">Ver demo</span>
+          </a>
+        </li>
+        <li class="tpl" style="--a:#1F6FD1;--b:#FFE9A8">
+          <a href="plantillas/veterinaria.html" target="_blank" rel="noopener">
+            <img class="tpl-photo" src="plantillas/img/mini/veterinaria.webp" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Veterinaria</span>
+            <span class="tpl-what">Bloque de urgencias con botón para llamar de inmediato y calendario de vacunas para perro y gato.</span>
+            <span class="tpl-meta">Paquete sugerido: Negocio · Ejemplo: Clínica Veterinaria Patitas</span>
+            <span class="tpl-go">Ver demo</span>
+          </a>
+        </li>
+        <li class="tpl tpl-more" style="--a:#C2410C;--b:#FFE2D1">
+          <a href="plantillas/taller-mecanico.html" target="_blank" rel="noopener">
+            <img class="tpl-photo" src="plantillas/img/mini/taller-mecanico.webp" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Taller mecánico</span>
+            <span class="tpl-what">Cotizador por servicio y tipo de auto, con garantía, antes de que el cliente llegue.</span>
+            <span class="tpl-meta">Paquete sugerido: Presencia · Ejemplo: Taller Hermanos Ruiz</span>
+            <span class="tpl-go">Ver demo</span>
+          </a>
+        </li>
+        <li class="tpl tpl-more" style="--a:#C8102E;--b:#F9D3D9">
+          <a href="plantillas/gimnasio.html" target="_blank" rel="noopener">
+            <img class="tpl-photo" src="plantillas/img/mini/gimnasio.webp" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Gimnasio</span>
+            <span class="tpl-what">Horario semanal de clases: la clase de prueba gratis se aparta con un toque.</span>
+            <span class="tpl-meta">Paquete sugerido: Presencia · Ejemplo: Fuerza Gym</span>
+            <span class="tpl-go">Ver demo</span>
+          </a>
+        </li>
+        <li class="tpl tpl-more" style="--a:#2A1E3D;--b:#F3D6DC">
+          <a href="plantillas/estetica-barberia.html" target="_blank" rel="noopener">
+            <img class="tpl-photo" src="plantillas/img/mini/estetica-barberia.webp" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Estética o barbería</span>
+            <span class="tpl-what">Reserva de servicio, persona, día y hora, sin contestar llamadas.</span>
+            <span class="tpl-meta">Paquete sugerido: Presencia · Ejemplo: Estudio Norte</span>
+            <span class="tpl-go">Ver demo</span>
+          </a>
+        </li>
+        <li class="tpl tpl-more" style="--a:#B5321F;--b:#F7D9A6">
+          <a href="plantillas/restaurante.html" target="_blank" rel="noopener">
+            <img class="tpl-photo" src="plantillas/img/mini/restaurante.webp" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Restaurante o fonda</span>
+            <span class="tpl-what">Carta con pedido en línea: el cliente elige, ve el total con envío y manda su pedido por WhatsApp.</span>
+            <span class="tpl-meta">Paquete sugerido: Presencia · Ejemplo: La Fonda de Rosa</span>
+            <span class="tpl-go">Ver demo</span>
+          </a>
+        </li>
+      </ul>
+      <p class="tpl-all" hidden><button type="button" class="btn btn-ghost" id="ver-giros" aria-expanded="false">Ver los 10 giros</button></p>
+      <form class="diag" id="diag" action="plantillas/index.html" method="get" novalidate>
+        <div class="diag-head">
+          <h3>Diagnóstico de 1 minuto</h3>
+          <p>Cuatro preguntas. Al final te decimos qué paquete te conviene, cuánto pagarías y abrimos tu demo con el nombre de tu negocio.</p>
+          <div class="diag-progress" aria-hidden="true"><i></i></div>
+          <p class="diag-count" aria-live="polite"></p>
+        </div>
+        <fieldset class="diag-step" data-step="1">
+          <legend>¿Qué tipo de negocio tienes?</legend>
+          <div class="opts opts-giro">
+            <label class="opt"><input type="radio" name="giro" value="consultorio-dental" required><span>Consultorio dental</span></label>
+            <label class="opt"><input type="radio" name="giro" value="inmobiliaria"><span>Inmobiliaria</span></label>
+            <label class="opt"><input type="radio" name="giro" value="despacho-contable"><span>Despacho contable o legal</span></label>
+            <label class="opt"><input type="radio" name="giro" value="constructora"><span>Construcción y remodelación</span></label>
+            <label class="opt"><input type="radio" name="giro" value="academia"><span>Escuela o academia</span></label>
+            <label class="opt"><input type="radio" name="giro" value="veterinaria"><span>Veterinaria</span></label>
+            <label class="opt"><input type="radio" name="giro" value="taller-mecanico"><span>Taller mecánico</span></label>
+            <label class="opt"><input type="radio" name="giro" value="gimnasio"><span>Gimnasio</span></label>
+            <label class="opt"><input type="radio" name="giro" value="estetica-barberia"><span>Estética o barbería</span></label>
+            <label class="opt"><input type="radio" name="giro" value="restaurante"><span>Restaurante o fonda</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="diag-step" data-step="2">
+          <legend>¿Qué es lo más importante que haga tu página?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="objetivo" value="encontrar" required><span>Que me encuentren y me escriban<small>WhatsApp, mapa, horarios y servicios</small></span></label>
+            <label class="opt"><input type="radio" name="objetivo" value="herramienta"><span>Recibir pedidos, citas o cotizaciones<small>La herramienta de tu giro hace el trabajo</small></span></label>
+            <label class="opt"><input type="radio" name="objetivo" value="catalogo"><span>Mostrar todo lo que vendo y salir en Google<small>Varias páginas, catálogo y SEO</small></span></label>
+            <label class="opt"><input type="radio" name="objetivo" value="vender"><span>Cobrar en línea<small>Tienda con carrito y pagos con tarjeta</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="diag-step" data-step="3">
+          <legend>¿Cómo prefieres pagar tu página?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="pago" value="mensual" required><span>A 12 meses<small>Desde $1,500 de entrada y $370 al mes</small></span></label>
+            <label class="opt"><input type="radio" name="pago" value="unico"><span>De contado<small>50% al iniciar y 50% al publicar</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="diag-step" data-step="4">
+          <legend>¿Cómo se llama tu negocio?</legend>
+          <label class="diag-name"><span>Nombre del negocio</span><input name="negocio" maxlength="50" autocomplete="organization" placeholder="Ej. Tacos Don Beto"></label>
+          <fieldset class="diag-tema">
+            <legend>Elige los colores de tu demo <small>(opcional)</small></legend>
+            <div class="opts opts-tema">
+              <label class="opt opt-tema"><input type="radio" name="tema" value="" checked><span><i class="sw sw-orig" aria-hidden="true"></i>Como la demo</span></label>
+              <label class="opt opt-tema"><input type="radio" name="tema" value="sobrio"><span><i class="sw" style="--s1:#1F2A44;--s2:#E3E6EC" aria-hidden="true"></i>Sobrio</span></label>
+              <label class="opt opt-tema"><input type="radio" name="tema" value="calido"><span><i class="sw" style="--s1:#B4471F;--s2:#F6DDB0" aria-hidden="true"></i>Cálido</span></label>
+              <label class="opt opt-tema"><input type="radio" name="tema" value="fresco"><span><i class="sw" style="--s1:#0F7B6C;--s2:#CDEFE6" aria-hidden="true"></i>Fresco</span></label>
+              <label class="opt opt-tema"><input type="radio" name="tema" value="moderno"><span><i class="sw" style="--s1:#5B3FE0;--s2:#FFD8C2" aria-hidden="true"></i>Moderno</span></label>
+            </div>
+          </fieldset>
+        </fieldset>
+        <p class="diag-error" role="alert"></p>
+        <div class="diag-nav">
+          <button type="button" class="btn btn-ghost" data-diag="atras">Atrás</button>
+          <button type="submit" class="btn" data-diag="siguiente">Ver mi demo</button>
+        </div>
+        <div class="diag-result" tabindex="-1" hidden></div>
+      </form>
+      <noscript>
+        <p class="diag-noscript">¿No se abre el diagnóstico? Escríbenos directo y te decimos qué paquete te conviene:
+          <a href="https://wa.me/5213326155116?text=Hola%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web.">WhatsApp</a> o
+          <a href="mailto:emmanuel.udiaz@gmail.com?subject=Cotizaci%C3%B3n%20de%20p%C3%A1gina%20web">correo</a>.</p>
+      </noscript>
+    </section>
+
+    <section id="costo" class="loss">
+      <div class="section-head">
+        <h2>¿Cuánto te cuesta no aparecer?</h2>
+        <p>Haz la cuenta con tus números. No se guardan ni se envían: el cálculo se hace en tu navegador.</p>
+      </div>
+      <form class="loss-calc" id="calc-perdida" novalidate>
+        <div class="loss-fields">
+          <label class="loss-field"><span>¿Cuánto te deja, en promedio, un cliente nuevo?</span>
+            <span class="loss-input"><span aria-hidden="true">$</span><input type="number" name="ticket" inputmode="numeric" min="0" step="50" value="1000" aria-describedby="ayuda-ticket"></span>
+            <small id="ayuda-ticket">Lo que gana tu negocio con su primera compra, consulta o servicio.</small></label>
+          <label class="loss-field"><span>¿Cuántas personas al mes te buscan y no te encuentran?</span>
+            <span class="loss-input"><input type="number" name="clientes" inputmode="numeric" min="0" max="200" step="1" value="2" aria-describedby="ayuda-clientes"></span>
+            <small id="ayuda-clientes">Si no sabes, deja 2: es una cuenta conservadora.</small></label>
+        </div>
+        <output class="loss-out" name="resultado" for="calc-perdida" aria-live="polite">
+          <span class="loss-big"><strong data-perdida>$24,000</strong> al año</span>
+          <span class="loss-what">Es lo que se va con quien sí aparece cuando te buscan.</span>
+          <span class="loss-pay" data-recupera>Presencia cuesta $5,900 de contado, con el primer año de dominio y hosting: con 6 clientes nuevos en todo el año, ya se pagó.</span>
+        </output>
+      </form>
+      <p class="loss-note">Es un cálculo de ejemplo con tus propios números, no una promesa de resultados.</p>
+      <p class="loss-cta"><a class="btn" href="#diag">Ver mi página de ejemplo</a></p>
+    </section>
+
+    <section id="paquetes" class="pricing">
+      <div class="section-head">
+        <h2>¿Cuánto cuesta tu página?</h2>
+        <p>Tres paquetes con precio publicado. Pagas tu página de contado o a 12 meses, y el primer año de dominio, hosting y SSL ya va incluido. El mantenimiento es opcional. Son precios finales en pesos: no se suma nada más.</p>
+      </div>
+
+      <div class="pay-switches" hidden>
+        <fieldset class="seg">
+          <legend>¿Cómo quieres pagar tu página?</legend>
+          <div class="seg-track">
+            <input type="radio" id="vp-m" name="ver-pago" value="mensual" checked><label for="vp-m">A 12 meses</label>
+            <input type="radio" id="vp-u" name="ver-pago" value="unico"><label for="vp-u">De contado</label>
+          </div>
+        </fieldset>
+        <p class="pay-note" aria-live="polite"></p>
+      </div>
+
+      <div class="all-include">
+        <h3>Todos los paquetes incluyen</h3>
+        <ul>
+          <li>Diseño hecho para celular</li>
+          <li>Botón de WhatsApp y formulario</li>
+          <li>Dominio .com o .com.mx, hosting y SSL el primer año</li>
+          <li>Dominio y archivos a tu nombre</li>
+          <li>Textos escritos contigo a partir de la primera llamada</li>
+          <li>Contrato por escrito</li>
+        </ul>
+      </div>
+
+      <div class="plans">
+        <article data-paquete="Presencia" class="plan" data-tilt>
+          <div class="mini-stack" style="--n:1"><i></i></div>
+          <h3>Presencia</h3>
+          <p class="plan-for">Para que te encuentren y te escriban.</p>
+          <p class="plan-ideal">Ideal para fondas, talleres, estéticas y gimnasios.</p>
+          <div class="price-box">
+            <p class="price"><span class="cur">$</span>5,900 <span class="unit">de contado</span></p>
+            <p class="price-alt">o $1,500 de entrada y 12 pagos de $370 (total $5,940)</p>
+          </div>
+          <ul>
+            <li>Una página con hasta 5 secciones</li>
+            <li>La herramienta de tu giro, que te manda cada solicitud por WhatsApp</li>
+            <li>Mapa, horarios y formulario</li>
+            <li>1 ronda de cambios</li>
+          </ul>
+          <p class="plan-time">Entrega en 7 días hábiles</p>
+          <p class="plan-excl">No incluye: fotos profesionales ni redacción de más de 5 secciones.</p>
+          <a class="btn btn-ghost" data-wa="Hola, me interesa el paquete Presencia." href="#contacto">Quiero Presencia</a>
+        </article>
+
+        <article data-paquete="Negocio" class="plan plan-featured" data-tilt>
+          <p class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="currentColor"/></svg>Recomendado para negocios locales</p>
+          <div class="mini-stack" style="--n:3"><i></i><i></i><i></i></div>
+          <h3>Negocio</h3>
+          <p class="plan-for">Para mostrar todo lo que vendes y que Google te encuentre.</p>
+          <p class="plan-ideal">Ideal para consultorios, despachos, inmobiliarias, escuelas y constructoras.</p>
+          <div class="price-box">
+            <p class="price"><span class="cur">$</span>14,900 <span class="unit">de contado</span></p>
+            <p class="price-alt">o $3,500 de entrada y 12 pagos de $960 (total $15,020)</p>
+          </div>
+          <ul>
+            <li class="plan-base">Todo lo de Presencia, más:</li>
+            <li>Hasta 8 páginas: inicio, servicios, nosotros, contacto y más</li>
+            <li>Blog o galería que tú puedes actualizar</li>
+            <li>Alta y optimización de tu ficha de Google Business (Google Maps)</li>
+            <li>SEO básico y estadísticas de visitas con Cloudflare Web Analytics</li>
+            <li>2 rondas de cambios y capacitación de 1 hora</li>
+          </ul>
+          <p class="plan-time">Entrega en 14 días hábiles</p>
+          <p class="plan-excl">No incluye: tienda en línea ni sesión de fotos.</p>
+          <a class="btn" data-wa="Hola, me interesa el paquete Negocio." href="#contacto">Quiero Negocio</a>
+        </article>
+
+        <article data-paquete="Tienda" class="plan" data-tilt>
+          <div class="mini-stack" style="--n:5"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Tienda</h3>
+          <p class="plan-for">Para vender y cobrar en línea las 24 horas.</p>
+          <p class="plan-ideal">Ideal si vendes productos con envío.</p>
+          <div class="price-box">
+            <p class="price"><span class="cur">$</span>29,900 <span class="unit">de contado</span></p>
+            <p class="price-alt">50% al empezar y 50% al publicar</p>
+          </div>
+          <ul>
+            <li class="plan-base">Todo lo de Negocio, más:</li>
+            <li>Tienda en línea con catálogo y carrito</li>
+            <li>Cobros con tarjeta y OXXO: configuramos Mercado Pago o Stripe a tu nombre</li>
+            <li>Panel para productos, precios e inventario, con hasta 30 productos cargados por nosotros</li>
+            <li>Envíos configurados y correos automáticos de pedido</li>
+            <li>3 rondas de cambios</li>
+          </ul>
+          <p class="plan-time">Entrega en 21 a 30 días hábiles</p>
+          <p class="plan-excl">No incluye: la comisión por venta (~3.5%), que Mercado Pago o Stripe te cobra directamente, ni carga de más de 30 productos ($30 por producto extra).</p>
+          <a class="btn btn-ghost" data-wa="Hola, me interesa el paquete Tienda." href="#contacto">Quiero Tienda</a>
+        </article>
+      </div>
+
+      <!-- A la medida y extras. Cifras escritas a mano: si cambian, actualiza también terminos.html y CONTRATO_BASE.md. -->
+      <div class="extras">
+        <p><strong>¿Necesitas algo más grande?</strong> Sistemas con usuarios, reservas con calendario o integraciones: <strong>a la medida, desde $45,000</strong>, pagado por avances.</p>
+        <ul class="extras-list">
+          <li>Página extra <span>$1,500</span></li>
+          <li>Hora de cambios <span>$450</span></li>
+          <li>Producto extra en Tienda <span>$30</span></li>
+        </ul>
+      </div>
+
+      <!-- Mantenimiento. Cifras escritas a mano: si cambian MANTENIMIENTO u HORA_CAMBIOS en ventas.js, cámbialas aquí también. -->
+      <div class="maint" id="mantenimiento">
+        <div class="maint-head">
+          <h3>Mantenimiento opcional</h3>
+          <p>El primer año de dominio, hosting y SSL ya viene con tu paquete. El mantenimiento es para quien quiere que alguien cuide su página y le haga cambios. Se paga mes a mes y lo puedes contratar cuando quieras.</p>
+        </div>
+        <div class="maint-scroll">
+          <table class="maint-table">
+            <thead><tr><th scope="col"><span class="sr-only">Qué incluye</span></th><th scope="col">Básico <span>$290 al mes</span></th><th scope="col">Completo <span>$790 al mes</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Dominio, hosting y SSL desde el segundo año</th><td class="si">Incluido</td><td class="si">Incluido</td></tr>
+              <tr><th scope="row">Respaldos y ajustes técnicos</th><td class="si">Incluido</td><td class="si">Incluido</td></tr>
+              <tr class="maint-diff"><th scope="row">Cambios de textos, fotos, precios u horarios</th><td>$450 por hora</td><td>1 hora al mes incluida (no se acumula)</td></tr>
+              <tr><th scope="row">Te conviene si</th><td>Tu información casi no cambia</td><td>Cambias algo casi cada mes: menú, promociones, propiedades u horarios</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="maint-note">Sin mantenimiento también puedes pedirnos cambios a $450 por hora. Desde el segundo año, si no quieres el Básico, te entregamos los archivos y tu dominio para que alojes tu página donde quieras.</p>
+      </div>
+
+      <!-- Precio de fundador: actualiza a mano los lugares que quedan en cada cierre a 12 meses; quita el párrafo al llegar a 0. -->
+      <p class="founder"><strong>Precio de fundador.</strong> Somos un equipo nuevo, por eso nuestros primeros 5 clientes que paguen a 12 meses pagan 30% menos de entrada: Presencia <s><span class="sr-only">antes </span>$1,500</s> <span class="sr-only">ahora </span>$1,050 y Negocio <s><span class="sr-only">antes </span>$3,500</s> <span class="sr-only">ahora </span>$2,450. A cambio te pedimos un testimonio y permiso para mostrar tu página. <strong class="founder-left">Quedan 5 de 5 lugares.</strong></p>
+
+      <dl class="price-rules">
+        <div><dt>Después del primer año</dt><dd>El dominio, el hosting y el SSL siguen con el mantenimiento Básico ($290 al mes). Si no lo quieres, te entregamos los archivos y tu dominio. Estos precios quedan escritos en tu contrato.</dd></div>
+        <div><dt>Si cancelas</dt><dd>El mantenimiento se cancela con un mes de aviso. Si pagas a 12 meses, los pagos que falten se siguen pagando o los liquidas de una vez.</dd></div>
+        <div><dt>Cambiar de paquete</dt><dd>¿Empezaste con Presencia? Pasas a Negocio pagando solo la diferencia.</dd></div>
+      </dl>
+      <p class="price-terms">Cancelación, pagos atrasados y entrega de tu material: <a href="terminos.html">lee los términos del servicio</a>.</p>
+    </section>
+
+    <section id="comparar" class="compare">
+      <div class="section-head">
+        <h2>Compara antes de decidir</h2>
+        <p>Hay cuatro formas de tener tu página. Esto es lo que cuesta y lo que te toca hacer en cada una.</p>
+      </div>
+      <div class="compare-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Concepto</span></th><th scope="col">Hacerla tú con un constructor de páginas</th><th scope="col">Freelancer</th><th scope="col">Agencia local</th><th scope="col" class="us" data-fill="marca">Andamio</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Quién la hace</th><td>Tú, con plantillas genéricas</td><td>Una persona, casi siempre sin contrato</td><td>Un equipo, con varias juntas</td><td class="us">Nuestro equipo, contigo, por WhatsApp</td></tr>
+            <tr><th scope="row">Para empezar</th><td>Desde unos $35 al mes, casi siempre pagando 1 a 4 años por adelantado</td><td>Desde unos $2,500 de pago único</td><td>De unos $4,800 a $14,000 + IVA de pago único</td><td class="us">$1,500 de entrada, o $5,900 de contado</td></tr>
+            <tr><th scope="row">Cada mes</th><td>Sube al renovar</td><td>Casi nunca hay mantenimiento</td><td>Mantenimiento cotizado aparte</td><td class="us">$370 durante 12 meses; el mantenimiento es opcional, desde $290</td></tr>
+            <tr><th scope="row">Entrega</th><td>Lo que tardes tú</td><td>Depende de su tiempo libre</td><td>De 7 días hábiles a varias semanas</td><td class="us">7 días hábiles en Presencia y 14 en Negocio</td></tr>
+            <tr><th scope="row">Ves tu página antes de pagar</th><td>Sí, porque la haces tú</td><td>Normalmente no</td><td>Normalmente no: ves propuestas o ejemplos</td><td class="us">Sí: tu demo con el nombre de tu negocio</td></tr>
+            <tr><th scope="row">Dominio a tu nombre</th><td>Sí, y lo renuevas tú</td><td>A veces queda a nombre de quien la hizo</td><td>Depende del contrato</td><td class="us">Sí, por escrito en el contrato</td></tr>
+            <tr><th scope="row">Herramienta de tu giro</th><td>La armas tú, si la plantilla lo permite</td><td>Se cotiza aparte</td><td>Se cotiza aparte</td><td class="us">Incluida: reservas, pedidos, cotizador o calculadora</td></tr>
+            <tr><th scope="row">Precio publicado</th><td>Sí, con promociones que cambian</td><td>Casi nunca</td><td>Algunas sí; muchas piden cotización</td><td class="us">Sí, final, en esta página</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-note">Precios publicados por constructores de páginas, freelancers y agencias de Guadalajara, revisados en diciembre de 2026. Nuestros precios son finales, en pesos.</p>
+      <div class="fit">
+        <div>
+          <h3>Es para ti si</h3>
+          <ul>
+            <li>Tienes un negocio local y tus clientes te buscan en Google o te escriben por WhatsApp.</li>
+            <li>Quieres una página funcionando en días, sin aprender a hacerla.</li>
+            <li>Prefieres pagar poco al inicio y pagos mensuales fijos.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>No es para ti si</h3>
+          <ul>
+            <li>Necesitas un sistema a la medida con usuarios, inventario complejo o integraciones con tu ERP.</li>
+            <li>Quieres hacer y cambiar el diseño tú mismo cada semana.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="process">
+      <div class="section-head">
+        <h2>De la primera llamada a tu página publicada</h2>
+        <p>Siempre sabes en qué paso vamos y qué sigue.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Platicamos</h3><p>Una llamada de 20 minutos para entender qué vendes, a quién y qué quieres que la gente haga al entrar.</p></li>
+        <li><h3>Te mostramos la estructura</h3><p>Antes de diseñar, ves el boceto con las secciones y el orden. Lo ajustamos juntos.</p></li>
+        <li><h3>Diseñamos y programamos</h3><p>Colores, textos, fotos y todo funcionando. Revisas una versión de prueba y pides cambios.</p></li>
+        <li><h3>Publicamos</h3><p>Conectamos tu dominio, la página queda en línea y te enseñamos a revisarla.</p></li>
+      </ol>
+    </section>
+
+    <section id="nosotros" class="about">
+      <div class="about-person">
+        <div>
+          <h2>Nosotros</h2>
+          <p class="about-sub">Trabajas directamente con nosotros.</p>
+          <div class="about-text">
+            <p>Somos <span data-fill="marca">Andamio</span>, un equipo en Guadalajara que diseña y programa páginas web para negocios que quieren que los encuentren, les escriban y les compren, sin precios escondidos ni vueltas innecesarias.</p>
+            <p>No trabajamos con intermediarios. Hablas directamente con las personas que diseñan, programan y te acompañan después de publicar tu página.</p>
+            <p>Trabajamos capa por capa: primero entendemos tu negocio, luego armamos tu página clara, rápida y fácil de usar en cualquier dispositivo, y al final te entregamos todo a tu nombre, con precio fijo desde el primer día.</p>
+          </div>
+        </div>
+        <!-- Equipo: roles por confirmar. Cambia aquí el rol de cada integrante. -->
+        <ul class="team">
+          <li><span class="team-ini" aria-hidden="true">UD</span><div><strong>Ulises Emmanuel Díaz Gutiérrez</strong><span>Desarrollo web</span></div></li>
+          <li><span class="team-ini" aria-hidden="true">PC</span><div><strong>Perla Esmeralda Cerpa Rodríguez</strong><span>Diseño e interfaces</span></div></li>
+          <li><span class="team-ini" aria-hidden="true">SR</span><div><strong>Saúl Ernesto Rojo Suárez</strong><span>Estrategia y atención a clientes</span></div></li>
+        </ul>
+        <figure class="mx-map">
+          <svg viewBox="0 0 580 385" role="img" aria-labelledby="mx-title">
+            <title id="mx-title">Mapa de México con Guadalajara, Jalisco, marcada como base de trabajo</title>
+            <path class="mx-land" d="M11.5 15.4 L55.6 11.6 L54.0 16.2 L90.0 28.8 L122.8 39.4 L175.4 39.4 L175.4 30.4 L206.9 30.8 L234.5 52.4 L245.5 74.6 L268.5 86.6 L282.3 70.4 L300.7 70.6 L309.9 79.0 L317.3 92.0 L335.7 116.0 L343.0 137.0 L357.8 144.0 L378.9 147.0 L373.4 166.0 L367.9 182.0 L367.9 208.0 L366.0 221.0 L376.2 246.0 L389.0 268.0 L398.2 282.0 L405.6 290.0 L428.6 303.0 L449.8 297.0 L462.6 294.0 L477.4 293.0 L497.6 279.0 L501.3 269.0 L503.1 249.0 L516.9 240.0 L545.4 234.0 L564.8 235.0 L569.4 244.0 L557.4 262.0 L556.5 280.0 L551.0 296.0 L541.8 296.0 L526.1 309.6 L492.4 309.6 L492.4 321.0 L484.0 321.0 L502.4 344.4 L478.6 344.6 L470.0 360.8 L469.3 375.2 L466.3 372.0 L451.6 358.0 L438.7 346.0 L425.8 342.0 L414.8 342.6 L398.2 352.0 L379.8 349.0 L352.2 338.0 L328.3 329.0 L298.0 313.4 L286.0 307.0 L262.1 298.0 L247.4 285.0 L234.5 276.0 L221.6 258.0 L229.9 253.0 L229.0 235.0 L222.5 218.0 L208.4 202.0 L184.8 174.0 L171.9 162.0 L160.0 154.0 L148.0 130.0 L133.3 118.0 L125.9 108.0 L106.6 90.0 L92.8 68.0 L83.6 48.0 L78.1 40.0 L57.8 31.0 L53.2 46.0 L61.5 62.0 L77.2 87.0 L91.0 106.0 L100.7 119.4 L106.0 128.0 L117.6 146.0 L129.6 170.0 L137.0 183.0 L152.6 196.0 L144.3 208.4 L137.9 197.0 L120.4 182.0 L103.8 174.0 L102.0 156.0 L83.6 136.0 L76.2 132.0 L68.0 107.0 L48.6 109.0 L63.4 102.0 L57.8 86.0 L36.7 65.0 L30.2 50.0 L21.0 29.0 L11.5 15.4 Z"/>
+            <path class="mx-arc" style="--i:0" d="M264.8 252.6 Q138.8 -44.4 12.9 15.6"/><circle class="mx-city" style="--i:0" cx="12.9" cy="15.6" r="4"/><path class="mx-arc" style="--i:1" d="M264.8 252.6 Q292.8 92.6 320.8 152.6"/><circle class="mx-city" style="--i:1" cx="320.8" cy="152.6" r="4"/><path class="mx-arc" style="--i:2" d="M264.8 252.6 Q303.6 192.6 342.5 277.4"/><circle class="mx-city" style="--i:2" cx="342.5" cy="277.4" r="4"/><path class="mx-arc" style="--i:3" d="M264.8 252.6 Q391.1 186.6 517.5 246.6"/><circle class="mx-city" style="--i:3" cx="517.5" cy="246.6" r="4"/>
+            <g class="mx-pin" transform="translate(264.8 252.6)"><circle class="mx-pulse" r="9"/><circle class="mx-dot" r="7"/></g>
+          </svg>
+          <p class="mx-tip" style="--x:45.7%;--y:65.6%"><strong>Base en Guadalajara, Jalisco</strong><span>Atendemos en todo México por WhatsApp y videollamada.</span></p>
+        </figure>
+      </div>
+
+      <div class="promises-wrap">
+      <h3 class="promises-title">Lo que te firmamos</h3>
+      <ul class="promises">
+        <li>
+          <h3>Plazo de entrega por escrito</h3>
+          <p>Antes de pagar, recibes un contrato con lo que incluye tu paquete, los días hábiles de entrega y las fechas de pago.</p>
+        </li>
+        <li>
+          <h3>Pagas el resto al aprobar</h3>
+          <p>El segundo 50% se paga solo cuando revisas la versión final y das el visto bueno.</p>
+        </li>
+        <li>
+          <h3>Todo queda a tu nombre</h3>
+          <p>Dominio, accesos y archivos son tuyos. Si un día cambias de proveedor, te los llevas.</p>
+        </li>
+        <li>
+          <h3>Tres personas en tu proyecto</h3>
+          <p>Si alguien de nosotros se enferma o sale de viaje, otro sigue tu proyecto sin empezar de cero. Y de lunes a viernes te respondemos en menos de 24 horas.</p>
+        </li>
+      </ul>
+      </div>
+    </section>
+
+    <!-- Testimonios: se muestran solo cuando agregas reseñas reales en TESTIMONIOS (main.js) -->
+    <section id="opiniones" class="reviews" hidden>
+      <div class="section-head">
+        <h2>Lo que dicen quienes ya tienen su página</h2>
+      </div>
+      <div class="review-list"></div>
+    </section>
+
+    <section id="preguntas" class="faq">
+      <div class="section-head">
+        <h2>Preguntas antes de empezar</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>¿Necesito tener mi logo, fotos y textos listos?</summary>
+          <p>No. Si no tienes textos, los escribimos contigo a partir de la llamada. Si no hay fotos, usamos fotos de banco con licencia o te decimos cómo tomarlas con tu celular.</p>
+        </details>
+        <details>
+          <summary>Ya tengo Facebook, Doctoralia o estoy en un portal, ¿para qué quiero página?</summary>
+          <p>Tu página no los sustituye: los junta. Reúne en un solo lugar tus servicios, precios, ubicación y tu WhatsApp, y aparece cuando te buscan por tu nombre en Google. En una red social o en un portal, tu perfil está junto al de tu competencia; en tu página, solo estás tú.</p>
+        </details>
+        <details>
+          <summary>¿La página será mía? ¿Y si dejo de pagar el mantenimiento?</summary>
+          <p>Sí. El dominio queda a tu nombre y, al terminar de pagar tu paquete, los archivos son tuyos. Si dejas el mantenimiento, tu página no desaparece de un día para otro: te entregamos los archivos y el acceso a tu dominio para que la alojes donde quieras. Desde el segundo año, el hosting con nosotros va con el mantenimiento Básico.</p>
+        </details>
+        <details>
+          <summary>¿Puedo cambiar cosas yo mismo después?</summary>
+          <p>En Negocio y Tienda puedes editar catálogo, productos y precios desde un panel. Para lo demás nos escribes: con el mantenimiento Completo tienes 1 hora de cambios al mes incluida; si no, cada cambio cuesta $450 por hora y te decimos cuántas horas lleva antes de empezar.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se paga?</summary>
+          <p>Tu página, de contado: 50% para iniciar y 50% cuando apruebas la versión final, antes de publicarla. A 12 meses: la entrada para iniciar y el primer pago al publicar; en total pagas un poco más que de contado ($40 en Presencia y $120 en Negocio). El mantenimiento, si lo contratas, se paga cada mes. Puedes pagar por transferencia o depósito. Son precios finales: no se suma ningún impuesto ni cargo extra. Antes de empezar firmamos un contrato con el alcance, los plazos y los pagos.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si quiero cancelar?</summary>
+          <p>El mantenimiento se cancela cuando quieras, avisando con un mes de anticipación. Si pagas tu página a 12 meses, los pagos que falten se siguen pagando o los liquidas de una vez. Al terminar de pagar, te entregamos los archivos y el acceso a tu dominio.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda mi página?</summary>
+          <p>Presencia, 7 días hábiles; Negocio, 14; Tienda, de 21 a 30. El plazo corre desde que recibimos el anticipo y todo tu material (textos, fotos, logo y datos). Si pasan más de 15 días hábiles sin recibirlo, el proyecto se pausa.</p>
+        </details>
+        <details>
+          <summary>¿Qué cuenta como una ronda de cambios?</summary>
+          <p>Una lista con todos los ajustes de contenido o estilo que quieras sobre el diseño que ya aprobaste: textos, fotos, colores, orden de elementos. Un rediseño de la estructura no es una ronda de cambios; ese se cotiza aparte.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si me atraso con un pago?</summary>
+          <p>Tienes 5 días de gracia. Desde el día 6 se suma un recargo del 10%; el día 15 el sitio se suspende (reactivarlo cuesta $250) y el día 30 se termina el contrato.</p>
+        </details>
+        <details>
+          <summary>¿Hay reembolsos?</summary>
+          <p>No. Una vez que recibimos el anticipo y empezamos el trabajo, no hay reembolsos. Por eso antes de pagar platicamos, ves lo que incluye tu paquete y recibes el contrato; y el segundo pago solo se hace cuando apruebas la versión final.</p>
+        </details>
+        <details>
+          <summary>¿Y si necesito algo que no está en ningún paquete?</summary>
+          <p>La herramienta de tu giro te manda cada solicitud por WhatsApp. Una agenda con calendario que se bloquea sola, sistemas con usuarios o integraciones especiales son proyectos a la medida, desde $45,000, pagados por avances. Escríbenos qué necesitas y te respondemos con un precio cerrado.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact">
+      <svg class="andamio" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+        <g class="andamio-tubos">
+          <path pathLength="1" d="M40 290V20M150 290V20M260 290V20"/>
+          <path pathLength="1" d="M28 70h244M28 160h244M28 250h244"/>
+          <path pathLength="1" d="M40 250L150 160M150 160L260 70M40 160L150 70M150 250L260 160"/>
+        </g>
+        <g class="andamio-nudos">
+          <circle cx="40" cy="70" r="5"/><circle cx="150" cy="70" r="5"/><circle cx="260" cy="70" r="5"/>
+          <circle cx="40" cy="160" r="5"/><circle cx="150" cy="160" r="5"/><circle cx="260" cy="160" r="5"/>
+          <circle cx="40" cy="250" r="5"/><circle cx="150" cy="250" r="5"/><circle cx="260" cy="250" r="5"/>
+        </g>
+        <rect class="andamio-tabla" x="44" y="56" width="102" height="10" rx="2"/>
+        <rect class="andamio-tabla" x="154" y="146" width="102" height="10" rx="2"/>
+      </svg>
+      <h2>¿Qué paquete le queda a tu negocio? Lo vemos en 20 minutos.</h2>
+      <p>Cuéntanos qué vendes y te decimos cuál conviene, sin compromiso.</p>
+      <div class="actions">
+        <a class="btn btn-yellow" data-wa="Hola, quiero cotizar una página web." href="#">Escribir por WhatsApp</a>
+        <a class="btn btn-line" id="mail-link" href="#">Mandar un correo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span><span data-fill="marca">Andamio</span> · Equipo en <span data-fill="ciudad">Guadalajara, Jalisco</span>, México</span>
+    <span><a href="aviso-de-privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos del servicio</a> · © <span id="year"></span></span>
+  </footer>
+
+  <script src="main.js?v=14" defer></script>
+  <script src="ventas.js?v=14" defer></script>
+</body>
+</html>

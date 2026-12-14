@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habita Bienes Raíces · Plantilla de ejemplo para inmobiliaria</title>
+  <meta name="description" content="Inmobiliaria en Guadalajara: casas y departamentos en venta y renta. Agenda una visita por WhatsApp.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=DM+Sans:wght@400;500;600&family=Hanken+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="plantilla.css?v=14">
+  <link rel="stylesheet" href="giros.css?v=14">
+  <style>:root{--bg:#F3EFE6;--surface:#FFFFFF;--ink:#17261C;--soft:#56645A;--brand:#20432F;--brand-ink:#FFFFFF;--accent:#DCD3C0;--display:"Syne",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif;--radius:12px;}</style>
+  <script>(function(){var T={"sobrio":{"--brand":"#1F2A44","--brand-ink":"#FFFFFF","--accent":"#E3E6EC","--bg":"#F5F6F8","--ink":"#161B26","--soft":"#555E6E"},"calido":{"--brand":"#B4471F","--brand-ink":"#FFFFFF","--accent":"#F6DDB0","--bg":"#FBF4EA","--ink":"#2C1A10","--soft":"#6E5444"},"fresco":{"--brand":"#0F7B6C","--brand-ink":"#FFFFFF","--accent":"#CDEFE6","--bg":"#F2FAF8","--ink":"#0F2E2A","--soft":"#4A6965"},"moderno":{"--brand":"#5B3FE0","--brand-ink":"#FFFFFF","--accent":"#FFD8C2","--bg":"#F7F6FD","--ink":"#17132E","--soft":"#5A5675"}},k=new URLSearchParams(location.search).get("tema"),t=T[k];if(!t)return;var s=document.documentElement.style;for(var v in t)s.setProperty(v,t[v]);document.documentElement.dataset.tema=k;})();</script>
+</head>
+<body class="l-center g-inmobiliaria" data-whatsapp="5213326155116" data-telefono="+523326155116" data-horario="[null, [9, 19], [9, 19], [9, 19], [9, 19], [9, 19], [10, 15]]" data-tz="America/Mexico_City">
+  <!-- Plantilla de Andamio para inmobiliaria. Negocio, direcciones y precios son de ejemplo. -->
+  <div class="demo-bar">
+    <span>Plantilla de ejemplo para inmobiliaria. El negocio y los precios son ficticios.</span>
+    <a href="../index.html#plantillas">Quiero una así para mi negocio</a>
+  </div>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 50 50 18l38 32"/><path d="M22 42v44h56V42"/><rect x="42" y="60" width="16" height="26"/></svg><span data-negocio>Habita Bienes Raíces</span></a>
+      <p class="estado" data-estado hidden></p>
+      <nav aria-label="Principal"><a href="#especial">Propiedades</a><a href="#credito">¿Cuánto pagaría?</a><a href="#valuacion">Vender</a><a href="#ubicacion">Ubicación</a></nav>
+      <a class="btn" data-wa="Hola, quiero agendar una visita a una propiedad." href="#">Agendar una visita</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="deco" aria-hidden="true"><svg class="plano" viewBox="0 0 600 300"><path d="M20 280h560M60 280V140l130-90 130 90v140M320 280V170h220v110M90 280v-80h60v80M200 200h70v50h-70zM360 210h50v40h-50zM450 210h50v40h-50zM190 50v-30h30v50"/></svg></div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1>Encuentra tu casa en Guadalajara.</h1>
+          <p class="lead">Casas y departamentos en venta y renta, con asesoría para tu crédito Infonavit, Fovissste o bancario.</p>
+          <div class="actions">
+            <a class="btn" data-wa="Hola, quiero agendar una visita a una propiedad." href="#">Agendar una visita</a>
+            <a class="btn btn-ghost" href="#especial">Ver propiedades</a>
+          </div>
+          <form class="buscador" data-buscador action="#especial"><label><span>Busco</span><select name="op"><option value="venta">Comprar</option><option value="renta">Rentar</option><option value="">Comprar o rentar</option></select></label><label><span>Presupuesto</span><select name="max"><option value="">Cualquiera</option><option value="3000000">Hasta $3 millones</option><option value="4000000">Hasta $4 millones</option><option value="20000">Renta hasta $20,000</option></select></label><button class="btn" type="submit">Buscar</button></form>
+        </div>
+        <div class="hero-art has-photo">
+          <img src="img/inmobiliaria.webp" alt="Foto ilustrativa de inmobiliaria" width="1600" height="686" fetchpriority="high" decoding="async">
+          <p class="badge"><strong>Vende tu propiedad con nosotros</strong>Valuación sin costo y promoción en portales.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts">
+      <div class="wrap"><ul><li><span class="k">Zonas</span><span class="v">Zapopan, Tlaquepaque y Guadalajara</span></li><li><span class="k">Créditos</span><span class="v">Infonavit, Fovissste y bancarios</span></li><li><span class="k">Atención</span><span class="v">Lun a sáb, 9:00 a 19:00</span></li></ul></div>
+    </section>
+
+
+    <section id="especial" data-filtro>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Propiedades destacadas</h2>
+          <p class="section-sub">Ejemplos. Pide la lista completa por WhatsApp.</p>
+        </div>
+        <div class="cards"><article class="card" data-op="venta" data-precio="3950000"><div class="ph ph-photo"><img src="img/inmobiliaria-1.webp" alt="Foto ilustrativa: Casa en Zapopan" width="800" height="600" loading="lazy" decoding="async"></div><div class="body"><h3>Casa en Zapopan</h3><p class="meta">3 recámaras · 2.5 baños · 180 m²</p><p class="price">$3,950,000</p><button type="button" class="btn-link" data-credito="3950000">Calcular mensualidad</button><a class="btn btn-ghost card-cta" data-wa="Hola, me interesa: Casa en Zapopan" href="#">Pedir informes</a></div></article><article class="card" data-op="venta" data-precio="2800000"><div class="ph ph-photo"><img src="img/inmobiliaria-2.webp" alt="Foto ilustrativa: Departamento en Providencia" width="800" height="600" loading="lazy" decoding="async"></div><div class="body"><h3>Departamento en Providencia</h3><p class="meta">2 recámaras · 2 baños · 95 m²</p><p class="price">$2,800,000</p><button type="button" class="btn-link" data-credito="2800000">Calcular mensualidad</button><a class="btn btn-ghost card-cta" data-wa="Hola, me interesa: Departamento en Providencia" href="#">Pedir informes</a></div></article><article class="card" data-op="renta" data-precio="16500"><div class="ph ph-photo"><img src="img/inmobiliaria-3.webp" alt="Foto ilustrativa: Casa en renta en Tlaquepaque" width="800" height="600" loading="lazy" decoding="async"></div><div class="body"><h3>Casa en renta en Tlaquepaque</h3><p class="meta">3 recámaras · 2 baños · 140 m²</p><p class="price">$16,500/mes</p><a class="btn btn-ghost card-cta" data-wa="Hola, me interesa: Casa en renta en Tlaquepaque" href="#">Pedir informes</a></div></article></div>
+      </div>
+    </section>
+    <section id="credito" class="tool alt" data-tool="credito"><div class="wrap"><div class="section-head"><h2 class="section-title">¿Cuánto pagarías al mes?</h2><p class="section-sub">Una estimación rápida para saber qué propiedades caben en tu presupuesto.</p></div><div class="tool-ui"><noscript><p>Para usar esta herramienta activa JavaScript, o escríbenos por WhatsApp.</p></noscript></div><script type="application/json">{"precio": 2800000, "enganches": [10, 20, 30], "plazos": [10, 15, 20], "tasa": 10.5, "nota": "Estimación con tasa fija de 10.5% anual. No incluye seguros, comisiones ni gastos de escrituración. Tu banco o Infonavit te dan la cifra exacta."}</script></div></section>
+    <section id="valuacion" class="tool" data-tool="valuacion"><div class="wrap"><div class="section-head"><h2 class="section-title">¿Quieres vender o rentar tu propiedad?</h2><p class="section-sub">Mándanos sus datos y te damos una valuación sin costo en 48 horas.</p></div><div class="tool-ui"><noscript><p>Para usar esta herramienta activa JavaScript, o escríbenos por WhatsApp.</p></noscript></div><script type="application/json">{"operaciones": ["Vender", "Rentar"], "tipos": ["Casa", "Departamento", "Terreno", "Local"]}</script></div></section>
+    <section id="servicios" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Cómo te ayudamos</h2>
+          <p class="section-sub">Un asesor te acompaña de principio a fin.</p>
+        </div>
+        <div class="services"><article class="service"><h3>Compra</h3><p>Te mostramos opciones según tu presupuesto y tu crédito.</p><p class="price">Sin costo para el comprador</p></article><article class="service"><h3>Venta</h3><p>Valuación, fotos profesionales y promoción en portales.</p><p class="price">Comisión del 5%</p></article><article class="service"><h3>Renta</h3><p>Investigación de inquilinos y contrato de arrendamiento.</p><p class="price">Un mes de renta</p></article><article class="service"><h3>Trámite de crédito</h3><p>Te ayudamos a precalificar y armar tu expediente.</p><p class="price">Incluido</p></article></div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-head"><h2 class="section-title">Por qué confiar en nosotros</h2></div>
+        <ul class="checks"><li><strong>Asesores certificados</strong><span>Afiliados a una asociación inmobiliaria local.</span></li><li><strong>Documentos revisados</strong><span>Verificamos escrituras y gravámenes antes de ofertar.</span></li><li><strong>Contrato de exclusiva claro</strong><span>Plazo, comisión y obligaciones por escrito.</span></li><li><strong>Seguimiento semanal</strong><span>Te reportamos visitas y ofertas cada semana.</span></li></ul>
+      </div>
+    </section>
+    <section id="ubicacion" class="visit">
+      <div class="wrap">
+        <div>
+          <h2 class="section-title">Visítanos</h2>
+          <p class="estado estado-grande" data-estado hidden></p>
+          <p class="address">Av. Patria 2085, Zapopan, Jal.</p>
+          <table class="hours"><tbody><tr><td>Lunes a viernes</td><td>9:00 a 19:00</td></tr><tr><td>Sábado</td><td>10:00 a 15:00</td></tr><tr><td>Domingo</td><td>Visitas con cita</td></tr></tbody></table>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Patria%202085%2C%20Zapopan%2C%20Jal." target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn btn-ghost" data-tel href="#">Llamar</a>
+          </div>
+        </div>
+        <a class="map-card has-photo" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Patria%202085%2C%20Zapopan%2C%20Jal." target="_blank" rel="noopener" aria-label="Ver Habita Bienes Raíces en el mapa"><img src="img/mapa.webp" alt="" width="1185" height="570" loading="lazy" decoding="async"><span class="map-label"><strong data-negocio>Habita Bienes Raíces</strong><span>Av. Patria 2085, Zapopan, Jal.</span></span></a>
+      </div>
+    </section>
+
+    <section id="preguntas" class="faq">
+      <div class="wrap">
+        <div class="section-head"><h2 class="section-title">Preguntas frecuentes</h2></div>
+        <details><summary>¿Cobran al comprador?</summary><p>No. La comisión la paga el propietario que vende.</p></details><details><summary>¿Cuánto tardan en vender mi casa?</summary><p>Depende de la zona y el precio; con un precio de mercado, entre 2 y 4 meses.</p></details><details><summary>¿Puedo comprar con Infonavit?</summary><p>Sí. Te ayudamos a revisar tu precalificación y elegir una propiedad que la acepte.</p></details>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>¿Buscas casa o quieres vender la tuya?</h2>
+        <p>Platica con un asesor hoy mismo.</p>
+        <a class="btn" data-wa="Hola, quiero hablar con un asesor." href="#">Hablar con un asesor</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span><span data-negocio>Habita Bienes Raíces</span> · Av. Patria 2085, Zapopan, Jal.</span>
+      <span>Página hecha por <a href="../index.html">Andamio</a> · © <span id="year"></span></span>
+    </div>
+  </footer>
+
+  <a class="wa-float" data-wa="Hola, quiero agendar una visita a una propiedad." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+  <script src="plantilla.js?v=14" defer></script>
+</body>
+</html>
