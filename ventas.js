@@ -1,23 +1,27 @@
 // ===== Precios y diagnóstico =====
 // Va aparte de main.js para que, si algo de la escena 3D falla, el diagnóstico y los precios sigan funcionando.
 
-// Precios finales en pesos (no se suma IVA: aún no se emiten facturas).
-// La página se paga de contado o a 12 meses; el primer año incluye dominio, hosting y SSL.
-// El mantenimiento es opcional. Cámbialos aquí y se actualizan las tarjetas y el diagnóstico;
-// las cifras escritas a mano en index.html (#mantenimiento, héroe, fundador, extras) se cambian aparte.
-const PRECIOS = {
-  Presencia: { pagina: 5900, entrada: 1500, mes: 370 },   // 1,500 + 12 × 370 = 5,940
-  Negocio: { pagina: 12900, entrada: 3000, mes: 830 },    // 3,000 + 12 × 830 = 12,960
-  Tienda: { pagina: 29900 },                              // solo de contado: 50% y 50%
-};
-const PLAZO = 12;
-const MANTENIMIENTO = { Básico: 290, Completo: 790 };     // opcional, al mes
-const HORA_CAMBIOS = 450;        // cambios fuera del mantenimiento Completo
+// Precios en pesos mexicanos (MXN), sin IVA.
+// Cámbialos aquí y se actualizan las tarjetas, el sello de oferta, el diagnóstico y la calculadora. Las cifras
+// escritas a mano en index.html (héroe, #paquetes, #comparar, preguntas), consultorios-dentales.html, terminos.html
+// y CONTRATO_BASE.md se cambian aparte. herramientas/generar_plantillas.py lee estos valores para el panel de las demos.
 
-const estado = { pago: 'mensual' };
+// Precio de fundador: pon activo en false cuando se acaben los 5 lugares y todo el sitio muestra solo el precio normal.
+const FUNDADOR = { activo: true, lugares: 5 };
+const PRECIOS = {
+  Basica: { pagina: 5900, fundador: 4900 },     // con FUNDADOR.activo se cobra el de fundador
+  Completa: { pagina: 14900, hasta: 24900 },    // el precio final depende de secciones y funciones
+};
+const POLIZA = 2500;             // al mes, pagada por adelantado
+const HORA_CAMBIOS = 450;        // cambios que se salen de lo que cubre la póliza
+const NOMBRES = { Basica: 'página básica', Completa: 'página completa', Poliza: 'póliza mensual', Medida: 'tienda o app a la medida' };
 
 const fmt = (v) => '$' + v.toLocaleString('es-MX', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const pesos = (n) => fmt(n);
+const pesos2 = (n) => '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fundadorVigente = () => FUNDADOR.activo && Boolean(PRECIOS.Basica.fundador);
+const precioBasica = () => (fundadorVigente() ? PRECIOS.Basica.fundador : PRECIOS.Basica.pagina);
+const ahorroFundador = () => PRECIOS.Basica.pagina - PRECIOS.Basica.fundador;
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
@@ -31,85 +35,67 @@ function el(tag, attrs = {}, ...kids) {
   return e;
 }
 
-// Desglose de un paquete según cómo se paga la página
-function desglose(paquete, pago) {
-  const p = PRECIOS[paquete];
-  const despues = ['Desde el mes 13', `Mantenimiento opcional, desde ${pesos(MANTENIMIENTO.Básico)} al mes`];
-  if (pago === 'mensual' && p.mes) {
-    const total = p.entrada + p.mes * PLAZO;
-    return {
-      pago: 'mensual',
-      grande: pesos(p.mes), unidad: `al mes, ${PLAZO} meses`,
-      dia: `Menos de ${pesos(Math.ceil(p.mes / 30.4))} al día`,
-      otra: `o ${pesos(p.pagina)} de contado`,
-      filas: [
-        ['Hoy pagas', `${pesos(p.entrada)} de entrada`],
-        [`${PLAZO} pagos`, `${pesos(p.mes)} al mes, desde que se publica`],
-        ['Total', `${pesos(total)} (${pesos(total - p.pagina)} más que de contado)`],
-        ['Primer año', 'Dominio, hosting y SSL incluidos'],
-        despues,
-      ],
-      wa: `${paquete} a ${PLAZO} meses: ${pesos(p.entrada)} de entrada y ${PLAZO} pagos de ${pesos(p.mes)}`,
-    };
+// Lo que se ve como precio en cada tarjeta y en el resultado del diagnóstico.
+function bloquePrecio(paquete) {
+  if (paquete === 'Basica') {
+    const p = PRECIOS.Basica;
+    if (!fundadorVigente()) return [el('p', { class: 'price' }, pesos2(p.pagina))];
+    return [
+      el('p', { class: 'price price-fund' },
+        el('s', { class: 'price-old' }, el('span', { class: 'sr-only' }, 'antes '), pesos2(p.pagina)), ' ',
+        el('strong', { class: 'price-now' }, el('span', { class: 'sr-only' }, 'ahora '), pesos2(p.fundador))),
+      el('p', { class: 'price-note' }, `Precio de fundador para nuestros primeros ${FUNDADOR.lugares} clientes`),
+    ];
   }
-  const mitad = p.pagina / 2;
-  return {
-    pago: 'unico',
-    grande: pesos(p.pagina), unidad: 'de contado',
-    otra: p.mes ? `o ${pesos(p.entrada)} de entrada y ${PLAZO} pagos de ${pesos(p.mes)}` : null,
-    soloUnico: pago === 'mensual' && !p.mes,
-    filas: [
-      ['Hoy pagas', `${pesos(mitad)} (50%)`],
-      ['Al publicar', `${pesos(mitad)} (50%)`],
-      ['Primer año', 'Dominio, hosting y SSL incluidos'],
-      despues,
-    ],
-    wa: `${paquete} de contado: ${pesos(p.pagina)}`,
-  };
+  if (paquete === 'Completa') {
+    const c = PRECIOS.Completa;
+    return [
+      el('p', { class: 'price price-range' }, pesos(c.pagina), el('span', { class: 'unit' }, ' a '), pesos(c.hasta)),
+      el('p', { class: 'price-note' }, 'Según las secciones y funciones que lleve'),
+    ];
+  }
+  if (paquete === 'Poliza') {
+    return [el('p', { class: 'price' }, pesos(POLIZA), ' ', el('span', { class: 'unit' }, 'al mes'))];
+  }
+  return [el('p', { class: 'price price-quote' }, 'Cotización personalizada')];
 }
 
-// Bloque de precio que comparten las tarjetas y el resultado del diagnóstico
-function bloquePrecio(d) {
-  return [
-    d.soloUnico ? el('p', { class: 'price-flag' }, 'Solo de contado') : null,
-    el('p', { class: 'price' }, d.grande, ' ', el('span', { class: 'unit' }, d.unidad)),
-    d.dia ? el('p', { class: 'price-day' }, d.dia) : null,
-    el('dl', { class: 'pay-rows' }, d.filas.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))),
-    d.otra ? el('p', { class: 'price-other' }, d.otra) : null,
-  ].filter(Boolean);
+// Una línea con el precio, para los mensajes de WhatsApp.
+function resumenPrecio(paquete) {
+  if (paquete === 'Basica') return fundadorVigente() ? `${pesos(PRECIOS.Basica.fundador)} (precio de fundador)` : pesos(PRECIOS.Basica.pagina);
+  if (paquete === 'Completa') return `de ${pesos(PRECIOS.Completa.pagina)} a ${pesos(PRECIOS.Completa.hasta)}`;
+  if (paquete === 'Poliza') return `${pesos(POLIZA)} al mes`;
+  return 'cotización personalizada';
+}
+
+function mensajePaquete(paquete) {
+  if (paquete === 'Medida') return 'Hola, quiero cotizar una tienda en línea o una app a la medida.';
+  const que = paquete === 'Poliza' ? 'la póliza mensual' : `la ${NOMBRES[paquete]}`;
+  return `Hola, me interesa ${que}: ${resumenPrecio(paquete)}.`;
 }
 
 // ---- Tarjetas de precios ----
 function pintarPrecios() {
   const wa = typeof CONTACTO !== 'undefined' ? CONTACTO.whatsapp : '';
   document.querySelectorAll('[data-paquete]').forEach((card) => {
+    const paquete = card.dataset.paquete;
     const caja = card.querySelector('.price-box');
-    if (!caja) return;
-    const d = desglose(card.dataset.paquete, estado.pago);
-    caja.replaceChildren(...bloquePrecio(d));
-    // el botón manda por WhatsApp exactamente lo que el cliente está viendo
+    if (!caja || !NOMBRES[paquete]) return;
+    caja.replaceChildren(...bloquePrecio(paquete));
+    // el botón manda por WhatsApp lo mismo que el cliente está viendo
     const btn = card.querySelector('[data-wa]');
-    if (btn) btn.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Hola, me interesa el paquete ${d.wa}.`)}`;
+    const nicho = document.body.dataset.nicho;   // páginas por giro: la póliza y los paquetes dicen para quién son
+    const texto = mensajePaquete(paquete) + (nicho ? ` Es para ${nicho}.` : '');
+    if (btn) btn.href = `https://wa.me/${wa}?text=${encodeURIComponent(texto)}`;
   });
-  const nota = document.querySelector('.pay-note');
-  if (nota) {
-    nota.textContent = estado.pago === 'mensual'
-      ? `Pagas la entrada para empezar y el primero de ${PLAZO} pagos cuando tu página se publica.`
-      : 'Pagas la mitad para empezar y la otra mitad cuando apruebas la versión final, antes de publicar.';
-  }
+  // el sello de oferta vive solo mientras haya lugares de fundador
+  document.querySelectorAll('.sello').forEach((s) => {
+    if (!fundadorVigente()) { s.remove(); return; }
+    s.querySelectorAll('[data-sello-monto]').forEach((t) => { t.textContent = `-${pesos(ahorroFundador())}`; });
+  });
+  document.querySelectorAll('[data-fundador]').forEach((n) => { n.hidden = !fundadorVigente(); });
+  document.querySelectorAll('[data-precio-basica]').forEach((n) => { n.textContent = pesos(precioBasica()); });
   pintarResultado();
-}
-
-function prepararSwitches() {
-  const box = document.querySelector('.pay-switches');
-  if (!box) return;
-  box.hidden = false;
-  box.querySelectorAll('input').forEach((inp) => {
-    inp.addEventListener('change', () => {
-      if (inp.name === 'ver-pago') estado.pago = inp.value;
-      pintarPrecios();
-    });
-  });
 }
 
 // ---- Registro de prospectos (opcional) ----
@@ -143,13 +129,13 @@ function prepararCalculadora() {
     const ticket = num('ticket');
     const clientes = num('clientes');
     total.textContent = pesos(ticket * clientes * 12);
-    const unico = PRECIOS.Presencia.pagina;
+    const unico = precioBasica();
     if (!ticket) {
       recupera.textContent = 'Escribe cuánto te deja un cliente para ver en cuánto tiempo se paga tu página.';
       return;
     }
     const n = Math.ceil(unico / ticket);
-    recupera.textContent = `Presencia cuesta ${pesos(unico)} de contado, con el primer año de dominio y hosting: con ${n} ${n === 1 ? 'cliente nuevo' : 'clientes nuevos'} en todo el año, ya se pagó.`;
+    recupera.textContent = `La página básica cuesta ${pesos(unico)}${fundadorVigente() ? ' (precio de fundador)' : ''}: con ${n} ${n === 1 ? 'cliente nuevo' : 'clientes nuevos'} en todo el año, ya se pagó.`;
   };
   f.addEventListener('input', pintar);
   f.addEventListener('submit', (e) => e.preventDefault());
@@ -162,23 +148,23 @@ prepararCalculadora();
 const TEMAS = { sobrio: 'Sobrio', calido: 'Cálido', fresco: 'Fresco', moderno: 'Moderno' };
 // Mismo orden que las tarjetas de #plantillas: primero los giros con mayor disposición de pago (docs/AUDITORIA_ESTRATEGICA.md).
 const GIROS = {
-  'consultorio-dental': ['Consultorio dental', 'Negocio', 'Calculadora de meses sin intereses por tratamiento'],
-  inmobiliaria: ['Inmobiliaria', 'Negocio', 'Filtro de venta o renta, calculadora de crédito y captación de vendedores'],
-  'despacho-contable': ['Despacho contable o legal', 'Negocio', 'Diagnóstico que recomienda un plan y muestra las fechas del SAT'],
-  constructora: ['Construcción y remodelación', 'Negocio', 'Calculadora de obra con rango de precio'],
-  academia: ['Escuela o academia', 'Negocio', 'Buscador de grupos con lugares disponibles'],
-  veterinaria: ['Veterinaria', 'Negocio', 'Bloque de urgencias y calendario de vacunas'],
-  'taller-mecanico': ['Taller mecánico', 'Presencia', 'Cotizador por servicio y tipo de auto'],
-  gimnasio: ['Gimnasio', 'Presencia', 'Horario de clases con clase de prueba gratis'],
-  'estetica-barberia': ['Estética o barbería', 'Presencia', 'Reserva de servicio, persona, día y hora'],
-  restaurante: ['Restaurante o fonda', 'Presencia', 'Carta con pedido en línea y total con envío'],
+  'consultorio-dental': ['Consultorio dental', 'Completa', 'Calculadora de meses sin intereses por tratamiento'],
+  inmobiliaria: ['Inmobiliaria', 'Completa', 'Filtro de venta o renta, calculadora de crédito y captación de vendedores'],
+  'despacho-contable': ['Despacho contable o legal', 'Completa', 'Diagnóstico que recomienda un plan y muestra las fechas del SAT'],
+  constructora: ['Construcción y remodelación', 'Completa', 'Calculadora de obra con rango de precio'],
+  academia: ['Escuela o academia', 'Completa', 'Buscador de grupos con lugares disponibles'],
+  veterinaria: ['Veterinaria', 'Completa', 'Bloque de urgencias y calendario de vacunas'],
+  'taller-mecanico': ['Taller mecánico', 'Basica', 'Cotizador por servicio y tipo de auto'],
+  gimnasio: ['Gimnasio', 'Basica', 'Horario de clases con clase de prueba gratis'],
+  'estetica-barberia': ['Estética o barbería', 'Basica', 'Reserva de servicio, persona, día y hora'],
+  restaurante: ['Restaurante o fonda', 'Basica', 'Carta con pedido en línea y total con envío'],
 };
 
 function recomendar(giro, objetivo) {
-  if (objetivo === 'vender') return 'Tienda';
-  if (objetivo === 'catalogo') return 'Negocio';
+  if (objetivo === 'vender') return 'Medida';
+  if (objetivo === 'catalogo') return 'Completa';
   if (objetivo === 'herramienta') return GIROS[giro][1];
-  return 'Presencia';
+  return 'Basica';
 }
 
 const diag = document.getElementById('diag');
@@ -205,42 +191,37 @@ function mostrarPaso(n, enfocar = true) {
 const ERRORES = {
   1: 'Elige el tipo de negocio que más se parezca al tuyo.',
   2: 'Elige lo que más necesitas que haga tu página.',
-  3: 'Elige cómo prefieres pagar.',
-  4: 'Escribe el nombre de tu negocio para armar tu demo.',
+  3: 'Escribe el nombre de tu negocio para armar tu demo.',
 };
-const CAMPO = { 1: 'giro', 2: 'objetivo', 3: 'pago', 4: 'negocio' };
+const CAMPO = { 1: 'giro', 2: 'objetivo', 3: 'negocio' };
 
 function pintarResultado() {
   if (!resultado || !diag) return;
-  const { giro, objetivo, pago, negocio, tema } = resultado;
+  const { giro, objetivo, negocio, tema } = resultado;
   const paquete = recomendar(giro, objetivo);
-  const pagoReal = pago === 'mensual' && !PRECIOS[paquete].mes ? 'unico' : pago;
-  const d = desglose(paquete, pagoReal);
   const [nombreGiro, , herramienta] = GIROS[giro];
   const demo = `plantillas/${giro}.html?negocio=${encodeURIComponent(negocio)}${TEMAS[tema] ? `&tema=${tema}` : ''}`;
   const resumen = [
     'Hola, hice el diagnóstico en su página:',
     `• Negocio: ${negocio} (${nombreGiro})`,
-    `• Paquete recomendado: ${paquete}, ${pagoReal === 'mensual' ? `a ${PLAZO} meses` : 'de contado'}`,
+    `• Paquete recomendado: ${NOMBRES[paquete]} (${resumenPrecio(paquete)})`,
     ...(TEMAS[tema] ? [`• Colores que me gustaron: ${TEMAS[tema]}`] : []),
-    ...d.filas.slice(0, 2).map(([k, v]) => `• ${k}: ${v}`),
     'Me gustaría platicarlo.',
   ].join('\n');
   const wa = typeof CONTACTO !== 'undefined' ? CONTACTO.whatsapp : '';
-  const extra = paquete === 'Tienda'
-    ? ' Además, cobras en línea con tarjeta y OXXO por Mercado Pago o Stripe.'
-    : paquete === 'Negocio' ? ' Además, varias páginas, un catálogo que tú actualizas y SEO para salir en Google.' : '';
+  const extra = paquete === 'Completa' ? ' Además, varias secciones, más contenido y funciones como agenda o reservas en línea.' : '';
 
-  const datos = { negocio, giro: nombreGiro, objetivo, pago: pagoReal, paquete, tema: TEMAS[tema] || 'original' };
+  const datos = { negocio, giro: nombreGiro, objetivo, paquete: NOMBRES[paquete], tema: TEMAS[tema] || 'original' };
   const caja = diag.querySelector('.diag-result');
   caja.replaceChildren(...[
     el('p', { class: 'diag-kicker' }, `Para ${negocio}`),
-    el('h4', {}, `Te conviene el paquete ${paquete}`),
-    el('p', {}, `Tu página trae ${herramienta.charAt(0).toLowerCase() + herramienta.slice(1)}, botón de WhatsApp, mapa y horarios.${extra}`),
-    ...bloquePrecio(d).filter((n) => !n.classList.contains('price-other') && !n.classList.contains('price-flag')),
-    pago === 'mensual' && pagoReal === 'unico' ? el('p', { class: 'price-other' }, 'Tienda solo se contrata de contado.') : null,
+    el('h4', {}, paquete === 'Medida' ? 'Te conviene una cotización a la medida' : `Te conviene la ${NOMBRES[paquete]}`),
+    el('p', {}, paquete === 'Medida'
+      ? 'Una tienda con carrito y pagos en línea, o una app, se cotiza según lo que necesites. Te respondemos con un precio cerrado antes de empezar.'
+      : `Tu página trae ${herramienta.charAt(0).toLowerCase() + herramienta.slice(1)}, botón de WhatsApp, mapa y horarios.${extra}`),
+    ...bloquePrecio(paquete),
     el('div', { class: 'diag-actions' },
-      el('a', { class: 'btn', href: demo, target: '_blank', rel: 'noopener', onclick: () => registrarProspecto({ ...datos, accion: 'demo' }) }, 'Ver mi demo'),
+      el('a', { class: 'btn', href: demo, onclick: () => registrarProspecto({ ...datos, accion: 'demo' }) }, 'Ver mi demo'),
       el('a', { class: 'btn btn-ghost', href: `https://wa.me/${wa}?text=${encodeURIComponent(resumen)}`, target: '_blank', rel: 'noopener', onclick: () => registrarProspecto({ ...datos, accion: 'whatsapp' }) }, 'Enviarles esto por WhatsApp'),
       el('button', { type: 'button', class: 'diag-again', onclick: reiniciar }, 'Hacer el diagnóstico otra vez'),
     ),
@@ -262,7 +243,7 @@ if (diag) {
 
   // al elegir una opción en los pasos 1 a 3, avanza solo
   diag.addEventListener('change', (e) => {
-    if (e.target.type !== 'radio' || paso >= 4) return;
+    if (e.target.type !== 'radio' || paso >= 3) return;
     const desde = paso;
     setTimeout(() => { if (paso === desde) mostrarPaso(desde + 1); }, 180);
   });
@@ -276,9 +257,9 @@ if (diag) {
       diag.querySelector(`.diag-step[data-step="${paso}"] input`)?.focus();
       return;
     }
-    if (paso < 4) { mostrarPaso(paso + 1); return; }
+    if (paso < 3) { mostrarPaso(paso + 1); return; }
     resultado = {
-      giro: valor('giro'), objetivo: valor('objetivo'), pago: valor('pago'),
+      giro: valor('giro'), objetivo: valor('objetivo'),
       negocio: valor('negocio').replace(/\s+/g, ' ').slice(0, 50),
       tema: valor('tema'),
     };
@@ -296,7 +277,6 @@ if (diag) {
   });
 }
 
-prepararSwitches();
 pintarPrecios();
 
 // ===== Animaciones: contadores, aparición escalonada y mapa =====
@@ -305,6 +285,9 @@ pintarPrecios();
   const mapa = document.querySelector('.mx-map');
   if (quieto || !('IntersectionObserver' in window)) { mapa?.classList.add('in'); return; }
   document.documentElement.classList.add('js-anim');
+  // el sello de oferta da un pequeño giro al aparecer
+  const sello = document.querySelector('.sello');
+  if (sello) new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); o.disconnect(); } }), { threshold: 0.6 }).observe(sello);
 
   const abajo = (e) => e.getBoundingClientRect().top > innerHeight;
   const contar = (el) => {

@@ -1,0 +1,4 @@
+# Si encuentras un problema de seguridad en este sitio, escríbenos. Respondemos en español o inglés.
+Contact: mailto:emmanuel.udiaz@gmail.com
+Expires: 2027-12-14T00:00:00.000Z
+Preferred-Languages: es, en

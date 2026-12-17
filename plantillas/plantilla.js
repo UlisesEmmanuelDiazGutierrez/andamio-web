@@ -4,7 +4,7 @@
 // Los datos de cada herramienta vienen en el <script type="application/json"> de su sección.
 (function () {
   const b = document.body;
-  const WA = b.dataset.whatsapp || '5213326155116';
+  const WA = b.dataset.whatsapp || '523329192239';
   const TEL = b.dataset.telefono || '';
   const TZ = b.dataset.tz || 'America/Mexico_City';
   let HORARIO = null;
@@ -126,7 +126,7 @@
       texto = !p ? 'Cerrado' : p.dentro === 0 ? `Cerrado · abre hoy a las ${hhmm(p.abre)}`
         : p.dentro === 1 ? `Cerrado · abre mañana a las ${hhmm(p.abre)}` : `Cerrado · abre el ${NOMBRE_DIA[p.dia]} a las ${hhmm(p.abre)}`;
     }
-    cajas.forEach((c) => { c.dataset.estado = estado; c.textContent = texto; c.hidden = false; });
+    cajas.forEach((c) => { c.dataset.estado = estado; c.textContent = texto; c.title = texto; c.hidden = false; });
   }
   pintarEstado();
   setInterval(pintarEstado, 60000);
@@ -145,6 +145,11 @@
   document.querySelectorAll('[data-sat]').forEach((badge) => {
     const s = proximoPagoSAT();
     if (s) badge.append(el('span', { class: 'sat' }, `Próximo pago mensual al SAT: ${fechaLarga(s.fecha)} (${textoSAT(s)}).`));
+  });
+
+  // Portada del restaurante: el guisado de hoy según el día de la semana del negocio
+  document.querySelectorAll('[data-deldia]').forEach((n) => {
+    try { const lista = JSON.parse(n.dataset.deldia); if (lista[ahora().dia]) n.textContent = lista[ahora().dia]; } catch { /* se queda el texto de respaldo */ }
   });
 
   // ---------- herramientas ----------
@@ -647,9 +652,63 @@
   });
 
   // Cuando el resultado de una herramienta cambia, un desenfoque breve une el estado viejo con el nuevo
-  if (MOVIMIENTO) {
-    const obs = new MutationObserver((ms) => ms.forEach((m) => pulso(m.target.closest('.tool-resultado'), 'cambia')));
-    document.querySelectorAll('.tool-resultado').forEach((r) => obs.observe(r, { childList: true, characterData: true, subtree: true }));
+  // y la cifra principal cuenta desde el valor anterior hasta el nuevo.
+  const CIFRA = /\$\s?(\d[\d,]*)/;
+  function textoCifra(res) {
+    const c = res.querySelector('.cifra');
+    if (!c) return null;
+    const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) if (CIFRA.test(n.data)) return n;
+    return null;
+  }
+  function contar(res) {
+    const tn = textoCifra(res);
+    if (!tn) return;
+    const m = tn.data.match(CIFRA), nuevo = +m[1].replace(/,/g, '');
+    const antes = +res.dataset.ultimo || 0;
+    res.dataset.ultimo = nuevo;
+    if (!antes || antes === nuevo || !MOVIMIENTO) return;
+    const dur = 420, t0 = performance.now(), plantilla = tn.data.replace(m[0], '\u0000');
+    res.ignorarHasta = t0 + dur + 80;
+    const paso = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      tn.data = plantilla.replace('\u0000', money(antes + (nuevo - antes) * e));
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+  const obs = new MutationObserver((ms) => {
+    const tocados = new Set(ms.map((m) => m.target.closest?.('.tool-resultado') || m.target.parentElement?.closest('.tool-resultado')).filter(Boolean));
+    tocados.forEach((res) => {
+      if (res.ignorarHasta && performance.now() < res.ignorarHasta) return;
+      if (MOVIMIENTO) pulso(res, 'cambia');
+      contar(res);
+    });
+  });
+  document.querySelectorAll('.tool-resultado').forEach((r) => {
+    const tn = textoCifra(r);
+    if (tn) r.dataset.ultimo = +tn.data.match(CIFRA)[1].replace(/,/g, '');
+    obs.observe(r, { childList: true, characterData: true, subtree: true });
+  });
+
+  // ---------- Cabecera: se compacta al bajar y marca la sección que estás viendo ----------
+  const top = document.querySelector('.top');
+  if (top) {
+    const marcaScroll = () => top.classList.toggle('bajando', scrollY > 24);
+    marcaScroll();
+    addEventListener('scroll', marcaScroll, { passive: true });
+    const enlaces = [...document.querySelectorAll('.top nav a[href^="#"]')];
+    const objetivos = enlaces.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    if (objetivos.length && 'IntersectionObserver' in window) {
+      const visibles = new Map();
+      const io2 = new IntersectionObserver((es) => {
+        es.forEach((en) => visibles.set(en.target.id, en.isIntersecting ? en.intersectionRatio : 0));
+        let mejor = '', max = 0;
+        objetivos.forEach((o) => { const r = visibles.get(o.id) || 0; if (r > max) { max = r; mejor = o.id; } });
+        enlaces.forEach((a) => { if (a.getAttribute('href') === '#' + mejor) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      }, { rootMargin: '-30% 0px -50% 0px', threshold: [0, .25, .5, .75, 1] });
+      objetivos.forEach((o) => io2.observe(o));
+    }
   }
 
   // Pestañas simples (calendario de vacunas)
@@ -731,7 +790,7 @@
   // ---------- Entradas al hacer scroll: una por bloque, con escalonado corto ----------
   if (MOVIMIENTO && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('con-movimiento');
-    const bloques = document.querySelectorAll('main > section:not(.hero):not(.facts) .section-head, .services, .cards, .checks, .steps, .tool-ui, .visit .wrap > *, .faq details, .cta .wrap');
+    const bloques = document.querySelectorAll('main > section:not(.hero):not(.facts) .section-head, .services, .cards, .checks, .steps, .tool-ui, .visit .wrap > *, .faq details, .cta .wrap, .dc-trats, .dc-doc-grid, .dc-mosaico, .dc-res-lista');
     bloques.forEach((blq) => {
       blq.classList.add('rv');
       [...blq.children].forEach((h, i) => h.style.setProperty('--i', i));
@@ -745,21 +804,160 @@
   }
 })();
 
+// ---- Contadores: [data-count] cuenta de 0 al valor al entrar en pantalla (el HTML ya trae el valor final) ----
+(function () {
+  const els = document.querySelectorAll('[data-count]');
+  if (!els.length || !matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((en) => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const el = en.target, fin = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, t0 = performance.now(), dur = 900;
+    const paso = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = (fin * (1 - Math.pow(1 - k, 3))).toFixed(dec);
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    el.textContent = (0).toFixed(dec);
+    requestAnimationFrame(paso);
+  }), { threshold: 0.6 });
+  els.forEach((e) => io.observe(e));
+})();
+
 // ---- Demo personalizada: ?negocio=Nombre (o ?nombre=) pone ese nombre; ?tema= cambia la paleta ----
 // Los colores de la paleta se aplican en el <head> de cada plantilla (TEMAS en generar_plantillas.py).
 (function () {
   const q = new URLSearchParams(location.search);
-  const TEMAS = { sobrio: 'Sobrio', calido: 'Cálido', fresco: 'Fresco', moderno: 'Moderno' };
-  const tema = TEMAS[document.documentElement.dataset.tema] || '';
   let n = (q.get('negocio') || q.get('nombre') || '').replace(/\s+/g, ' ').trim();
-  const bar = document.querySelector('.demo-bar span');
-  if (!n) {
-    if (bar && tema) bar.textContent = `Así se vería esta página con la paleta ${tema}. Precios, horarios y dirección son de ejemplo.`;
-    return;
-  }
+  if (!n) return;
   if (n.length > 50) n = n.slice(0, 50).replace(/\s+\S*$/, '');
   const viejo = document.querySelector('[data-negocio]')?.textContent || '';
   document.querySelectorAll('[data-negocio]').forEach((e) => { e.textContent = n; });
   if (viejo) document.title = document.title.replace(viejo, n);
-  if (bar) bar.textContent = `Así se vería la página de ${n}${tema ? ` con la paleta ${tema}` : ''}. Precios, horarios y dirección son de ejemplo: los cambiamos por los tuyos.`;
+  document.documentElement.dataset.negocio = n;
+})();
+
+// ---- Panel de Andamio (solo en las demos): volver, probar la herramienta, colores y "la quiero" ----
+// El Estudio lo oculta en su vista previa y lo borra al exportar, así que todo aquí depende de que exista.
+(function () {
+  const panel = document.querySelector('.demo-bar');
+  if (!panel) return;
+  const raiz = document.documentElement;
+  const giro = panel.dataset.giro || '';
+  const negocio = raiz.dataset.negocio || '';
+  const NOMBRES = { sobrio: 'Sobrio', calido: 'Cálido', fresco: 'Fresco', moderno: 'Moderno' };
+  let temas = {};
+  try { temas = JSON.parse(panel.dataset.temas || '{}'); } catch (e) { temas = {}; }
+
+  // Textos: si la demo trae el nombre del prospecto, el panel habla de su página
+  const titulo = panel.querySelector('[data-demo-titulo]');
+  const avisoLargo = panel.querySelector('[data-demo-aviso-largo]');
+  if (negocio) {
+    if (titulo) titulo.textContent = `Así se vería ${negocio}`;
+    if (avisoLargo) avisoLargo.textContent = `Así se vería la página de ${negocio}. Los precios, los horarios y la dirección son de ejemplo: los cambiamos por los tuyos.`;
+  }
+
+  // Volver: si llegaste desde la página de Andamio, regresa al mismo punto; si no, a las demos
+  const volver = panel.querySelector('[data-volver]');
+  volver?.addEventListener('click', (ev) => {
+    let previa = null;
+    try { previa = document.referrer ? new URL(document.referrer) : null; } catch (e) { previa = null; }
+    const desdeAndamio = previa && previa.origin === location.origin && !/\/plantillas\/[^/]+\.html$/.test(previa.pathname);
+    if (desdeAndamio && history.length > 1) { ev.preventDefault(); history.back(); }
+  });
+
+  // "La quiero": WhatsApp de Andamio con el giro (y el nombre, si lo hay)
+  const wa = panel.dataset.andamioWa;
+  const temaActual = () => NOMBRES[raiz.dataset.tema] || '';
+  const mensaje = () => {
+    const t = temaActual();
+    return `Hola, vi la demo de ${giro}${negocio ? ` con el nombre ${negocio}` : ''}${t ? ` y la paleta ${t}` : ''}. Quiero una página así para mi negocio.`;
+  };
+  panel.querySelectorAll('[data-quiero]').forEach((a) => {
+    if (!wa) return;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    const poner = () => { a.href = `https://wa.me/${wa}?text=${encodeURIComponent(mensaje())}`; };
+    poner();
+    a.addEventListener('pointerdown', poner);
+    a.addEventListener('focus', poner);
+  });
+
+  // Colores: aplica la paleta al momento y la deja en la dirección para que sobreviva a recargar
+  const VARS = ['--brand', '--brand-ink', '--accent', '--bg', '--ink', '--soft'];
+  const radios = [...panel.querySelectorAll('input[data-tema]')];
+  const marcar = (k) => radios.forEach((r) => { r.checked = r.value === k; });
+  marcar(temas[raiz.dataset.tema] ? raiz.dataset.tema : '');
+  radios.forEach((r) => r.addEventListener('change', () => {
+    const k = r.value, t = temas[k];
+    VARS.forEach((v) => raiz.style.removeProperty(v));
+    if (t) { Object.keys(t).forEach((v) => raiz.style.setProperty(v, t[v])); raiz.dataset.tema = k; }
+    else delete raiz.dataset.tema;
+    marcar(k);
+    const url = new URL(location.href);
+    if (t) url.searchParams.set('tema', k); else url.searchParams.delete('tema');
+    history.replaceState(history.state, '', url);
+  }));
+
+  // Hoja "Sobre esta demo"
+  const hoja = panel.querySelector('.db-hoja');
+  const abrir = panel.querySelector('[data-hoja]');
+  if (hoja && typeof hoja.showModal === 'function') {
+    abrir?.addEventListener('click', () => hoja.showModal());
+    hoja.querySelector('[data-cerrar]')?.addEventListener('click', () => hoja.close());
+    hoja.addEventListener('click', (ev) => { if (ev.target === hoja) hoja.close(); });
+  } else if (abrir) {
+    abrir.hidden = true;
+  }
+
+  // Probar la herramienta: lleva a la primera herramienta del giro
+  const herramienta = document.querySelector('main section.tool[id]');
+  if (herramienta) {
+    panel.querySelectorAll('[data-probar]').forEach((b) => {
+      b.hidden = false;
+      b.addEventListener('click', () => {
+        if (hoja?.open) hoja.close();
+        const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        herramienta.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+        const foco = herramienta.querySelector('button, input, select, a[href]');
+        foco?.focus({ preventScroll: true });
+      });
+    });
+  }
+})();
+
+// ---- Vista previa del Estudio (herramienta interna, herramientas/estudio/) ----
+// Solo escucha mensajes de una ventana padre del mismo origen. Sin Estudio no hace nada.
+// Recibe { tipo: 'estudio', ops: [...] } y aplica cada operación con textContent o variables CSS,
+// nunca con HTML. Las mismas operaciones las aplica estudio.js al exportar la página.
+(function () {
+  if (window.parent === window) return;
+  const HREF_OK = /^(https:\/\/wa\.me\/|tel:|mailto:|https:\/\/www\.google\.com\/maps\/)/;
+  function aplicar(doc, ops) {
+    for (const op of ops) {
+      const nodos = op.sel ? doc.querySelectorAll(op.sel) : [];
+      if (op.t === 'texto') nodos.forEach((n) => { n.textContent = op.v; });
+      else if (op.t === 'ocultar') nodos.forEach((n) => { n.hidden = !!op.v; });
+      else if (op.t === 'href' && HREF_OK.test(op.v)) nodos.forEach((n) => { n.setAttribute('href', op.v); });
+      else if (op.t === 'msg') nodos.forEach((n) => { n.dataset.wa = op.v; });
+      else if (op.t === 'wa') nodos.forEach((n) => { n.setAttribute('href', `https://wa.me/${op.v}?text=${encodeURIComponent(n.dataset.wa || '')}`); });
+      else if (op.t === 'dato' && /^(whatsapp|telefono|horario)$/.test(op.k)) doc.body.dataset[op.k] = op.v;
+      else if (op.t === 'var' && /^--[a-z-]+$/.test(op.k)) doc.documentElement.style.setProperty(op.k, op.v);
+      else if (op.t === 'filas') nodos.forEach((tb) => { tb.replaceChildren(...op.v.map(([a, b]) => { const tr = doc.createElement('tr'); for (const c of [a, b]) { const td = doc.createElement('td'); td.textContent = c; tr.append(td); } return tr; })); });
+      else if (op.t === 'titulo') doc.title = op.v;
+      else if (op.t === 'correo') {
+        let a = doc.querySelector('.foot a.estudio-correo');
+        if (!op.v) { a?.remove(); continue; }
+        const pie = doc.querySelector('.foot .foot-contacto') || doc.querySelector('.foot .wrap');
+        if (!a && pie) { a = doc.createElement('a'); a.className = 'estudio-correo'; pie.append(a); }
+        if (a) { a.textContent = op.v; a.setAttribute('href', 'mailto:' + op.v); }
+      }
+    }
+  }
+  addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.source !== window.parent) return;
+    const d = e.data;
+    if (!d || d.tipo !== 'estudio' || !Array.isArray(d.ops)) return;
+    aplicar(document, d.ops);
+  });
+  window.parent.postMessage({ tipo: 'estudio-listo' }, location.origin);
 })();

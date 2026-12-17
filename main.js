@@ -4,7 +4,7 @@
 // y en MARCA / WHATSAPP de herramientas/generar_plantillas.py (luego regenera las plantillas).
 const CONTACTO = {
   marca: 'Andamio',                  // nombre provisional
-  whatsapp: '5213326155116',         // lada de país + número, sin espacios ni +
+  whatsapp: '523329192239',         // lada de país + número, sin espacios ni +
   correo: 'emmanuel.udiaz@gmail.com',
   ciudad: 'Guadalajara, Jalisco',
 };
@@ -81,9 +81,7 @@ function filtrarDemos(paquete) {
   if (tplTodo) tplTodo.hidden = !!paquete || verGiros?.getAttribute('aria-expanded') === 'true';
   if (paquete) {
     const n = tplItems.filter((li) => !li.hidden).length;
-    tplFiltro.querySelector('span').textContent = paquete === 'Tienda'
-      ? 'Ejemplo para Tienda: la demo de restaurante ya recibe pedidos; tu tienda suma catálogo, carrito y pago en línea.'
-      : `${n} ejemplos de giros que suelen elegir ${paquete}.`;
+    tplFiltro.querySelector('span').textContent = `${n} ejemplos de giros que suelen elegir la página ${paquete === 'Basica' ? 'básica' : 'completa'}.`;
   }
 }
 document.querySelectorAll('.plan-demos').forEach((a) => a.addEventListener('click', (e) => {
@@ -387,8 +385,4 @@ async function startScene(THREE) {
   }
 }
 
-// En pantallas táctiles no hay cursor: deja solo la explicación
-if (matchMedia('(pointer: coarse)').matches) {
-  document.querySelector('.stage-caption').textContent = 'Así se construye cada página: estructura, diseño, contenido y publicación.';
-}
 

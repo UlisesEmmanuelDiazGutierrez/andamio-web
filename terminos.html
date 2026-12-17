@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.170.0/ https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cloudflareinsights.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Términos del servicio · Andamio</title>
   <meta name="description" content="Condiciones del servicio de diseño y desarrollo de páginas web: pagos, entregas, cambios, cancelación y pagos atrasados.">
@@ -9,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=27">
   <style>
     .legal { max-width: 44rem; margin: 0 auto; padding: 3rem var(--gutter) 5rem; }
     .legal h1 { font-size: var(--t-xl); line-height: 1.05; font-variation-settings: "wdth" 85; margin: 1.5rem 0 1rem; }
@@ -28,36 +30,39 @@
   <main class="legal">
     <a href="index.html">Volver al inicio</a>
     <h1>Términos del servicio</h1>
-    <p>Última actualización: 13 de diciembre de 2026.</p>
+    <p>Última actualización: 17 de diciembre de 2026.</p>
     <p>Estos términos aplican a los servicios de diseño y desarrollo de páginas web que presta <strong>Andamio</strong>, equipo de diseño y desarrollo web en Guadalajara, Jalisco, México, integrado por Ulises Emmanuel Díaz Gutiérrez, Perla Esmeralda Cerpa Rodríguez y Saúl Ernesto Rojo Suárez (“nosotros”), a quien contrata (“tú”). Antes de empezar firmamos un contrato con estas mismas reglas, tu paquete, las fechas y los montos.</p>
 
     <h2>1. Precios</h2>
-    <p>Todos los precios están en pesos mexicanos y son finales: no se suma ningún impuesto ni cargo extra. Todos los paquetes incluyen dominio, hosting y SSL durante el primer año.</p>
+    <p>Todos los precios están en pesos mexicanos (MXN) y no incluyen IVA.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">Paquete</th><th scope="col">De contado</th><th scope="col">A 12 meses</th><th scope="col">Entrega</th><th scope="col">Rondas de cambios</th></tr></thead>
+        <thead><tr><th scope="col">Paquete</th><th scope="col">Precio</th><th scope="col">Entrega</th><th scope="col">Rondas de cambios</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Presencia</th><td>$5,900</td><td>$1,500 + 12 pagos de $370 (total $5,940)</td><td>7 días hábiles</td><td>1</td></tr>
-          <tr><th scope="row">Negocio</th><td>$12,900</td><td>$3,000 + 12 pagos de $830 (total $12,960)</td><td>14 días hábiles</td><td>2</td></tr>
-          <tr><th scope="row">Tienda</th><td>$29,900</td><td>No disponible</td><td>21 a 30 días hábiles</td><td>3</td></tr>
-          <tr><th scope="row">A la medida</th><td>Desde $45,000, por avances</td><td>No disponible</td><td>Según el proyecto</td><td>Según el proyecto</td></tr>
+          <tr><th scope="row">Página básica</th><td>$5,900 (precio de fundador: $4,900)</td><td>7 días hábiles</td><td>1</td></tr>
+          <tr><th scope="row">Página completa</th><td>De $14,900 a $24,900, según secciones y funciones</td><td>Desde 14 días hábiles, según el alcance</td><td>2</td></tr>
+          <tr><th scope="row">Póliza mensual</th><td>$2,500 al mes, pagada por adelantado</td><td>No aplica</td><td>No aplica</td></tr>
+          <tr><th scope="row">Tiendas en línea y apps a medida</th><td>Cotización personalizada</td><td>Según el proyecto</td><td>Según el proyecto</td></tr>
         </tbody>
       </table>
     </div>
     <ul>
-      <li><strong>De contado:</strong> 50% de anticipo para empezar y 50% cuando apruebas la versión final, antes de publicar.</li>
-      <li><strong>A 12 meses:</strong> pagas la entrada para empezar y el primer pago cuando la página se publica; después, un pago cada mes hasta completar 12.</li>
-      <li><strong>Extras:</strong> página adicional $1,500; hora de cambios $450; producto adicional en Tienda $30.</li>
-      <li><strong>Tienda:</strong> la comisión por venta (~3.5%) la cobra directamente la pasarela de pago (Mercado Pago o Stripe) a tu cuenta. No es un cobro nuestro.</li>
+      <li><strong>Forma de pago de la página:</strong> 50% de anticipo para empezar y 50% al entregar, cuando apruebas la versión final y antes de publicar. Para las tiendas y apps a medida, las fechas de pago se acuerdan por escrito en la cotización.</li>
+      <li><strong>Precio de fundador:</strong> los primeros 5 clientes pagan la página básica en $4,900 en lugar de $5,900, a cambio de permiso para mostrar su página como ejemplo de nuestro trabajo. Cuando se acaben los 5 lugares, el precio es $5,900.</li>
+      <li><strong>Extras:</strong> página adicional $1,500; hora de cambios $450.</li>
+      <li><strong>Tiendas:</strong> la comisión por venta (~3.5%) la cobra directamente la pasarela de pago (Mercado Pago o Stripe) a tu cuenta. No es un cobro nuestro.</li>
+      <li><strong>Facturas:</strong> por ahora no emitimos facturas. Estamos terminando nuestro registro y avisaremos cuando podamos emitirlas.</li>
     </ul>
 
-    <h2>2. Mantenimiento (opcional)</h2>
-    <p>Se paga mes a mes y lo puedes contratar en cualquier momento:</p>
+    <h2>2. Póliza mensual</h2>
+    <p>La póliza cuesta $2,500 al mes, se paga por adelantado cada mes y la puedes contratar junto con tu página o después. Incluye:</p>
     <ul>
-      <li><strong>Básico, $290 al mes:</strong> dominio, hosting y SSL desde el segundo año, respaldos y ajustes técnicos. Los cambios cuestan $450 por hora y te decimos cuántas horas lleva antes de empezar.</li>
-      <li><strong>Completo, $790 al mes:</strong> lo mismo que el Básico, más 1 hora de cambios menores al mes. Las horas que no uses no se acumulan.</li>
-      <li>Sin mantenimiento, los cambios cuestan $450 por hora. Desde el segundo año, si no contratas el Básico, te entregamos los archivos de tu página y el acceso a tu dominio para que la alojes donde quieras.</li>
-      <li>Puedes cambiar de plan avisándonos antes de que empiece el mes.</li>
+      <li>Hosting y dominio funcionando, con el dominio a tu nombre.</li>
+      <li>Tu ficha de Google Maps al día.</li>
+      <li>Ayuda con tus reseñas: para pedirlas y para responderlas.</li>
+      <li>Cambios a tu página: textos, fotos, precios u horarios. Los cambios que se salgan de lo acordado al firmar, como un rediseño, se cotizan a $450 por hora y te decimos cuántas horas llevan antes de empezar.</li>
+      <li>Un reporte mensual de resultados, con números.</li>
+      <li>Sin póliza, los cambios cuestan $450 por hora. Si no la contratas, te entregamos los archivos de tu página y el acceso a tu dominio para que la alojes donde quieras.</li>
     </ul>
 
     <h2>3. Plazos y entrega de tu material</h2>
@@ -79,9 +84,8 @@
 
     <h2>6. Cancelación</h2>
     <ul>
-      <li>Puedes cancelar el mantenimiento cuando quieras, avisando con un mes de anticipación.</li>
-      <li>Si pagas tu página a 12 meses, los pagos que falten se siguen pagando en sus fechas, o los liquidas de una vez.</li>
-      <li>Al terminar de pagar, te entregamos los archivos de tu página y el acceso a tu dominio.</li>
+      <li>Puedes cancelar la póliza cuando quieras, avisando con un mes de anticipación.</li>
+      <li>Al terminar de pagar tu página, te entregamos los archivos de tu página y el acceso a tu dominio.</li>
     </ul>
 
     <h2>7. Reembolsos</h2>
