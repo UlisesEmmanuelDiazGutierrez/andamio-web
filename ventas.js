@@ -1,7 +1,7 @@
 // ===== Precios y diagnóstico =====
 // Va aparte de main.js para que, si algo de la escena 3D falla, el diagnóstico y los precios sigan funcionando.
 
-// Precios en pesos mexicanos (MXN), sin IVA.
+// Precios en pesos mexicanos (MXN). Los de lista no llevan IVA; si el cliente pide factura se suma el 16% (interruptor «Ver precios con factura»).
 // Cámbialos aquí y se actualizan las tarjetas, el sello de oferta, el diagnóstico y la calculadora. Las cifras
 // escritas a mano en index.html (héroe, #paquetes, #comparar, preguntas), consultorios-dentales.html, terminos.html
 // y CONTRATO_BASE.md se cambian aparte. herramientas/generar_plantillas.py lee estos valores para el panel de las demos.
@@ -12,6 +12,9 @@ const PRECIOS = {
   Basica: { pagina: 5900, fundador: 4900 },     // con FUNDADOR.activo se cobra el de fundador
   Completa: { pagina: 14900, hasta: 24900 },    // el precio final depende de secciones y funciones
 };
+const IVA = 0.16;                // se suma solo si el cliente pide factura
+let conFactura = false;          // lo cambia el interruptor #iva-toggle
+const conIva = (n) => (conFactura ? Math.round(n * (1 + IVA)) : n);
 const POLIZA = 2500;             // al mes, pagada por adelantado
 const HORA_CAMBIOS = 450;        // cambios que se salen de lo que cubre la póliza
 const NOMBRES = { Basica: 'página básica', Completa: 'página completa', Poliza: 'póliza mensual', Medida: 'tienda o app a la medida' };
@@ -36,42 +39,49 @@ function el(tag, attrs = {}, ...kids) {
 }
 
 // Lo que se ve como precio en cada tarjeta y en el resultado del diagnóstico.
+// Debajo del precio va, en chico, si lleva IVA o no (depende del interruptor).
+const notaIva = () => el('p', { class: 'price-iva' }, conFactura ? 'IVA incluido (16%)' : '+16% IVA si necesitas factura');
 function bloquePrecio(paquete) {
   if (paquete === 'Basica') {
     const p = PRECIOS.Basica;
-    if (!fundadorVigente()) return [el('p', { class: 'price' }, pesos2(p.pagina))];
+    if (!fundadorVigente()) return [el('p', { class: 'price' }, pesos(conIva(p.pagina))), notaIva()];
     return [
       el('p', { class: 'price price-fund' },
-        el('s', { class: 'price-old' }, el('span', { class: 'sr-only' }, 'antes '), pesos2(p.pagina)), ' ',
-        el('strong', { class: 'price-now' }, el('span', { class: 'sr-only' }, 'ahora '), pesos2(p.fundador))),
+        el('s', { class: 'price-old' }, el('span', { class: 'sr-only' }, 'antes '), pesos(conIva(p.pagina))), ' ',
+        el('strong', { class: 'price-now' }, el('span', { class: 'sr-only' }, 'ahora '), pesos(conIva(p.fundador)))),
+      notaIva(),
       el('p', { class: 'price-note' }, `Precio de fundador para nuestros primeros ${FUNDADOR.lugares} clientes`),
     ];
   }
   if (paquete === 'Completa') {
     const c = PRECIOS.Completa;
     return [
-      el('p', { class: 'price price-range' }, pesos(c.pagina), el('span', { class: 'unit' }, ' a '), pesos(c.hasta)),
+      el('p', { class: 'price price-range' }, pesos(conIva(c.pagina)), el('span', { class: 'unit' }, ' a '), pesos(conIva(c.hasta))),
+      notaIva(),
       el('p', { class: 'price-note' }, 'Según las secciones y funciones que lleve'),
     ];
   }
   if (paquete === 'Poliza') {
-    return [el('p', { class: 'price' }, pesos(POLIZA), ' ', el('span', { class: 'unit' }, 'al mes'))];
+    return [el('p', { class: 'price' }, pesos(conIva(POLIZA)), ' ', el('span', { class: 'unit' }, 'al mes')), notaIva()];
   }
   return [el('p', { class: 'price price-quote' }, 'Cotización personalizada')];
 }
 
 // Una línea con el precio, para los mensajes de WhatsApp.
 function resumenPrecio(paquete) {
-  if (paquete === 'Basica') return fundadorVigente() ? `${pesos(PRECIOS.Basica.fundador)} (precio de fundador)` : pesos(PRECIOS.Basica.pagina);
-  if (paquete === 'Completa') return `de ${pesos(PRECIOS.Completa.pagina)} a ${pesos(PRECIOS.Completa.hasta)}`;
-  if (paquete === 'Poliza') return `${pesos(POLIZA)} al mes`;
+  if (paquete === 'Basica') return fundadorVigente() ? `${pesos(conIva(PRECIOS.Basica.fundador))} (precio de fundador)` : pesos(conIva(PRECIOS.Basica.pagina));
+  if (paquete === 'Completa') return `de ${pesos(conIva(PRECIOS.Completa.pagina))} a ${pesos(conIva(PRECIOS.Completa.hasta))}`;
+  if (paquete === 'Poliza') return `${pesos(conIva(POLIZA))} al mes`;
   return 'cotización personalizada';
 }
+
+// El mensaje dice con qué precio se quedó el cliente: con factura (IVA incluido) o sin factura.
+const textoFactura = () => (conFactura ? 'Precio con factura (IVA incluido).' : 'Precio sin factura.');
 
 function mensajePaquete(paquete) {
   if (paquete === 'Medida') return 'Hola, quiero cotizar una tienda en línea o una app a la medida.';
   const que = paquete === 'Poliza' ? 'la póliza mensual' : `la ${NOMBRES[paquete]}`;
-  return `Hola, me interesa ${que}: ${resumenPrecio(paquete)}.`;
+  return `Hola, me interesa ${que}: ${resumenPrecio(paquete)}. ${textoFactura()}`;
 }
 
 // ---- Tarjetas de precios ----
@@ -94,7 +104,14 @@ function pintarPrecios() {
     s.querySelectorAll('[data-sello-monto]').forEach((t) => { t.textContent = `-${pesos(ahorroFundador())}`; });
   });
   document.querySelectorAll('[data-fundador]').forEach((n) => { n.hidden = !fundadorVigente(); });
-  document.querySelectorAll('[data-precio-basica]').forEach((n) => { n.textContent = pesos(precioBasica()); });
+  document.querySelectorAll('[data-precio-basica]').forEach((n) => { n.textContent = pesos(conIva(precioBasica())); });
+  document.querySelectorAll('[data-precio-lista]').forEach((n) => { n.textContent = pesos(conIva(PRECIOS.Basica.pagina)); });
+  document.querySelectorAll('[data-precio-poliza]').forEach((n) => { n.textContent = pesos(conIva(POLIZA)); });
+  document.querySelectorAll('[data-precio-completa]').forEach((n) => { n.textContent = `${pesos(conIva(PRECIOS.Completa.pagina))} a ${pesos(conIva(PRECIOS.Completa.hasta))}`; });
+  document.querySelectorAll('[data-iva-leyenda]').forEach((n) => {
+    n.textContent = conFactura ? 'Los precios de abajo ya incluyen el 16% de IVA.' : 'Si necesitas factura, se suma el 16% de IVA.';
+  });
+  document.querySelectorAll('[data-pie-iva]').forEach((n) => { n.textContent = conFactura ? 'IVA incluido' : '+16% IVA si necesitas factura'; });
   pintarResultado();
 }
 
@@ -129,7 +146,7 @@ function prepararCalculadora() {
     const ticket = num('ticket');
     const clientes = num('clientes');
     total.textContent = pesos(ticket * clientes * 12);
-    const unico = precioBasica();
+    const unico = conIva(precioBasica());
     if (!ticket) {
       recupera.textContent = 'Escribe cuánto te deja un cliente para ver en cuánto tiempo se paga tu página.';
       return;
@@ -142,6 +159,76 @@ function prepararCalculadora() {
   pintar();
 }
 prepararCalculadora();
+
+
+// ---- Interruptor «Ver precios con factura (IVA incluido)» ----
+function prepararIVA() {
+  const t = document.getElementById('iva-toggle');
+  if (!t) return;
+  t.addEventListener('change', () => { conFactura = t.checked; pintarPrecios(); prepararCalcPacientes.pintar?.(); document.getElementById('calc-perdida')?.dispatchEvent(new Event('input')); });
+}
+
+// ---- Formulario de factura (modal): arma un mensaje de WhatsApp. La página no guarda nada. ----
+const REGIMENES = { 601: 'General de Ley Personas Morales', 603: 'Personas Morales con Fines no Lucrativos', 605: 'Sueldos y Salarios', 606: 'Arrendamiento', 612: 'Personas Físicas con Actividades Empresariales y Profesionales', 621: 'Incorporación Fiscal', 626: 'RESICO' };
+const USOS_CFDI = { G03: 'Gastos en general', I04: 'Equipo de cómputo y accesorios', S01: 'Sin efectos fiscales' };
+function prepararFactura() {
+  const dlg = document.getElementById('factura');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const f = dlg.querySelector('form');
+  const aviso = dlg.querySelector('[data-factura-error]');
+  document.querySelectorAll('[data-abrir-factura]').forEach((b) => b.addEventListener('click', () => { aviso.textContent = ''; dlg.showModal(); }));
+  dlg.querySelectorAll('[data-cerrar-factura]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // clic fuera de la tarjeta
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (n) => f.elements[n].value.trim();
+    const rfc = v('rfc').toUpperCase().replace(/\s+/g, '');
+    const cp = v('cp');
+    const mal = [];
+    if (!/^[A-ZÑ&0-9]{12,13}$/.test(rfc)) mal.push(['rfc', 'El RFC lleva 12 o 13 caracteres, sin espacios.']);
+    if (!/^\d{5}$/.test(cp)) mal.push(['cp', 'El código postal lleva 5 números.']);
+    f.querySelectorAll('[aria-invalid]').forEach((c) => c.removeAttribute('aria-invalid'));
+    if (mal.length) {
+      mal.forEach(([n]) => f.elements[n].setAttribute('aria-invalid', 'true'));
+      aviso.textContent = mal.map((m) => m[1]).join(' ');
+      f.elements[mal[0][0]].focus();
+      return;
+    }
+    aviso.textContent = '';
+    const texto = [
+      'Hola, necesito factura. Estos son mis datos:',
+      `• RFC: ${rfc}`,
+      `• Razón social: ${v('razon')}`,
+      `• Régimen fiscal: ${v('regimen')} ${REGIMENES[v('regimen')] || ''}`.trim(),
+      `• Código postal: ${cp}`,
+      `• Uso de CFDI: ${v('uso')} ${USOS_CFDI[v('uso')] || ''}`.trim(),
+      `• Correo: ${v('correo')}`,
+      'Te mando mi Constancia de Situación Fiscal en PDF por aquí.',
+    ].join('\n');
+    const wa = typeof CONTACTO !== 'undefined' ? CONTACTO.whatsapp : '523329192239';
+    window.open(`https://wa.me/${wa}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    dlg.close();
+    f.reset();
+  });
+}
+
+// ---- Calculadora de la landing para dentistas: ¿cuántos pacientes pagan tu página? ----
+function prepararCalcPacientes() {
+  const f = document.getElementById('calc-pacientes');
+  if (!f) return;
+  const out = f.querySelector('[data-pacientes]');
+  const pintar = () => {
+    const consulta = Math.max(0, Math.round(Number(f.elements.consulta.value) || 0));
+    const precio = conIva(precioBasica());
+    if (!consulta) { out.textContent = 'Escribe cuánto cobras por una consulta y te decimos cuántos pacientes nuevos pagan tu página.'; return; }
+    const n = Math.ceil(precio / consulta);
+    out.textContent = `Tu página cuesta ${pesos(precio)}. Con ${n} ${n === 1 ? 'paciente nuevo' : 'pacientes nuevos'} que paguen ${pesos(consulta)} de consulta, ya se pagó.`;
+  };
+  f.addEventListener('input', pintar);
+  f.addEventListener('submit', (e) => e.preventDefault());
+  prepararCalcPacientes.pintar = pintar;
+  pintar();
+}
 
 // ---- Diagnóstico ----
 // Paletas de la demo: mismos nombres que TEMAS en herramientas/generar_plantillas.py.
@@ -278,6 +365,9 @@ if (diag) {
 }
 
 pintarPrecios();
+prepararIVA();
+prepararFactura();
+prepararCalcPacientes();
 
 // ===== Animaciones: contadores, aparición escalonada y mapa =====
 (function () {

@@ -5,6 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.170.0/ https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cloudflareinsights.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
   <title>Páginas web para consultorios dentales en Guadalajara · Andamio</title>
   <meta name="description" content="Páginas web para dentistas de Guadalajara: agenda por WhatsApp, Google Maps, reseñas de pacientes y diseño para celular. Desde $4,900 MXN, 50% al empezar y 50% al entregar.">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Andamio","description":"Equipo de tres personas en Guadalajara que hace páginas web para negocios y consultorios en México: página, Google Maps y WhatsApp trabajando juntos.","telephone":"+523329192239","areaServed":[{"@type":"City","name":"Guadalajara"},{"@type":"Country","name":"México"}],"address":{"@type":"PostalAddress","addressLocality":"Guadalajara","addressRegion":"Jalisco","addressCountry":"MX"},"knowsLanguage":"es-MX","serviceType":"Diseño y desarrollo de páginas web"}</script>
@@ -18,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=29">
 </head>
-<body data-nicho="mi consultorio dental">
+<body class="dp-page" data-nicho="mi consultorio dental">
   <a class="skip" href="#paquetes">Saltar a los paquetes</a>
 
   <header class="nav">
@@ -54,8 +55,12 @@
           <li><strong>Desde <span data-precio-basica>$4,900</span></strong>: 50% para empezar y 50% al entregar</li>
         </ul>
       </div>
-      <figure class="dp-foto">
-        <img src="plantillas/img/consultorio-dental.webp?v=27" alt="Consultorio dental luminoso con sillón naranja y lámpara" width="1600" height="1067" fetchpriority="high">
+      <figure class="dp-phone-wrap">
+        <div class="dp-phone" aria-hidden="true">
+          <span class="dp-notch"></span>
+          <div class="dp-phone-screen"><iframe src="plantillas/consultorio-dental.html" title="Página de ejemplo de un consultorio dental, vista en celular" tabindex="-1" loading="lazy"></iframe></div>
+        </div>
+        <figcaption>Así se ve tu página en el celular de tus pacientes. <a href="plantillas/consultorio-dental.html">Ábrela completa</a>.</figcaption>
       </figure>
     </section>
 
@@ -78,6 +83,31 @@
           <p>Alguien lee tus reseñas, quiere agendar y no sabe cómo. Si escribirte no es fácil, le escribe a otro.</p>
         </li>
       </ul>
+
+      <div class="dp-google" role="group" aria-label="Cómo se ve un consultorio en Google, sin página y con página">
+        <article class="dp-g dp-g-sin">
+          <p class="dp-g-tag">Sin página</p>
+          <p class="dp-g-title">Tu consultorio dental</p>
+          <p class="dp-g-meta">Dentista · Guadalajara</p>
+          <ul>
+            <li>Sin sitio web</li>
+            <li>Sin horario</li>
+            <li>Sin botón para agendar</li>
+          </ul>
+        </article>
+        <article class="dp-g dp-g-con">
+          <p class="dp-g-tag">Con página</p>
+          <p class="dp-g-title">Tu consultorio dental</p>
+          <p class="dp-g-meta">Dentista · Guadalajara · <span class="dp-abierto">Abierto ahora</span></p>
+          <ul>
+            <li>Tratamientos, doctora y reseñas en un solo lugar</li>
+            <li>Mapa y horario a la vista</li>
+            <li>Botón para agendar por WhatsApp</li>
+          </ul>
+          <p class="dp-g-chips"><span>Sitio web</span><span>Cómo llegar</span><span>Agendar</span></p>
+        </article>
+        <p class="dp-g-note">Ilustración de ejemplo del resultado en Google.</p>
+      </div>
     </section>
 
     <section id="incluye" class="dp-incluye">
@@ -111,6 +141,11 @@
           <h3>Diseño para celular</h3>
           <p>Se ve y se usa bien en el teléfono, que es desde donde te buscan: letras legibles, botones al alcance del pulgar y carga rápida.</p>
         </li>
+        <li>
+          <svg class="dp-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01"/></svg>
+          <h3>Preguntas de tus pacientes</h3>
+          <p>¿Duele? ¿Aceptan tarjeta? ¿Atienden urgencias? Respondidas en la página, para que no te lo pregunten uno por uno.</p>
+        </li>
       </ul>
     </section>
 
@@ -126,6 +161,7 @@
         </div>
         <div class="dp-demo-txt">
           <h3>Página de ejemplo: consultorio dental</h3>
+          <p class="dp-imagina">Imagina esta página con tu nombre, tus fotos y tu horario, lista en 7 días hábiles.</p>
           <ul>
             <li>Tratamientos con precios de referencia</li>
             <li>Calculadora de pagos por tratamiento</li>
@@ -138,21 +174,46 @@
       </div>
     </section>
 
+    <section id="pacientes" class="dp-calc">
+      <div class="section-head">
+        <h2>¿Cuántos pacientes nuevos necesitas para pagar tu página?</h2>
+        <p>Escribe cuánto cobras en promedio por una consulta.</p>
+      </div>
+      <form id="calc-pacientes" class="dp-calc-form" novalidate>
+        <label for="consulta">Precio promedio de tu consulta</label>
+        <span class="dp-calc-in"><span aria-hidden="true">$</span><input id="consulta" name="consulta" type="number" inputmode="numeric" min="0" step="50" value="500"></span>
+        <p class="dp-calc-out" data-pacientes aria-live="polite"></p>
+      </form>
+    </section>
+
     <section id="paquetes" class="pricing">
       <div class="section-head">
         <h2>Los paquetes, explicados para dentistas</h2>
-        <p>Precios en pesos mexicanos (MXN), sin IVA. Pagas <strong>50% para empezar</strong> y <strong>50% al entregar</strong>. La póliza mensual se paga por adelantado cada mes.</p>
+        <p>Precios en pesos mexicanos (MXN). <span data-iva-leyenda>Si necesitas factura, se suma el 16% de IVA.</span> Pagas <strong>50% para empezar</strong> y <strong>50% al entregar</strong>, con contrato simple. La póliza mensual se paga por adelantado cada mes.</p>
       </div>
 
-      <div class="plans">
+      <div class="pay-tools">
+        <label class="iva-switch"><input type="checkbox" id="iva-toggle" role="switch"><span class="iva-track" aria-hidden="true"></span><span>Ver precios con factura (IVA incluido)</span></label>
+        <button type="button" class="btn btn-small btn-line" data-abrir-factura>Necesito factura</button>
+      </div>
+      <p class="guarantee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><strong>Ves tu demo antes de pagar.</strong> Si no te gusta el diseño, no pagas nada.</span></p>
+
+      <div class="plans plans-3">
         <article data-paquete="Basica" class="plan" data-tilt>
           <svg class="sello" viewBox="0 0 100 100" role="img" aria-label="Oferta: menos $1,000"><polygon class="sello-borde" points="50.0,2.0 56.2,6.9 63.5,3.9 68.1,10.4 76.0,9.6 78.5,17.1 86.3,18.6 86.6,26.5 93.7,30.1 91.7,37.7 97.5,43.2 93.5,50.0 97.5,56.8 91.7,62.3 93.7,69.9 86.6,73.5 86.3,81.4 78.5,82.9 76.0,90.4 68.1,89.6 63.5,96.1 56.2,93.1 50.0,98.0 43.8,93.1 36.5,96.1 31.9,89.6 24.0,90.4 21.5,82.9 13.7,81.4 13.4,73.5 6.3,69.9 8.3,62.3 2.5,56.8 6.5,50.0 2.5,43.2 8.3,37.7 6.3,30.1 13.4,26.5 13.7,18.6 21.5,17.1 24.0,9.6 31.9,10.4 36.5,3.9 43.8,6.9"/><circle class="sello-aro" cx="50" cy="50" r="38"/><text class="sello-t1" x="50" y="43" text-anchor="middle">OFERTA</text><text class="sello-t2" data-sello-monto x="50" y="64" text-anchor="middle">-$1,000</text></svg>
-          <div class="mini-stack" style="--n:1"><i></i></div>
+          <div class="plan-mini" aria-hidden="true">
+            <i class="pm-bar"></i>
+            <div class="pm-body">
+              <div class="pm-txt"><b></b><b></b><b></b><em></em></div>
+              <img src="plantillas/img/dental-doctora.webp?v=29" alt="" width="900" height="1273" loading="lazy">
+            </div>
+          </div>
           <h3>Página básica</h3>
           <p class="plan-for">Para que tus pacientes te encuentren y te escriban.</p>
           <p class="plan-ideal">Ideal si estás empezando o solo necesitas aparecer.</p>
           <div class="price-box">
-            <p class="price price-fund"><s class="price-old"><span class="sr-only">antes </span>$5,900.00</s> <strong class="price-now"><span class="sr-only">ahora </span>$4,900.00</strong></p>
+            <p class="price price-fund"><s class="price-old"><span class="sr-only">antes </span>$5,900</s> <strong class="price-now"><span class="sr-only">ahora </span>$4,900</strong></p>
+            <p class="price-iva">+16% IVA si necesitas factura</p>
             <p class="price-note">Precio de fundador para nuestros primeros 5 clientes</p>
           </div>
           <ul>
@@ -173,6 +234,7 @@
           <p class="plan-ideal">Para consultorios con varios tratamientos o varios doctores.</p>
           <div class="price-box">
             <p class="price price-range">$14,900<span class="unit"> a </span>$24,900</p>
+            <p class="price-iva">+16% IVA si necesitas factura</p>
             <p class="price-note">Según las secciones y funciones que lleve</p>
           </div>
           <ul>
@@ -193,6 +255,7 @@
           <p class="plan-ideal">Se contrata junto con tu página o después.</p>
           <div class="price-box">
             <p class="price">$2,500 <span class="unit">al mes</span></p>
+            <p class="price-iva">+16% IVA si necesitas factura</p>
           </div>
           <ul>
             <li>Hosting y dominio funcionando</li>
@@ -204,27 +267,38 @@
           <p class="plan-time">Pagada por adelantado cada mes</p>
           <a class="btn" data-wa="Hola, me interesa la póliza mensual." href="#contacto">Quiero la póliza</a>
         </article>
-
-        <article data-paquete="Medida" class="plan" data-tilt>
-          <div class="mini-stack" style="--n:5"><i></i><i></i><i></i><i></i><i></i></div>
-          <h3>Tiendas en línea y apps a medida</h3>
-          <p class="plan-for">Si además quieres vender productos o un sistema propio.</p>
-          <p class="plan-ideal">Por ejemplo, un sistema de citas o expedientes hecho para tu consultorio.</p>
-          <div class="price-box">
-            <p class="price price-quote">Cotización personalizada</p>
-          </div>
-          <ul>
-            <li>Tienda con catálogo, carrito y pagos en línea</li>
-            <li>Apps y sistemas a tu medida</li>
-            <li>Un precio cerrado antes de empezar</li>
-          </ul>
-          <p class="plan-time">Plazo según el proyecto</p>
-          <a class="btn btn-ghost" data-wa="Hola, quiero cotizar una tienda en línea o una app a la medida." href="#contacto">Pedir cotización</a>
-        </article>
       </div>
 
-      <p class="founder" data-fundador><strong>Precio de fundador.</strong> Somos un equipo nuevo. Nuestros primeros 5 clientes pagan la página básica en <s><span class="sr-only">antes </span>$5,900</s> <span class="sr-only">ahora </span>$4,900.</p>
       <p class="price-terms">Cancelación, pagos atrasados y entrega de tu material: <a href="terminos.html">lee los términos del servicio</a>. Los detalles de cada paquete están en <a href="index.html#paquetes">la página principal</a>.</p>
+    </section>
+
+    <section id="reporte" class="report-sec">
+      <div class="section-head">
+        <h2>Cada mes te mandamos un reporte con números</h2>
+        <p>Con la póliza sabes cuánta gente vio tu página y cuántos te escribieron. Así se ve:</p>
+      </div>
+      <figure class="report">
+        <figcaption><span>Reporte mensual</span><b class="tag-ejemplo">Ejemplo</b></figcaption>
+        <ul class="report-stats">
+          <li><strong>312</strong><span>visitas a tu página</span></li>
+          <li><strong>41</strong><span>clics al botón de WhatsApp</span></li>
+          <li><strong>9</strong><span>citas</span></li>
+        </ul>
+        <p class="report-note">Ejemplo ilustrativo. No son cifras de un cliente real.</p>
+      </figure>
+    </section>
+
+    <section id="fundador" class="founder-block" data-fundador>
+      <div class="founder-copy">
+        <h2>Sé uno de nuestros 5 clientes fundador</h2>
+        <p>Somos un equipo nuevo y queremos que nuestras primeras páginas sean las mejores que hayamos hecho. Por eso la página básica te cuesta <s><span class="sr-only">antes </span><span data-precio-lista>$5,900</span></s> <strong><span class="sr-only">ahora </span><span data-precio-basica>$4,900</span></strong>.</p>
+        <ul>
+          <li>Ves tu demo antes de pagar. Si no te gusta el diseño, no pagas nada.</li>
+          <li>Tu página lista en 7 días hábiles.</li>
+          <li>A cambio, nos dejas mostrar tu página como ejemplo de nuestro trabajo.</li>
+        </ul>
+        <a class="btn btn-yellow" data-wa="Hola, vi su página para dentistas y quiero ser uno de los 5 clientes fundador." href="#contacto">Quiero mi lugar de fundador</a>
+      </div>
     </section>
 
     <section id="preguntas" class="faq">
@@ -246,11 +320,12 @@
         </details>
         <details>
           <summary>¿Dan factura?</summary>
-          <p>Por ahora no, estamos terminando nuestro registro y muy pronto emitiremos factura.</p>
+          <p>Sí. Si necesitas factura, al precio se le suma el 16% de IVA. Mándanos tus datos y te la enviamos por correo.</p>
+          <p><button type="button" class="btn btn-small btn-ghost" data-abrir-factura>Necesito factura</button></p>
         </details>
         <details>
           <summary>¿Cómo se paga?</summary>
-          <p>Pagas 50% para empezar y 50% al entregar, antes de publicar tu versión final. La póliza mensual se paga por adelantado cada mes. Los precios son en pesos mexicanos y no incluyen IVA.</p>
+          <p>Pagas 50% para empezar y 50% al entregar, antes de publicar tu versión final. La póliza mensual se paga por adelantado cada mes. Los precios son en pesos mexicanos. Si necesitas factura, se les suma el 16% de IVA.</p>
         </details>
       </div>
     </section>
@@ -284,7 +359,48 @@
     <span><a href="index.html">Todos los giros</a> · <a href="aviso-de-privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos del servicio</a> · © <span id="year"></span></span>
   </footer>
 
-  <script src="main.js?v=27" defer></script>
-  <script src="ventas.js?v=27" defer></script>
+  <div class="dp-fija">
+    <a class="btn btn-yellow" data-wa="Hola, vi su página para dentistas y quiero mi página para mi consultorio dental." href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8 18.6z"/></svg>Quiero mi página</a>
+  </div>
+
+  <dialog id="factura" class="modal" aria-labelledby="factura-t">
+    <form class="modal-card">
+      <h2 id="factura-t">Necesito factura</h2>
+      <p class="modal-sub">Llena tus datos y se arma un mensaje de WhatsApp para nosotros. Esta página no guarda nada.</p>
+      <label>RFC<input name="rfc" required minlength="12" maxlength="13" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <label>Razón social<input name="razon" required autocomplete="organization"></label>
+      <label>Régimen fiscal
+        <select name="regimen" required>
+          <option value="" disabled selected>Elige uno</option>
+          <option value="601">601 General de Ley Personas Morales</option>
+          <option value="603">603 Personas Morales con Fines no Lucrativos</option>
+          <option value="605">605 Sueldos y Salarios</option>
+          <option value="606">606 Arrendamiento</option>
+          <option value="612">612 Personas Físicas con Actividades Empresariales y Profesionales</option>
+          <option value="621">621 Incorporación Fiscal</option>
+          <option value="626">626 RESICO</option>
+        </select>
+      </label>
+      <label>Código postal fiscal<input name="cp" required inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
+      <label>Uso de CFDI
+        <select name="uso" required>
+          <option value="" disabled selected>Elige uno</option>
+          <option value="G03">G03 Gastos en general</option>
+          <option value="I04">I04 Equipo de cómputo y accesorios</option>
+          <option value="S01">S01 Sin efectos fiscales</option>
+        </select>
+      </label>
+      <label>Correo para enviarte la factura<input name="correo" type="email" required autocomplete="email"></label>
+      <p class="modal-nota">Si puedes, mándanos también tu Constancia de Situación Fiscal en PDF por WhatsApp.</p>
+      <p class="modal-error" data-factura-error role="alert"></p>
+      <div class="modal-actions">
+        <button type="submit" class="btn">Enviar por WhatsApp</button>
+        <button type="button" class="btn btn-ghost" data-cerrar-factura>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="main.js?v=29" defer></script>
+  <script src="ventas.js?v=29" defer></script>
 </body>
 </html>

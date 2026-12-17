@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=29">
   <!-- three.js viene de jsDelivr; el navegador comprueba que el archivo sea exactamente el de la versión 0.170.0.
        Si cambias la versión, actualiza este hash (data.jsdelivr.com) y la ruta en CSP_SITIO de generar_plantillas.py. -->
   <script type="importmap">{"imports":{},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js":"sha256-zh+kGN4WoZSVqfcklVgOMBXXdFwpbTzgSFiX+QLd7fs="}}</script>
@@ -184,8 +184,14 @@
     <section id="paquetes" class="pricing">
       <div class="section-head">
         <h2>¿Cuánto cuesta tu página?</h2>
-        <p>Precios en pesos mexicanos (MXN), sin IVA. Pagas <strong>50% para empezar</strong> y <strong>50% al entregar</strong>. La póliza mensual se paga por adelantado cada mes.</p>
+        <p>Precios en pesos mexicanos (MXN). <span data-iva-leyenda>Si necesitas factura, se suma el 16% de IVA.</span> Pagas <strong>50% para empezar</strong> y <strong>50% al entregar</strong>, con contrato simple. La póliza mensual se paga por adelantado cada mes.</p>
       </div>
+
+      <div class="pay-tools">
+        <label class="iva-switch"><input type="checkbox" id="iva-toggle" role="switch"><span class="iva-track" aria-hidden="true"></span><span>Ver precios con factura (IVA incluido)</span></label>
+        <button type="button" class="btn btn-small btn-line" data-abrir-factura>Necesito factura</button>
+      </div>
+      <p class="guarantee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><strong>Ves tu demo antes de pagar.</strong> Si no te gusta el diseño, no pagas nada.</span></p>
 
       <div class="all-include">
         <h3>Todos los paquetes incluyen</h3>
@@ -206,7 +212,8 @@
           <p class="plan-for">Una página bien hecha para que te encuentren y te escriban.</p>
           <p class="plan-ideal">Ideal para fondas, talleres, estéticas y gimnasios.</p>
           <div class="price-box">
-            <p class="price price-fund"><s class="price-old"><span class="sr-only">antes </span>$5,900.00</s> <strong class="price-now"><span class="sr-only">ahora </span>$4,900.00</strong></p>
+            <p class="price price-fund"><s class="price-old"><span class="sr-only">antes </span>$5,900</s> <strong class="price-now"><span class="sr-only">ahora </span>$4,900</strong></p>
+            <p class="price-iva">+16% IVA si necesitas factura</p>
             <p class="price-note">Precio de fundador para nuestros primeros 5 clientes</p>
           </div>
           <ul>
@@ -228,6 +235,7 @@
           <p class="plan-ideal">Ideal para consultorios, despachos, inmobiliarias, escuelas y constructoras.</p>
           <div class="price-box">
             <p class="price price-range">$14,900<span class="unit"> a </span>$24,900</p>
+            <p class="price-iva">+16% IVA si necesitas factura</p>
             <p class="price-note">Según las secciones y funciones que lleve</p>
           </div>
           <ul>
@@ -249,6 +257,7 @@
           <p class="plan-ideal">Se contrata junto con tu página o después.</p>
           <div class="price-box">
             <p class="price">$2,500 <span class="unit">al mes</span></p>
+            <p class="price-iva">+16% IVA si necesitas factura</p>
           </div>
           <ul>
             <li>Hosting y dominio funcionando</li>
@@ -281,13 +290,13 @@
       </div>
 
       <!-- Precio de fundador: se apaga con FUNDADOR.activo en ventas.js. Quita este párrafo al llegar a 0 lugares. -->
-      <p class="founder" data-fundador><strong>Precio de fundador.</strong> Somos un equipo nuevo. Nuestros primeros 5 clientes pagan la página básica en <s><span class="sr-only">antes </span>$5,900</s> <span class="sr-only">ahora </span>$4,900.</p>
+      <p class="founder" data-fundador><strong>Precio de fundador.</strong> Somos un equipo nuevo. Nuestros primeros 5 clientes pagan la página básica en <s><span class="sr-only">antes </span><span data-precio-lista>$5,900</span></s> <span class="sr-only">ahora </span><span data-precio-basica>$4,900</span>.</p>
 
       <details class="price-more">
         <summary>Qué cubre la póliza y cuánto cuestan los extras</summary>
       <div class="maint" id="poliza">
         <div class="maint-head">
-          <h3>Póliza mensual: $2,500 al mes</h3>
+          <h3>Póliza mensual: <span data-precio-poliza>$2,500</span> al mes</h3>
           <p>Es para quien quiere que su página, su ficha de Google Maps y sus reseñas estén siempre al día. Se paga por adelantado cada mes y la puedes contratar junto con tu página o después.</p>
         </div>
         <ul class="poliza-list">
@@ -320,7 +329,7 @@
       <ul class="niche-list">
         <li class="niche">
           <a href="consultorios-dentales.html">
-            <img class="niche-photo" src="plantillas/img/mini/consultorio-dental.webp?v=27" alt="" width="640" height="360" loading="lazy">
+            <img class="niche-photo" src="plantillas/img/mini/consultorio-dental.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="niche-name">Páginas web para dentistas que llenan tu agenda</span>
             <span class="niche-what">Qué incluye una página para tu consultorio, un ejemplo que puedes probar y los paquetes explicados para dentistas.</span>
             <span class="niche-go">Ver la página para dentistas</span>
@@ -338,7 +347,7 @@
       <ul class="tpl-list">
         <li data-paquetes="Completa" class="tpl" style="--a:#0E7C7B;--b:#D5EEEA">
           <a href="plantillas/consultorio-dental.html">
-            <img class="tpl-photo" src="plantillas/img/mini/consultorio-dental.webp?v=27" alt="" width="640" height="360" loading="lazy">
+            <img class="tpl-photo" src="plantillas/img/mini/consultorio-dental.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Consultorio dental</span>
             <span class="tpl-what">Calculadora de meses sin intereses: el paciente ve cuánto pagará al mes antes de agendar.</span>
@@ -348,7 +357,7 @@
         </li>
         <li data-paquetes="Completa" class="tpl" style="--a:#20432F;--b:#DCD3C0">
           <a href="plantillas/inmobiliaria.html">
-            <img class="tpl-photo" src="plantillas/img/mini/inmobiliaria.webp?v=27" alt="" width="640" height="360" loading="lazy">
+            <img class="tpl-photo" src="plantillas/img/mini/inmobiliaria.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Inmobiliaria</span>
             <span class="tpl-what">Filtro de venta o renta, calculadora de mensualidad y formulario para captar a quien quiere vender.</span>
@@ -358,7 +367,7 @@
         </li>
         <li data-paquetes="Completa" class="tpl" style="--a:#1F2A44;--b:#E4DCCB">
           <a href="plantillas/despacho-contable.html">
-            <img class="tpl-photo" src="plantillas/img/mini/despacho-contable.webp?v=27" alt="" width="640" height="360" loading="lazy">
+            <img class="tpl-photo" src="plantillas/img/mini/despacho-contable.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Despacho contable o legal</span>
             <span class="tpl-what">Diagnóstico de tres preguntas que recomienda un plan con precio y las fechas clave ante el SAT.</span>
@@ -368,7 +377,7 @@
         </li>
         <li data-paquetes="Completa" class="tpl" style="--a:#24323D;--b:#F2D58A">
           <a href="plantillas/constructora.html">
-            <img class="tpl-photo" src="plantillas/img/mini/constructora.webp?v=27" alt="" width="640" height="360" loading="lazy">
+            <img class="tpl-photo" src="plantillas/img/mini/constructora.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Construcción y remodelación</span>
             <span class="tpl-what">Calculadora de obra: rango de precio y duración según tipo, metros y acabados.</span>
@@ -378,7 +387,7 @@
         </li>
         <li data-paquetes="Completa" class="tpl" style="--a:#9D174D;--b:#FBE1EC">
           <a href="plantillas/academia.html">
-            <img class="tpl-photo" src="plantillas/img/mini/academia.webp?v=27" alt="" width="640" height="360" loading="lazy">
+            <img class="tpl-photo" src="plantillas/img/mini/academia.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Escuela o academia</span>
             <span class="tpl-what">Buscador de grupos por edad y curso, con los lugares que quedan en cada uno.</span>
@@ -388,7 +397,7 @@
         </li>
         <li data-paquetes="Completa" class="tpl" style="--a:#1F6FD1;--b:#FFE9A8">
           <a href="plantillas/veterinaria.html">
-            <img class="tpl-photo" src="plantillas/img/mini/veterinaria.webp?v=27" alt="" width="640" height="360" loading="lazy">
+            <img class="tpl-photo" src="plantillas/img/mini/veterinaria.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Veterinaria</span>
             <span class="tpl-what">Bloque de urgencias con botón para llamar de inmediato y calendario de vacunas para perro y gato.</span>
@@ -398,7 +407,7 @@
         </li>
         <li data-paquetes="Basica" class="tpl tpl-more" style="--a:#C2410C;--b:#FFE2D1">
           <a href="plantillas/taller-mecanico.html">
-            <img class="tpl-photo" src="plantillas/img/mini/taller-mecanico.webp?v=27" alt="" width="640" height="360" loading="lazy">
+            <img class="tpl-photo" src="plantillas/img/mini/taller-mecanico.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Taller mecánico</span>
             <span class="tpl-what">Cotizador por servicio y tipo de auto, con garantía, antes de que el cliente llegue.</span>
@@ -408,7 +417,7 @@
         </li>
         <li data-paquetes="Basica" class="tpl tpl-more" style="--a:#C8102E;--b:#F9D3D9">
           <a href="plantillas/gimnasio.html">
-            <img class="tpl-photo" src="plantillas/img/mini/gimnasio.webp?v=27" alt="" width="640" height="360" loading="lazy">
+            <img class="tpl-photo" src="plantillas/img/mini/gimnasio.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Gimnasio</span>
             <span class="tpl-what">Horario semanal de clases: la clase de prueba gratis se aparta con un toque.</span>
@@ -418,7 +427,7 @@
         </li>
         <li data-paquetes="Basica" class="tpl tpl-more" style="--a:#2A1E3D;--b:#F3D6DC">
           <a href="plantillas/estetica-barberia.html">
-            <img class="tpl-photo" src="plantillas/img/mini/estetica-barberia.webp?v=27" alt="" width="640" height="360" loading="lazy">
+            <img class="tpl-photo" src="plantillas/img/mini/estetica-barberia.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Estética o barbería</span>
             <span class="tpl-what">Reserva de servicio, persona, día y hora, sin contestar llamadas.</span>
@@ -428,7 +437,7 @@
         </li>
         <li data-paquetes="Basica" class="tpl tpl-more" style="--a:#B5321F;--b:#F7D9A6">
           <a href="plantillas/restaurante.html">
-            <img class="tpl-photo" src="plantillas/img/mini/restaurante.webp?v=27" alt="" width="640" height="360" loading="lazy">
+            <img class="tpl-photo" src="plantillas/img/mini/restaurante.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Restaurante o fonda</span>
             <span class="tpl-what">Carta con pedido en línea: el cliente elige, ve el total con envío y manda su pedido por WhatsApp.</span>
@@ -493,7 +502,7 @@
       <noscript>
         <p class="diag-noscript">¿No se abre el diagnóstico? Escríbenos directo y te decimos qué paquete te conviene:
           <a href="https://wa.me/523329192239?text=Hola%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web.">WhatsApp</a> o
-          <a href="mailto:emmanuel.udiaz@gmail.com?subject=Cotizaci%C3%B3n%20de%20p%C3%A1gina%20web">correo</a>.</p>
+          <a data-correo href="mailto:emmanuel.udiaz@gmail.com?subject=Cotizaci%C3%B3n%20de%20p%C3%A1gina%20web">correo</a>.</p>
       </noscript>
     </section>
 
@@ -511,7 +520,7 @@
           </thead>
           <tbody>
             <tr><th scope="row">Quién la hace</th><td>Tú, con plantillas genéricas</td><td>Una persona, casi siempre sin contrato</td><td>Un equipo, con varias juntas</td><td class="us">Nuestro equipo, contigo, por WhatsApp</td></tr>
-            <tr><th scope="row">Para empezar</th><td>Desde unos $35 al mes, casi siempre pagando 1 a 4 años por adelantado</td><td>Desde unos $2,500 de pago único</td><td>De $4,800 a $14,000 + IVA: <strong>de $5,568 a $16,240</strong> ya con IVA, y el hosting se paga aparte</td><td class="us">Página básica desde $4,900 (precio de fundador) y página completa de $14,900 a $24,900, sin IVA</td></tr>
+            <tr><th scope="row">Para empezar</th><td>Desde unos $35 al mes, casi siempre pagando 1 a 4 años por adelantado</td><td>Desde unos $2,500 de pago único</td><td>De $4,800 a $14,000 + IVA: <strong>de $5,568 a $16,240</strong> ya con IVA, y el hosting se paga aparte</td><td class="us">Página básica desde $4,900 (precio de fundador) y página completa de $14,900 a $24,900, más 16% de IVA si necesitas factura</td></tr>
             <tr><th scope="row">Cada mes</th><td>Sube al renovar</td><td>Casi nunca hay mantenimiento</td><td>Mantenimiento cotizado aparte</td><td class="us">Póliza de $2,500: hosting, dominio, Google Maps, reseñas, cambios y reporte mensual</td></tr>
             <tr><th scope="row">Entrega</th><td>Lo que tardes tú</td><td>Depende de su tiempo libre</td><td>De 7 días hábiles a varias semanas</td><td class="us">7 días hábiles la básica; desde 14 la completa</td></tr>
             <tr><th scope="row">Ves tu página antes de pagar</th><td>Sí, porque la haces tú</td><td>Normalmente no</td><td>Normalmente no: ves propuestas o ejemplos</td><td class="us">Sí: tu demo con el nombre de tu negocio</td></tr>
@@ -521,7 +530,7 @@
           </tbody>
         </table>
       </div>
-      <p class="compare-note">Precios publicados por constructores de páginas, freelancers y agencias de Guadalajara, revisados en diciembre de 2026. Nuestros precios son en pesos mexicanos, sin IVA.</p>
+      <p class="compare-note">Precios publicados por constructores de páginas, freelancers y agencias de Guadalajara, revisados en diciembre de 2026. Nuestros precios son en pesos mexicanos y, si necesitas factura, se les suma el 16% de IVA.</p>
       </details>
       <div class="fit">
         <div>
@@ -586,12 +595,33 @@
 
 
 
-    <!-- Testimonios: se muestran solo cuando agregas reseñas reales en TESTIMONIOS (main.js) -->
-    <section id="opiniones" class="reviews" hidden>
+    <section id="reporte" class="report-sec">
       <div class="section-head">
-        <h2>Lo que dicen quienes ya tienen su página</h2>
+        <h2>Cada mes te mandamos un reporte con números</h2>
+        <p>Con la póliza sabes cuánta gente vio tu página y cuántos te escribieron. Así se ve:</p>
       </div>
-      <div class="review-list"></div>
+      <figure class="report">
+        <figcaption><span>Reporte mensual</span><b class="tag-ejemplo">Ejemplo</b></figcaption>
+        <ul class="report-stats">
+          <li><strong>312</strong><span>visitas a tu página</span></li>
+          <li><strong>41</strong><span>clics al botón de WhatsApp</span></li>
+          <li><strong>9</strong><span>citas</span></li>
+        </ul>
+        <p class="report-note">Ejemplo ilustrativo. No son cifras de un cliente real.</p>
+      </figure>
+    </section>
+
+    <section id="fundador" class="founder-block" data-fundador>
+      <div class="founder-copy">
+        <h2>Sé uno de nuestros 5 clientes fundador</h2>
+        <p>Somos un equipo nuevo y queremos que nuestras primeras páginas sean las mejores que hayamos hecho. Por eso la página básica te cuesta <s><span class="sr-only">antes </span><span data-precio-lista>$5,900</span></s> <strong><span class="sr-only">ahora </span><span data-precio-basica>$4,900</span></strong>.</p>
+        <ul>
+          <li>Ves tu demo antes de pagar. Si no te gusta el diseño, no pagas nada.</li>
+          <li>Tu página lista en 7 días hábiles.</li>
+          <li>A cambio, nos dejas mostrar tu página como ejemplo de nuestro trabajo.</li>
+        </ul>
+        <a class="btn btn-yellow" data-wa="Hola, quiero ser uno de los 5 clientes fundador." href="#contacto">Quiero mi lugar de fundador</a>
+      </div>
     </section>
 
     <section id="preguntas" class="faq">
@@ -617,7 +647,7 @@
         </details>
         <details>
           <summary>¿Cómo se paga?</summary>
-          <p>Pagas <strong>50% para empezar</strong> y <strong>50% al entregar</strong>, antes de publicar tu versión final. La póliza mensual se paga por adelantado cada mes. Los precios son en pesos mexicanos y no incluyen IVA.</p>
+          <p>Pagas <strong>50% para empezar</strong> y <strong>50% al entregar</strong>, antes de publicar tu versión final. La póliza mensual se paga por adelantado cada mes. Los precios son en pesos mexicanos. Si necesitas factura, se les suma el 16% de IVA.</p>
         </details>
         <details>
           <summary>¿Qué no incluye cada paquete?</summary>
@@ -640,12 +670,13 @@
           <p>Una lista con todos los ajustes de contenido o estilo que quieras sobre el diseño que ya aprobaste: textos, fotos, colores, orden de elementos. Un rediseño de la estructura no es una ronda de cambios; ese se cotiza aparte.</p>
         </details>
         <details>
-          <summary>¿Qué pasa si me atraso con un pago?</summary>
-          <p>Tienes 5 días de gracia. Desde el día 6 se suma un recargo del 10%; el día 15 el sitio se suspende (reactivarlo cuesta $250) y el día 30 se termina el contrato.</p>
+          <summary>¿Dan factura?</summary>
+          <p>Sí. Si necesitas factura, al precio se le suma el 16% de IVA. Mándanos tus datos y te la enviamos por correo.</p>
+          <p><button type="button" class="btn btn-small btn-ghost" data-abrir-factura>Necesito factura</button></p>
         </details>
         <details>
-          <summary>¿Hay reembolsos?</summary>
-          <p>No. Una vez que recibimos el anticipo y empezamos el trabajo, no hay reembolsos. Por eso antes de pagar platicamos, ves lo que incluye tu paquete y recibes el contrato; y el segundo pago solo se hace cuando apruebas la versión final.</p>
+          <summary>¿Qué pasa con pagos atrasados y reembolsos?</summary>
+          <p>Las reglas completas están en nuestros <a href="terminos.html#pagos-atrasados">términos del servicio</a>.</p>
         </details>
         <details>
           <summary>¿Y si necesito algo que no está en ningún paquete?</summary>
@@ -683,7 +714,44 @@
     <span><a href="aviso-de-privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos del servicio</a> · © <span id="year"></span></span>
   </footer>
 
-  <script src="main.js?v=27" defer></script>
-  <script src="ventas.js?v=27" defer></script>
+  <dialog id="factura" class="modal" aria-labelledby="factura-t">
+    <form class="modal-card">
+      <h2 id="factura-t">Necesito factura</h2>
+      <p class="modal-sub">Llena tus datos y se arma un mensaje de WhatsApp para nosotros. Esta página no guarda nada.</p>
+      <label>RFC<input name="rfc" required minlength="12" maxlength="13" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <label>Razón social<input name="razon" required autocomplete="organization"></label>
+      <label>Régimen fiscal
+        <select name="regimen" required>
+          <option value="" disabled selected>Elige uno</option>
+          <option value="601">601 General de Ley Personas Morales</option>
+          <option value="603">603 Personas Morales con Fines no Lucrativos</option>
+          <option value="605">605 Sueldos y Salarios</option>
+          <option value="606">606 Arrendamiento</option>
+          <option value="612">612 Personas Físicas con Actividades Empresariales y Profesionales</option>
+          <option value="621">621 Incorporación Fiscal</option>
+          <option value="626">626 RESICO</option>
+        </select>
+      </label>
+      <label>Código postal fiscal<input name="cp" required inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
+      <label>Uso de CFDI
+        <select name="uso" required>
+          <option value="" disabled selected>Elige uno</option>
+          <option value="G03">G03 Gastos en general</option>
+          <option value="I04">I04 Equipo de cómputo y accesorios</option>
+          <option value="S01">S01 Sin efectos fiscales</option>
+        </select>
+      </label>
+      <label>Correo para enviarte la factura<input name="correo" type="email" required autocomplete="email"></label>
+      <p class="modal-nota">Si puedes, mándanos también tu Constancia de Situación Fiscal en PDF por WhatsApp.</p>
+      <p class="modal-error" data-factura-error role="alert"></p>
+      <div class="modal-actions">
+        <button type="submit" class="btn">Enviar por WhatsApp</button>
+        <button type="button" class="btn btn-ghost" data-cerrar-factura>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="main.js?v=29" defer></script>
+  <script src="ventas.js?v=29" defer></script>
 </body>
 </html>

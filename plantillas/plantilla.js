@@ -40,7 +40,7 @@
   }
 
   function abrirWA(lineas) {
-    const texto = Array.isArray(lineas) ? lineas.filter(Boolean).join('\n') : lineas;
+    const texto = b.dataset.waFijo || (Array.isArray(lineas) ? lineas.filter(Boolean).join('\n') : lineas);   // data-wa-fijo: la demo manda siempre el mismo mensaje
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
   }
 
@@ -790,7 +790,7 @@
   // ---------- Entradas al hacer scroll: una por bloque, con escalonado corto ----------
   if (MOVIMIENTO && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('con-movimiento');
-    const bloques = document.querySelectorAll('main > section:not(.hero):not(.facts) .section-head, .services, .cards, .checks, .steps, .tool-ui, .visit .wrap > *, .faq details, .cta .wrap, .dc-trats, .dc-doc-grid, .dc-mosaico, .dc-res-lista');
+    const bloques = document.querySelectorAll('main > section:not(.hero):not(.facts) .section-head, .services, .cards, .checks, .steps, .tool-ui, .visit .wrap > *, .faq details, .cta .wrap, .dc-trats, .dc-doc-grid, .dc-mosaico, .dc-res-lista, .dc-ba');
     bloques.forEach((blq) => {
       blq.classList.add('rv');
       [...blq.children].forEach((h, i) => h.style.setProperty('--i', i));
@@ -804,6 +804,12 @@
   }
 })();
 
+// ---- Antes y después: el rango mueve la línea y recorta la foto «antes» ----
+document.querySelectorAll('.dc-ba').forEach((box) => {
+  const r = box.querySelector('.dc-ba-rango');
+  if (r) r.addEventListener('input', () => box.style.setProperty('--pos', r.value + '%'));
+});
+
 // ---- Contadores: [data-count] cuenta de 0 al valor al entrar en pantalla (el HTML ya trae el valor final) ----
 (function () {
   const els = document.querySelectorAll('[data-count]');
@@ -811,13 +817,16 @@
   const io = new IntersectionObserver((es) => es.forEach((en) => {
     if (!en.isIntersecting) return;
     io.unobserve(en.target);
-    const el = en.target, fin = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, t0 = performance.now(), dur = 900;
+    const el = en.target, fin = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, pre = el.dataset.prefix || '', dur = 900;
+    const texto = (v) => pre + (el.dataset.sep ? v.toLocaleString('es-MX', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec));
+    let t0 = null;
     const paso = (t) => {
-      const k = Math.min(1, (t - t0) / dur);
-      el.textContent = (fin * (1 - Math.pow(1 - k, 3))).toFixed(dec);
-      if (k < 1) requestAnimationFrame(paso);
+      if (t0 === null) t0 = t;                           // el reloj del primer cuadro: así el progreso nunca es negativo
+      const k = Math.min(1, Math.max(0, (t - t0) / dur));
+      el.textContent = texto(fin * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(paso); else el.textContent = texto(fin);
     };
-    el.textContent = (0).toFixed(dec);
+    el.textContent = texto(0);
     requestAnimationFrame(paso);
   }), { threshold: 0.6 });
   els.forEach((e) => io.observe(e));

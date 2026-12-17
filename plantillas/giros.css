@@ -516,3 +516,21 @@ section.tool .tool-cierre:not(.horizontal) { border-top: 4px solid var(--brand);
 }
 @media (max-width: 560px) { .dc-trats { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .dc-trat, .dc-g img { transition: none; } .dc-trat:active { transform: none; } }
+
+/* Antes y después, extras de la visita y ajuste de fotos de la doctora */
+.dc-ba { --pos: 50%; position: relative; max-width: 860px; margin: 0 auto; aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden; background: var(--accent); touch-action: pan-y; }
+.dc-ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dc-ba-antes { clip-path: inset(0 calc(100% - var(--pos)) 0 0); filter: sepia(.75) saturate(1.5) hue-rotate(-12deg) brightness(.9) contrast(.95); }
+.dc-ba-linea { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); pointer-events: none; }
+.dc-ba-linea::after { content: ""; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; border-radius: 50%; translate: -50% -50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E7C7B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center / 24px no-repeat; box-shadow: 0 6px 16px -4px rgba(0,0,0,.45); }
+.dc-ba-tag { position: absolute; top: .8rem; padding: .25rem .75rem; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink); font-size: .8rem; font-weight: 600; pointer-events: none; }
+.dc-ba-t1 { left: .8rem; }
+.dc-ba-t2 { right: .8rem; }
+.dc-ba-rango { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.dc-ba:has(.dc-ba-rango:focus-visible) { outline: 3px solid var(--brand); outline-offset: 3px; }
+.dc-ba-nota { max-width: 860px; margin: .8rem auto 0; font-size: .88rem; color: var(--soft); }
+.dc-extras { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .5rem; color: var(--soft); font-size: .97rem; }
+.dc-extras li { padding-left: 1.4rem; position: relative; }
+.dc-extras li::before { content: ""; position: absolute; left: 0; top: .5em; width: .6rem; height: .6rem; border-radius: 50%; background: var(--brand); }
+.dc-cara { object-position: 50% 32%; }
+.g-consultorio-dental.h-foto .hero-art img { aspect-ratio: 4 / 4.6; object-position: 50% 8%; }

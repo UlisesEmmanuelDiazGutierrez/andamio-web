@@ -2,10 +2,12 @@
 // Los textos con data-fill="marca|ciudad" se llenan desde aquí. El equipo y sus roles están en la sección #nosotros de index.html.
 // Si cambias la marca o el WhatsApp, cámbialos también en: <head> y <noscript> de index.html,
 // y en MARCA / WHATSAPP de herramientas/generar_plantillas.py (luego regenera las plantillas).
+// Correo de Andamio: cámbialo solo aquí (los enlaces «correo» y «Mandar un correo» se arman con esta constante).
+const CORREO_ANDAMIO = 'emmanuel.udiaz@gmail.com';
 const CONTACTO = {
   marca: 'Andamio',                  // nombre provisional
   whatsapp: '523329192239',         // lada de país + número, sin espacios ni +
-  correo: 'emmanuel.udiaz@gmail.com',
+  correo: CORREO_ANDAMIO,
   ciudad: 'Guadalajara, Jalisco',
 };
 
@@ -22,8 +24,9 @@ document.querySelectorAll('[data-wa]').forEach((a) => {
   a.target = '_blank';
   a.rel = 'noopener';
 });
-const mail = document.getElementById('mail-link');
-mail.href = `mailto:${CONTACTO.correo}?subject=${encodeURIComponent('Cotización de página web')}`;
+document.querySelectorAll('[data-correo], #mail-link').forEach((a) => {
+  a.href = `mailto:${CONTACTO.correo}?subject=${encodeURIComponent('Cotización de página web')}`;
+});
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // ---- Marca y ciudad ----
@@ -46,7 +49,7 @@ if (masGiros.length && verGiros) {
 }
 
 // ---- Testimonios ----
-if (TESTIMONIOS.length) {
+if (TESTIMONIOS.length && document.querySelector('.review-list')) {   // la sección #opiniones se quitó; si se vuelve a poner, esto la llena
   const list = document.querySelector('.review-list');
   TESTIMONIOS.forEach((t) => {
     const fig = document.createElement('figure');
@@ -67,7 +70,8 @@ if (TESTIMONIOS.length) {
     fig.append(q, cap);
     list.append(fig);
   });
-  document.getElementById('opiniones').hidden = false;
+  const sec = document.getElementById('opiniones');
+  if (sec) sec.hidden = false;
 }
 
 // ---- Ejemplos por paquete: los botones de cada plan filtran las demos ----
