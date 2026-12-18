@@ -15,9 +15,10 @@ const PRECIOS = {
 const IVA = 0.16;                // se suma solo si el cliente pide factura
 let conFactura = false;          // lo cambia el interruptor #iva-toggle
 const conIva = (n) => (conFactura ? Math.round(n * (1 + IVA)) : n);
+const PRESENCIA = 1500;
 const POLIZA = 2500;             // al mes, pagada por adelantado
 const HORA_CAMBIOS = 450;        // cambios que se salen de lo que cubre la póliza
-const NOMBRES = { Basica: 'página básica', Completa: 'página completa', Poliza: 'póliza mensual', Medida: 'tienda o app a la medida' };
+const NOMBRES = { Basica: 'página básica', Completa: 'página completa', Presencia: 'póliza Presencia Digital', Poliza: 'póliza Crecimiento Digital', Medida: 'tienda o app a la medida' };
 
 const fmt = (v) => '$' + v.toLocaleString('es-MX', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const pesos = (n) => fmt(n);
@@ -61,8 +62,8 @@ function bloquePrecio(paquete) {
       el('p', { class: 'price-note' }, 'Según las secciones y funciones que lleve'),
     ];
   }
-  if (paquete === 'Poliza') {
-    return [el('p', { class: 'price' }, pesos(conIva(POLIZA)), ' ', el('span', { class: 'unit' }, 'al mes')), notaIva()];
+  if (paquete === 'Poliza' || paquete === 'Presencia') {
+    return [el('p', { class: 'price' }, pesos(conIva(paquete === 'Presencia' ? PRESENCIA : POLIZA)), ' ', el('span', { class: 'unit' }, 'al mes')), notaIva()];
   }
   return [el('p', { class: 'price price-quote' }, 'Cotización personalizada')];
 }
@@ -71,7 +72,7 @@ function bloquePrecio(paquete) {
 function resumenPrecio(paquete) {
   if (paquete === 'Basica') return fundadorVigente() ? `${pesos(conIva(PRECIOS.Basica.fundador))} (precio de fundador)` : pesos(conIva(PRECIOS.Basica.pagina));
   if (paquete === 'Completa') return `de ${pesos(conIva(PRECIOS.Completa.pagina))} a ${pesos(conIva(PRECIOS.Completa.hasta))}`;
-  if (paquete === 'Poliza') return `${pesos(conIva(POLIZA))} al mes`;
+  if (paquete === 'Poliza' || paquete === 'Presencia') return `${pesos(conIva(paquete === 'Presencia' ? PRESENCIA : POLIZA))} al mes`;
   return 'cotización personalizada';
 }
 
@@ -80,7 +81,7 @@ const textoFactura = () => (conFactura ? 'Precio con factura (IVA incluido).' : 
 
 function mensajePaquete(paquete) {
   if (paquete === 'Medida') return 'Hola, quiero cotizar una tienda en línea o una app a la medida.';
-  const que = paquete === 'Poliza' ? 'la póliza mensual' : `la ${NOMBRES[paquete]}`;
+  const que = `la ${NOMBRES[paquete]}`;
   return `Hola, me interesa ${que}: ${resumenPrecio(paquete)}. ${textoFactura()}`;
 }
 
@@ -106,6 +107,7 @@ function pintarPrecios() {
   document.querySelectorAll('[data-fundador]').forEach((n) => { n.hidden = !fundadorVigente(); });
   document.querySelectorAll('[data-precio-basica]').forEach((n) => { n.textContent = pesos(conIva(precioBasica())); });
   document.querySelectorAll('[data-precio-lista]').forEach((n) => { n.textContent = pesos(conIva(PRECIOS.Basica.pagina)); });
+  document.querySelectorAll('[data-precio-presencia]').forEach((n) => { n.textContent = pesos(conIva(PRESENCIA)); });
   document.querySelectorAll('[data-precio-poliza]').forEach((n) => { n.textContent = pesos(conIva(POLIZA)); });
   document.querySelectorAll('[data-precio-completa]').forEach((n) => { n.textContent = `${pesos(conIva(PRECIOS.Completa.pagina))} a ${pesos(conIva(PRECIOS.Completa.hasta))}`; });
   document.querySelectorAll('[data-iva-leyenda]').forEach((n) => {
@@ -218,8 +220,18 @@ function prepararCalcPacientes() {
   if (!f) return;
   const out = f.querySelector('[data-pacientes]');
   const pintar = () => {
-    const consulta = Math.max(0, Math.round(Number(f.elements.consulta.value) || 0));
+    const consulta = Math.max(0, Number(f.elements.consulta.value) || 0);
     const precio = conIva(precioBasica());
+    if (f.dataset.unidad) {
+      if (!Number.isFinite(consulta) || consulta < 0.01) {
+        out.textContent = 'Escribe tu ganancia promedio para estimar cuántas transacciones necesitas.';
+        return;
+      }
+      const n = Math.ceil(precio / consulta);
+      const unidad = n === 1 ? f.dataset.unidad : f.dataset.unidades;
+      out.textContent = `Con una ganancia de ${pesos(consulta)} por ${f.dataset.unidad}, necesitas aproximadamente ${n.toLocaleString('es-MX')} ${unidad} para cubrir ${pesos(precio)} del desarrollo básico. No incluye la póliza.`;
+      return;
+    }
     if (!consulta) { out.textContent = 'Escribe cuánto cobras por una consulta y te decimos cuántos pacientes nuevos pagan tu página.'; return; }
     const n = Math.ceil(precio / consulta);
     out.textContent = `Tu página cuesta ${pesos(precio)}. Con ${n} ${n === 1 ? 'paciente nuevo' : 'pacientes nuevos'} que paguen ${pesos(consulta)} de consulta, ya se pagó.`;
@@ -243,7 +255,14 @@ const GIROS = {
   veterinaria: ['Veterinaria', 'Completa', 'Bloque de urgencias y calendario de vacunas'],
   'taller-mecanico': ['Taller mecánico', 'Basica', 'Cotizador por servicio y tipo de auto'],
   gimnasio: ['Gimnasio', 'Basica', 'Horario de clases con clase de prueba gratis'],
-  'estetica-barberia': ['Estética o barbería', 'Basica', 'Reserva de servicio, persona, día y hora'],
+  "estetica": ["Estética integral", "Basica", "Catálogo de servicios y agenda por especialidad"],
+  "barberia": ["Barbería", "Basica", "Catálogo de servicios y agenda por especialidad"],
+  "unas": ["Estudio de uñas", "Basica", "Catálogo de servicios y agenda por especialidad"],
+  "pestanas": ["Pestañas y cejas", "Basica", "Catálogo de servicios y agenda por especialidad"],
+  "cabello": ["Cortes y peinados", "Basica", "Catálogo de servicios y agenda por especialidad"],
+  "coloracion": ["Tintes y coloración", "Basica", "Catálogo de servicios y agenda por especialidad"],
+  "extensiones-cabello": ["Extensiones de cabello", "Basica", "Catálogo de servicios y agenda por especialidad"],
+  "maquillaje": ["Maquillaje y peinado", "Basica", "Catálogo de servicios y agenda por especialidad"],
   restaurante: ['Restaurante o fonda', 'Basica', 'Carta con pedido en línea y total con envío'],
 };
 
@@ -255,6 +274,7 @@ function recomendar(giro, objetivo) {
 }
 
 const diag = document.getElementById('diag');
+const ESPECIALIDADES = new Set(["estetica", "unas", "pestanas", "cabello", "coloracion", "extensiones-cabello", "maquillaje"]);
 let paso = 1;
 let resultado = null;
 
@@ -263,7 +283,16 @@ function valor(name) {
   return f ? (f.value || '').trim() : '';
 }
 
+function actualizarEspecialidades() {
+  const f = diag.querySelector('#diag-especialidades');
+  const belleza = valor('giro') === 'estetica';
+  f.hidden = !belleza; f.disabled = !belleza;
+  if (!belleza) f.querySelectorAll('input').forEach(i => {i.checked = false;});
+}
+function giroElegido() { return valor('giro') === 'estetica' ? valor('especialidad') : valor('giro'); }
+
 function mostrarPaso(n, enfocar = true) {
+  actualizarEspecialidades();
   paso = n;
   const pasos = diag.querySelectorAll('.diag-step');
   pasos.forEach((f) => { f.hidden = Number(f.dataset.step) !== n; });
@@ -328,11 +357,9 @@ if (diag) {
   diag.classList.add('js');
   mostrarPaso(1, false);
 
-  // al elegir una opción en los pasos 1 a 3, avanza solo
   diag.addEventListener('change', (e) => {
-    if (e.target.type !== 'radio' || paso >= 3) return;
-    const desde = paso;
-    setTimeout(() => { if (paso === desde) mostrarPaso(desde + 1); }, 180);
+    if (e.target.name === 'giro') actualizarEspecialidades();
+    diag.querySelector('.diag-error').textContent = '';
   });
 
   diag.querySelector('[data-diag="atras"]').addEventListener('click', () => mostrarPaso(Math.max(1, paso - 1)));
@@ -344,9 +371,13 @@ if (diag) {
       diag.querySelector(`.diag-step[data-step="${paso}"] input`)?.focus();
       return;
     }
+    if (paso === 1 && (!GIROS[giroElegido()] || (valor('giro') === 'estetica' && !ESPECIALIDADES.has(valor('especialidad'))))) {
+      diag.querySelector('.diag-error').textContent = 'Selecciona una especialidad de estética.';
+      diag.querySelector('#diag-especialidades input')?.focus(); return;
+    }
     if (paso < 3) { mostrarPaso(paso + 1); return; }
     resultado = {
-      giro: valor('giro'), objetivo: valor('objetivo'),
+      giro: giroElegido(), objetivo: valor('objetivo'),
       negocio: valor('negocio').replace(/\s+/g, ' ').slice(0, 50),
       tema: valor('tema'),
     };

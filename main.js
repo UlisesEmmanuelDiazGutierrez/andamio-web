@@ -88,7 +88,7 @@ function filtrarDemos(paquete) {
     tplFiltro.querySelector('span').textContent = `${n} ejemplos de giros que suelen elegir la página ${paquete === 'Basica' ? 'básica' : 'completa'}.`;
   }
 }
-document.querySelectorAll('.plan-demos').forEach((a) => a.addEventListener('click', (e) => {
+document.querySelectorAll('.plan-demos[href="#plantillas"]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
   filtrarDemos(a.dataset.filtro);
   const destino = tplFiltro && !tplFiltro.hidden ? tplFiltro : document.getElementById('plantillas');
@@ -155,9 +155,9 @@ function hasWebGL() {
   } catch { return false; }
 }
 
-if (!hasWebGL()) {
+if (canvas && !hasWebGL()) {
   document.documentElement.classList.add('no-webgl');
-} else {
+} else if (canvas) {
   import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')
     .then((THREE) => startScene(THREE))
     .catch(() => document.documentElement.classList.add('no-webgl'));
@@ -322,25 +322,49 @@ async function startScene(THREE) {
   scene.add(shadow);
 
   let narrow = false;
+  let fitZoom = 0;
+  const corner = new THREE.Vector3();
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas;
+    if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // en pantallas angostas aleja la cámara para que la pila quepa
-    narrow = w < 640;
-    camera.position.z = narrow ? 17 : w / h < 1.2 ? 11.5 : 9.4;
-    camera.updateProjectionMatrix();
+    narrow = w < 500;
+    camera.position.z = 12;
+    camera.updateMatrixWorld(true);
+    fitZoom = 0;
   }
   new ResizeObserver(resize).observe(canvas);
   resize();
+
+  // Fit the four moving planes to the frame at every angle, including during assembly.
+  function fitScene() {
+    group.updateMatrixWorld(true);
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
+    let maxX = 0, maxY = 0;
+    for (const layer of layers) {
+      for (const x of [-pw / 2, pw / 2]) for (const y of [-ph / 2, ph / 2]) {
+        corner.set(x, y, 0).applyMatrix4(layer.matrixWorld).project(camera);
+        maxX = Math.max(maxX, Math.abs(corner.x));
+        maxY = Math.max(maxY, Math.abs(corner.y));
+      }
+    }
+    const next = Math.min(.9 / maxX, .78 / maxY, 2.2);
+    fitZoom = !fitZoom || next < fitZoom ? next : fitZoom + (next - fitZoom) * .12;
+    camera.zoom = fitZoom;
+    camera.updateProjectionMatrix();
+  }
 
   // interacción
   const target = { x: 0, y: 0 };
   const hero = document.querySelector('.hero');
   hero.addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
-    target.y = ((e.clientX - r.left) / r.width - 0.5) * 0.7;
-    target.x = ((e.clientY - r.top) / r.height - 0.5) * 0.4;
+    const center = (v) => Math.max(-.5, Math.min(.5, v - .5));
+    if (!r.width || !r.height) return;
+    target.y = center((e.clientX - r.left) / r.width) * .55;
+    target.x = center((e.clientY - r.top) / r.height) * .32;
   });
   hero.addEventListener('pointerleave', () => { target.x = target.y = 0; });
 
@@ -357,7 +381,7 @@ async function startScene(THREE) {
     const t = INTRO ? Math.min((now - start) / INTRO, 1) : 1;
     const k = ease(t);
     // la página llega desarmada y se arma; con scroll se vuelve a abrir
-    const scrollSpread = Math.min(scrollY / 500, 1) * 0.9;
+    const scrollSpread = reduceMotion ? 0 : Math.min(scrollY / 500, 1) * .65;
     const spread = 1.25 + (1 - k) * 2.4 + scrollSpread;
 
     rot.x += (target.x - rot.x) * 0.06;
@@ -373,6 +397,7 @@ async function startScene(THREE) {
       m.material.opacity = appear;
     });
 
+    fitScene();
     renderer.render(scene, camera);
     document.documentElement.classList.add('scene-ready');
     if (visible && (!reduceMotion || t < 1)) requestAnimationFrame(tick);

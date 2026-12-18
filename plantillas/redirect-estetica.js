@@ -1,0 +1,1 @@
+location.replace('estetica.html'+location.search+location.hash);

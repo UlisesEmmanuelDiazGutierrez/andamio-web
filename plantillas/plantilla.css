@@ -465,3 +465,11 @@ button.btn { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .db-volver, .db-quiero, .db-probar, .db-mas, .db-btn, .db-sw { transition: none; }
 }
+
+/* Return to the catalog without relying on browsing history. */
+.db-volver-mobile { display: none; }
+@media (max-width: 900px) {
+  .demo-bar .db-volver { width: auto; padding-inline: .45rem .55rem; gap: .2rem; }
+  .demo-bar .db-volver svg { width: 15px; }
+  .db-volver-mobile { display: inline; font-size: .78rem; }
+}

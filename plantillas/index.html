@@ -6,24 +6,14 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plantillas por giro · Andamio</title>
-  <meta name="description" content="Plantillas de páginas web para 10 giros de negocio en México. Elige la tuya y la adaptamos a tu marca.">
+  <meta name="description" content="Plantillas de páginas web para distintos giros de negocio en México. Elige la tuya y la adaptamos a tu marca.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=29">
-  <script>
-    // Si el diagnóstico se envía sin el JS de la portada llega aquí: ?giro=slug&negocio=Nombre&tema=x abre esa plantilla.
-    (function () {
-      var q = new URLSearchParams(location.search), giro = q.get('giro');
-      if (["consultorio-dental", "restaurante", "despacho-contable", "inmobiliaria", "taller-mecanico", "estetica-barberia", "veterinaria", "gimnasio", "academia", "constructora"].indexOf(giro) < 0) return;
-      var p = new URLSearchParams(), n = (q.get('negocio') || '').trim(), t = q.get('tema') || '';
-      if (n) p.set('negocio', n);
-      if (t) p.set('tema', t);
-      location.replace(giro + '.html' + (p.toString() ? '?' + p : ''));
-    })();
-  </script>
+  <link rel="stylesheet" href="../styles.css?v=52">
+  <script src="rutas.js?v=31"></script>
 </head>
-<body>
+<body class="andamio-catalog">
   <header class="nav">
     <a class="brand" href="../index.html">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 16 19l11 6-11 6z" fill="#FFC93C"/><path d="M5 18 16 12l11 6-11 6z" fill="#2F4BFF"/><path d="M5 11 16 5l11 6-11 6z" fill="currentColor"/></svg>
@@ -35,108 +25,101 @@
   <main>
     <section class="templates">
       <div class="section-head">
-        <h2>10 plantillas, una para cada tipo de negocio</h2>
-        <p>Cada una ya trae lo que ese giro necesita para vender: precios, horarios, reservas o pedidos por WhatsApp. Elige la más cercana a tu negocio y la adaptamos a tu marca.</p>
+        <h1>Páginas web para tu giro</h1>
+        <p>Elige tu giro para ver qué incluye, comparar paquetes y probar un ejemplo interactivo antes de cotizar.</p>
       </div>
       <ul class="tpl-list">
         <li class="tpl" style="--a:#0E7C7B;--b:#D5EEEA">
-          <a href="consultorio-dental.html">
+          <a href="../consultorios-dentales.html">
             <img class="tpl-photo" src="img/mini/consultorio-dental.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Consultorio dental</span>
-            <span class="tpl-what">Calculadora de meses sin intereses: el paciente ve cuánto pagará al mes antes de agendar.</span>
+            <span class="tpl-what">Agenda por WhatsApp, mapa y reseñas. Prueba el cálculo de pagos y compara los paquetes para consultorios.</span>
             <span class="tpl-meta">Paquete sugerido: página completa</span>
-            <span class="tpl-go">Ver plantilla</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
         <li class="tpl" style="--a:#B5321F;--b:#F7D9A6">
-          <a href="restaurante.html">
+          <a href="giros/restaurante.html">
             <img class="tpl-photo" src="img/mini/restaurante.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Restaurante o fonda</span>
-            <span class="tpl-what">Carta con pedido en línea: el cliente elige, ve el total con envío y manda su pedido por WhatsApp.</span>
+            <span class="tpl-what">Pasa del menú al pedido sin copiar platillo por platillo. Agrega platillos, cambia cantidades y revisa el total antes de enviar.</span>
             <span class="tpl-meta">Paquete sugerido: página básica</span>
-            <span class="tpl-go">Ver plantilla</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
         <li class="tpl" style="--a:#1F2A44;--b:#E4DCCB">
-          <a href="despacho-contable.html">
+          <a href="giros/despacho-contable.html">
             <img class="tpl-photo" src="img/mini/despacho-contable.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Despacho contable o legal</span>
-            <span class="tpl-what">Diagnóstico de tres preguntas que recomienda un plan con precio y las fechas clave ante el SAT.</span>
+            <span class="tpl-what">De una duda suelta a una consulta bien planteada. Tres preguntas orientan al cliente hacia un plan; no sustituyen asesoría ni dictamen.</span>
             <span class="tpl-meta">Paquete sugerido: página completa</span>
-            <span class="tpl-go">Ver plantilla</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
         <li class="tpl" style="--a:#20432F;--b:#DCD3C0">
-          <a href="inmobiliaria.html">
+          <a href="giros/inmobiliaria.html">
             <img class="tpl-photo" src="img/mini/inmobiliaria.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Inmobiliaria</span>
-            <span class="tpl-what">Filtro de venta o renta, calculadora de mensualidad y formulario para captar a quien quiere vender.</span>
+            <span class="tpl-what">Que una búsqueda termine en una visita. Reúne fotos, precio, zona y los datos que importan antes de pedir una visita.</span>
             <span class="tpl-meta">Paquete sugerido: página completa</span>
-            <span class="tpl-go">Ver plantilla</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
         <li class="tpl" style="--a:#C2410C;--b:#FFE2D1">
-          <a href="taller-mecanico.html">
+          <a href="giros/taller-mecanico.html">
             <img class="tpl-photo" src="img/mini/taller-mecanico.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Taller mecánico</span>
-            <span class="tpl-what">Cotizador por servicio y tipo de auto, con garantía, antes de que el cliente llegue.</span>
+            <span class="tpl-what">Que tus clientes sepan qué pedir antes de llegar. Combina tipo de vehículo y servicio; el taller confirma el total después de revisar el auto.</span>
             <span class="tpl-meta">Paquete sugerido: página básica</span>
-            <span class="tpl-go">Ver plantilla</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
-        <li class="tpl" style="--a:#2A1E3D;--b:#F3D6DC">
-          <a href="estetica-barberia.html">
-            <img class="tpl-photo" src="img/mini/estetica-barberia.webp?v=29" alt="" width="640" height="360" loading="lazy">
-            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="tpl-giro">Estética o barbería</span>
-            <span class="tpl-what">Reserva de servicio, persona, día y hora, sin contestar llamadas.</span>
-            <span class="tpl-meta">Paquete sugerido: página básica</span>
-            <span class="tpl-go">Ver plantilla</span>
-          </a>
-        </li>
+        <li class="tpl" style="--a:#A94668;--b:#F3D0DC"><a href="belleza-catalogo.html"><img class="tpl-photo" src="img/beauty-estetica.webp" alt="Estética y belleza" width="768" height="512" loading="lazy"><span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="tpl-giro">Estética y belleza</span><span class="tpl-what">7 especialidades: uñas, pestañas, cabello, tintes, extensiones, maquillaje y estética integral. </span><span class="tpl-meta">Paquete sugerido: página básica</span><span class="tpl-go">Ver especialidades</span></a></li>
+        <li class="tpl" style="--a:#7E5536;--b:#DFC9AB"><a href="giros/barberia.html"><img class="tpl-photo" src="img/beauty-barberia.webp" alt="Barbería" width="768" height="512" loading="lazy"><span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="tpl-giro">Barbería</span><span class="tpl-what">Muestra tu trabajo y facilita la próxima cita. Da espacio a tus mejores cortes, degradados y arreglos de barba para que el cliente llegue con una referencia.</span><span class="tpl-meta">Paquete sugerido: página básica</span><span class="tpl-go">Ver página y ejemplo</span></a></li>
+
         <li class="tpl" style="--a:#1F6FD1;--b:#FFE9A8">
-          <a href="veterinaria.html">
+          <a href="giros/veterinaria.html">
             <img class="tpl-photo" src="img/mini/veterinaria.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Veterinaria</span>
-            <span class="tpl-what">Bloque de urgencias con botón para llamar de inmediato y calendario de vacunas para perro y gato.</span>
+            <span class="tpl-what">Ayuda a decidir entre llamar ya o agendar. Separa consulta, vacunas y otros servicios para ubicar qué ofrece la clínica.</span>
             <span class="tpl-meta">Paquete sugerido: página completa</span>
-            <span class="tpl-go">Ver plantilla</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
         <li class="tpl" style="--a:#C8102E;--b:#F9D3D9">
-          <a href="gimnasio.html">
+          <a href="giros/gimnasio.html">
             <img class="tpl-photo" src="img/mini/gimnasio.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Gimnasio</span>
-            <span class="tpl-what">Horario semanal de clases: la clase de prueba gratis se aparta con un toque.</span>
+            <span class="tpl-what">Convierte la curiosidad en una clase de prueba. Muestra qué incluye cada membresía para que las diferencias queden claras.</span>
             <span class="tpl-meta">Paquete sugerido: página básica</span>
-            <span class="tpl-go">Ver plantilla</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
         <li class="tpl" style="--a:#9D174D;--b:#FBE1EC">
-          <a href="academia.html">
+          <a href="giros/academia.html">
             <img class="tpl-photo" src="img/mini/academia.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Escuela o academia</span>
-            <span class="tpl-what">Buscador de grupos por edad y curso, con los lugares que quedan en cada uno.</span>
+            <span class="tpl-what">Que las familias encuentren el grupo correcto. Permite filtrar por edad y curso para comparar las opciones relevantes.</span>
             <span class="tpl-meta">Paquete sugerido: página completa</span>
-            <span class="tpl-go">Ver plantilla</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
         <li class="tpl" style="--a:#24323D;--b:#F2D58A">
-          <a href="constructora.html">
+          <a href="giros/constructora.html">
             <img class="tpl-photo" src="img/mini/constructora.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="tpl-giro">Construcción y remodelación</span>
-            <span class="tpl-what">Calculadora de obra: rango de precio y duración según tipo, metros y acabados.</span>
+            <span class="tpl-what">Da una idea del proyecto antes de cotizarlo. Combina tipo de proyecto, superficie y acabados para dar un rango inicial, no un presupuesto cerrado.</span>
             <span class="tpl-meta">Paquete sugerido: página completa</span>
-            <span class="tpl-go">Ver plantilla</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
       </ul>

@@ -1,0 +1,26 @@
+/* La carta visual se aplica solo a la demo de restaurante. */
+.fonda-kicker { color: var(--brand); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; margin: 0 0 .45rem; }
+.fonda-filtros { display: flex; gap: .45rem; flex-wrap: wrap; margin: .65rem 0 1.25rem; }
+.fonda-filtros button { background: var(--surface); color: var(--ink); border: 1px solid color-mix(in srgb,var(--brand) 32%,transparent); border-radius: 2rem; padding: .5rem .9rem; min-height: 44px; cursor: pointer; font: 600 .87rem var(--body); }
+.fonda-filtros button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.fonda-filtros button:focus-visible, .fonda-platillo button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.fonda-solo-lectura { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fonda-categoria + .fonda-categoria { margin-top: 1.35rem; }
+.fonda-categoria[hidden] { display: none; }
+.fonda-categoria .menu-cat { margin: 0 0 .7rem; }
+.fonda-parrilla { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .95rem; }
+.menu-item.fonda-platillo { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 1px solid color-mix(in srgb,var(--brand) 22%,transparent); border-radius: 15px; overflow: hidden; background: var(--surface); }
+.fonda-foto { display: block; width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; object-position: center; background: var(--accent); }
+.fonda-contenido { flex: 1; display: flex; flex-direction: column; gap: .72rem; padding: .85rem; }
+.fonda-contenido .menu-txt strong { font-size: 1.08rem; line-height: 1.24; display: block; }
+.fonda-contenido .menu-txt p { margin: .28rem 0 0; line-height: 1.4; }
+.fonda-precio-cantidad { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.fonda-precio-cantidad .menu-price { font-size: 1.23rem; }
+.fonda-precio-cantidad .stepper button { width: 44px; height: 44px; }
+.fonda-pie-carta { color: var(--soft); margin-top: 1.2rem; font-size: .86rem; }
+.fonda-pie-carta summary { cursor: pointer; font-weight: 600; margin-top: .5rem; }
+.fonda-pie-carta li { margin: .12rem 0; }
+@media (min-width: 900px) { .g-restaurante .pedido { grid-template-columns: minmax(0,1.85fr) minmax(0,1fr); } }
+@media (max-width: 570px), (min-width: 750px) and (max-width: 899px) { .fonda-parrilla { grid-template-columns: 1fr; } }
+.fonda-categoria { padding: 0; }
+@media (min-width: 901px) { .g-restaurante .pedido > .resumen { top: 132px; } }

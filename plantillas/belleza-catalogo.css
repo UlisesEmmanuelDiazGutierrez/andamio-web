@@ -1,0 +1,13 @@
+.beauty-catalog{background:radial-gradient(ellipse at 80% 0,#fbd7e6 0,transparent 55%),#fff8fc;min-height:80vh}
+.beauty-catalog .templates{padding-top:clamp(45px,8vw,100px)}
+.beauty-catalog-head{text-align:left!important;max-width:850px!important;margin:0 0 2.5rem!important}
+.beauty-catalog-head h2{font-size:clamp(3rem,7.5vw,6.5rem)!important;line-height:.96;color:#352133;letter-spacing:-.05em}
+.beauty-catalog-head p{font-size:1.15rem;color:#6b455e}
+.beauty-back{display:inline-block;margin-bottom:1.5rem;color:#a23866;font-weight:700}
+.beauty-catalog-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important;gap:22px!important;perspective:1200px}
+.beauty-catalog-grid .tpl{background:#fff;border-radius:20px!important;box-shadow:0 16px 40px -28px #8b3c69;overflow:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;min-height:0}
+.beauty-catalog-grid .tpl:hover{transform:perspective(1000px) rotateX(3deg) rotateY(-4deg) translateY(-8px);box-shadow:0 30px 65px -30px #8b3c69}
+.beauty-catalog-grid .tpl-photo{height:200px;object-fit:cover;width:100%;transition:transform .5s}
+.beauty-catalog-grid .tpl:hover .tpl-photo{transform:scale(1.04)}
+.beauty-catalog-grid .tpl-giro{font-size:1.35rem}
+@media(prefers-reduced-motion:reduce){.beauty-catalog-grid .tpl,.beauty-catalog-grid .tpl-photo{transition:none;transform:none!important}}

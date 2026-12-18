@@ -1,0 +1,186 @@
+/* Composición editorial, conservando la identidad y funcionalidades de cada giro. */
+:root {
+  --wide-gutter: clamp(22px,4.2vw,84px);
+  --line: color-mix(in srgb,var(--ink) 13%,transparent);
+  --premium-ease: cubic-bezier(.2,.75,.25,1);
+}
+body:not(.beauty-demo) .wrap, .beauty-demo .wrap {
+  width:100%;max-width:1640px;padding-inline:var(--wide-gutter);
+}
+main {overflow:clip}
+main > section {padding-block:clamp(3.8rem,7vw,7.2rem)}
+main > .facts, main > .beauty-facts {padding-block:0}
+main > .beauty-facts .wrap {padding-block:1.5rem}
+.top .wrap {min-height:76px}
+.top nav a {font-size:.95rem;position:relative}
+.top nav a::after {content:"";position:absolute;bottom:-6px;left:0;right:0;height:1px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.top nav a:hover::after {transform:scaleX(1)}
+.hero h1 {font-size:clamp(3rem,5.9vw,6.3rem);line-height:1.01;letter-spacing:-.035em;text-wrap:balance}
+.hero .lead {line-height:1.65;max-width:36rem}
+.hero .wrap {gap:clamp(2rem,5vw,6rem)}
+.h-portada .hero {min-height:min(84svh,880px)}
+.h-portada .hero .wrap {width:100%;padding-bottom:clamp(1.5rem,4vw,4rem)}
+.h-portada .hero .hero-copy {max-width:min(52rem,75%)}
+.h-portada .hero-fondo::after {background:linear-gradient(90deg,#080808c9 0%,#0808085c 50%,transparent 90%),linear-gradient(0deg,#0808088f,transparent 70%)}
+.hero-art:not(.hero-fondo) {filter:drop-shadow(0 24px 32px color-mix(in srgb,var(--ink) 10%,transparent))}
+main .section-title {font-size:clamp(2.4rem,4.2vw,4.7rem);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.section-sub {font-size:clamp(1rem,1.4vw,1.18rem);line-height:1.65}
+.section-head {margin-bottom:clamp(1.8rem,3.6vw,3.3rem)}
+.facts ul {gap:clamp(1rem,3vw,3.5rem);padding-block:1.7rem}
+.facts li:not(:first-child) {border-left:1px solid var(--line);padding-left:clamp(1rem,2.5vw,3rem)}
+.facts .v {font-size:clamp(1rem,1.55vw,1.3rem)}
+/* Galerías realmente de borde a borde, sin el contenedor de 1140px.
+   Los títulos tienen su propio margen editorial; la pista no. */
+.motion-showcase > .wrap, .dc-gal > .wrap {
+  width:100%;max-width:none!important;padding-inline:0!important;margin-inline:0;
+}
+.motion-showcase .motion-head, .dc-gal .section-head {
+  width:min(100%,1640px);max-width:none;margin-inline:auto;padding-inline:var(--wide-gutter);
+  margin-bottom:clamp(1.6rem,3vw,3rem);
+}
+.motion-showcase .motion-head h2 {max-width:none;font-size:clamp(2.6rem,5.1vw,5.5rem);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.motion-showcase .motion-head p {max-width:52ch;font-size:clamp(1rem,1.4vw,1.18rem)}
+.motion-showcase {background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 16%,var(--bg)),var(--bg) 75%);border-block:1px solid var(--line)}
+.motion-showcase::before {background:none}
+.motion-deck.motion-auto-loop {
+  width:100%;max-width:none;margin:0;padding:0 0 1rem;--gallery-gap:clamp(12px,1.3vw,24px);container-type:inline-size;
+  mask-image:none;
+}
+.motion-gallery-group .motion-slide {
+  width:clamp(300px,42cqw,820px);aspect-ratio:1.51;min-height:0;
+  border-radius:clamp(8px,1.1vw,20px);
+  box-shadow:none;outline:1px solid #fff2;outline-offset:-1px;
+}
+.motion-gallery-group .motion-slide:nth-child(2n) {width:clamp(280px,34cqw,690px)}
+.motion-gallery-group .motion-slide img {object-position:center;filter:saturate(.92);transition:transform .9s var(--premium-ease),filter .5s}
+.motion-gallery-group .motion-slide:hover img {filter:saturate(1.1);transform:scale(1.04)}
+.motion-gallery-group .motion-slide::after {background:linear-gradient(0deg,#080808d9 0%,#0808085c 28%,transparent 68%),linear-gradient(120deg,#0002,transparent 50%)}
+.motion-gallery-group .motion-slide figcaption {width:100%;padding:clamp(20px,2.5vw,46px);gap:.5rem}
+.motion-gallery-group .motion-slide figcaption strong {font-size:clamp(1.65rem,3.1vw,3.55rem);font-weight:600;line-height:1.06;letter-spacing:-.025em}
+.motion-gallery-group .motion-slide figcaption small {font-size:clamp(.85rem,1vw,1.06rem);line-height:1.45}
+.motion-gallery-track {animation-duration:clamp(19s,22s,25s)}
+/* Superficies y secciones de venta: líneas finas y contrastes en lugar de decoración excesiva. */
+.services,.cards,.beauty-service-grid {gap:clamp(16px,1.7vw,28px)}
+.service,.card,.beauty-service {border:1px solid var(--line);box-shadow:0 15px 32px -28px color-mix(in srgb,var(--ink) 65%,transparent)}
+.service,.beauty-service {padding:clamp(1.4rem,2.2vw,2.4rem);position:relative;overflow:hidden}
+.service h3 {font-size:clamp(1.3rem,1.8vw,1.9rem)}
+.service p,.card .meta {font-size:1rem;line-height:1.6}
+.card .body {padding:clamp(1.3rem,2.1vw,2rem)}
+.card .price {font-size:clamp(1.7rem,2.5vw,2.7rem);letter-spacing:-.035em}
+.card h3 {font-size:clamp(1.3rem,1.9vw,1.9rem)}
+.card .ph-photo {aspect-ratio:16/11;overflow:hidden}
+.card .ph-photo img {transition:transform .7s var(--premium-ease)}
+.card:hover .ph-photo img {transform:scale(1.04)}
+.tool-ui {border:1px solid var(--line);box-shadow:0 20px 55px -38px var(--ink)}
+.faq details {max-width:100%}
+.faq summary {font-size:clamp(1.1rem,1.4vw,1.35rem)}
+.faq .wrap {max-width:1180px}
+.cta,.beauty-final {position:relative;isolation:isolate}
+.cta::before,.beauty-final::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 5%,color-mix(in srgb,var(--brand-ink) 16%,transparent),transparent 65%)}
+.cta h2,.beauty-final h2 {font-size:clamp(2.6rem,5.5vw,5.5rem);line-height:1.03;letter-spacing:-.035em;text-wrap:balance}
+/* Tratamiento propio por industria */
+.g-gimnasio .motion-showcase {background:#171717;color:#fff;border-block:1px solid #444}
+.g-gimnasio .motion-gallery-group .motion-slide {border-radius:3px;aspect-ratio:1.42}
+.g-gimnasio .motion-gallery-group .motion-slide img {filter:saturate(.7) contrast(1.05)}
+.g-gimnasio .motion-gallery-group .motion-slide figcaption {border-left:4px solid var(--brand);margin-left:1rem;padding-left:1rem;margin-bottom:1.7rem}
+.g-gimnasio .motion-gallery-group .motion-slide figcaption strong {font-weight:700;font-size:clamp(2rem,3.7vw,4.2rem)}
+.g-gimnasio .cards-compact .card {border-radius:3px;border-top:0;border-bottom:5px solid var(--brand);background:var(--surface)}
+.g-gimnasio .cards-compact .card .price {font-size:clamp(2.8rem,5vw,5rem)}
+.g-gimnasio .service {border-radius:3px}
+.g-gimnasio .hero h1 {font-size:clamp(3.4rem,8vw,8rem);max-width:11ch;text-transform:uppercase}
+.g-inmobiliaria .motion-gallery-group .motion-slide,.g-constructora .motion-gallery-group .motion-slide {border-radius:3px}
+.g-inmobiliaria .motion-gallery-group .motion-slide {aspect-ratio:1.7}
+.g-constructora .motion-showcase {background:color-mix(in srgb,var(--accent) 18%,var(--bg))}
+.g-despacho-contable .motion-gallery-group .motion-slide {border-radius:5px}
+.g-despacho-contable .service {border-left:3px solid var(--brand)}
+.g-taller-mecanico .motion-gallery-group .motion-slide {border-radius:3px;outline:1px solid color-mix(in srgb,var(--brand) 60%,#fff)}
+.g-restaurante .motion-gallery-group .motion-slide {border-radius:44% 44% 8px 8px;aspect-ratio:1.23}
+.g-restaurante .motion-showcase {background:color-mix(in srgb,var(--accent) 18%,var(--bg))}
+.g-veterinaria .motion-gallery-group .motion-slide {border-radius:30px}
+.g-academia .motion-gallery-group .motion-slide {border-radius:24px 5px 24px 5px}
+.dc-gal .motion-gallery-group .motion-slide {aspect-ratio:1.62;border-radius:20px}
+.dc-gal .motion-gallery-group .motion-slide figcaption strong {font-size:clamp(1.5rem,2.5vw,2.75rem)}
+/* Belleza: galería tipo revista y fichas de servicio con precios limpios. */
+.beauty-demo .beauty-hero {padding-top:clamp(2.5rem,5vw,6rem);padding-bottom:0}
+.beauty-demo .beauty-hero-grid {gap:clamp(2rem,5vw,6rem)}
+.beauty-demo .beauty-intro h1 {font-size:clamp(3.3rem,6.7vw,7.4rem);max-width:12ch;font-weight:500}
+.beauty-demo .beauty-hero-photo {box-shadow:0 35px 70px -45px var(--ink);outline:1px solid var(--line);outline-offset:8px}
+.beauty-demo .motion-gallery-group .motion-slide {width:clamp(275px,34cqw,645px);aspect-ratio:1.12;border-radius:4px}
+.beauty-demo .motion-gallery-group .motion-slide:nth-child(2n) {width:clamp(250px,28cqw,530px)}
+.beauty-demo .motion-gallery-group .motion-slide figcaption strong {font-weight:500}
+.beauty-demo .beauty-service {border-radius:4px;background:var(--surface);border-top:2px solid var(--brand);min-height:250px}
+.beauty-demo .beauty-service-top {margin-bottom:1.2rem}
+.beauty-demo .beauty-service h3 {font-size:clamp(1.8rem,2.8vw,2.8rem)}
+.beauty-demo .beauty-detail-photo {box-shadow:0 25px 55px -35px var(--ink)}
+.beauty-demo .beauty-book {background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 55%,var(--bg)),var(--bg))}
+.beauty-barberia .motion-showcase {background:#211913;color:#f7ebd8}
+.beauty-barberia .motion-head p {color:#e4cdb5}
+.beauty-barberia .motion-gallery-group .motion-slide {aspect-ratio:1.4;border-radius:2px}
+.beauty-barberia .beauty-intro h1 {font-weight:700}
+.beauty-unas .motion-gallery-group .motion-slide {border-radius:48% 48% 10px 10px}
+.beauty-pestanas .motion-gallery-group .motion-slide {border-radius:50% 50% 4px 4px}
+.beauty-maquillaje .motion-gallery-group .motion-slide {border-radius:28px 28px 4px 4px}
+@media(min-width:1100px) {
+  .faq .wrap {display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);column-gap:5rem;align-items:start}
+  .faq .wrap > .section-head {grid-column:1;grid-row:1 / span 20}
+  .faq .wrap > details,.faq .wrap > .faq-list {grid-column:2}
+}
+@media(max-width:840px) {
+  :root {--wide-gutter:clamp(18px,4vw,32px)}
+  .hero h1,.g-gimnasio .hero h1 {font-size:clamp(2.8rem,8vw,5rem)}
+  .h-portada .hero .hero-copy {max-width:100%}
+  .motion-gallery-group .motion-slide,.motion-gallery-group .motion-slide:nth-child(2n),
+  .beauty-demo .motion-gallery-group .motion-slide,.beauty-demo .motion-gallery-group .motion-slide:nth-child(2n) {width:clamp(250px,78cqw,640px)}
+  .motion-gallery-group .motion-slide {aspect-ratio:1.25}
+  .beauty-demo .beauty-intro h1 {font-size:clamp(3rem,9vw,5.5rem)}
+  main > section {padding-block:3.5rem}
+  .facts li:not(:first-child) {padding-left:0;border-left:0}
+}
+@media(max-width:540px) {
+  .top .wrap {min-height:62px}
+  .h-portada .hero {min-height:580px}
+  .hero h1,.g-gimnasio .hero h1 {font-size:clamp(2.7rem,11vw,4.2rem)}
+  .motion-gallery-group .motion-slide,.motion-gallery-group .motion-slide:nth-child(2n),
+  .beauty-demo .motion-gallery-group .motion-slide,.beauty-demo .motion-gallery-group .motion-slide:nth-child(2n) {width:84cqw;aspect-ratio:1.1}
+  .motion-gallery-group .motion-slide figcaption strong {font-size:clamp(1.5rem,7vw,2.5rem)}
+  .beauty-demo .beauty-service {min-height:180px}
+  .beauty-demo .beauty-hero-photo {outline-offset:3px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .top nav a::after,.card .ph-photo img,.motion-gallery-group .motion-slide img{transition:none}
+}
+
+/* Las fotografías de una tarjeta dividida llenan la altura del contenido. */
+.g-veterinaria .hero-art.urgencia {
+  grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);
+  align-items:stretch;justify-items:stretch;gap:0;
+}
+.g-veterinaria .hero-art.urgencia .urg-media {
+  display:grid;grid-template-rows:repeat(2,minmax(140px,1fr));
+  gap:4px;align-self:stretch;justify-self:stretch;width:100%;min-width:0;min-height:0;background:var(--surface);
+}
+.g-veterinaria .hero-art.urgencia .urg-foto {
+  position:relative;aspect-ratio:auto;overflow:hidden;min-height:0;min-width:0;width:100%;justify-self:stretch;margin:0;
+}
+.g-veterinaria .hero-art.urgencia .urg-foto img {
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;
+}
+.g-veterinaria .hero-art.urgencia .urg-caja {width:100%;min-width:0;justify-self:stretch;align-self:stretch;padding:clamp(1rem,1.5vw,1.7rem)}
+.g-veterinaria .hero-art.urgencia .urg-caja li {line-height:1.55}
+.hero-art.carta .carta-foto {position:relative;min-height:100%;height:100%;overflow:hidden}
+.hero-art.carta .carta-foto img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:1080px) {
+  .g-veterinaria .hero-art.urgencia {grid-template-columns:1fr}
+  .g-veterinaria .hero-art.urgencia .urg-media {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;min-height:0}
+  .g-veterinaria .hero-art.urgencia .urg-foto {aspect-ratio:4/3}
+}
+
+/* Responsive safety: no intrinsic grid-width overflow; wrap long text/buttons. */
+main .wrap > *, main .cards > *, main .services > *, main .beauty-service-grid > *, main .tool-dos > * {min-width:0}
+main .btn {max-width:100%;white-space:normal;text-align:center;line-height:1.25}
+main .hero-copy,main .beauty-intro {min-width:0;overflow-wrap:break-word}
+@media(max-width:540px) {
+  .g-veterinaria .hero-art.urgencia .urg-media {gap:3px}
+  .g-veterinaria .hero-art.urgencia .urg-foto {aspect-ratio:1.15}
+  .g-veterinaria .hero-art.urgencia .urg-caja {padding:1.2rem}
+}

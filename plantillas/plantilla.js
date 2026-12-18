@@ -116,17 +116,40 @@
     if (!HORARIO || !cajas.length) return;
     const { dia, h } = ahora();
     const r = HORARIO[dia];
-    let estado, texto;
+    let estado, texto, titulo, detalle;
     if (r && h >= r[0] && h < r[1]) {
       estado = r[1] - h <= 1 ? 'pronto' : 'abierto';
       texto = estado === 'pronto' ? `Cierra pronto · a las ${hhmm(r[1])}` : `Abierto ahora · cierra a las ${hhmm(r[1])}`;
+      titulo = estado === 'pronto' ? 'Cierra pronto' : 'Abierto ahora';
+      detalle = `Hasta las ${hhmm(r[1])}`;
     } else {
       const p = proximaApertura(dia, h);
       estado = 'cerrado';
       texto = !p ? 'Cerrado' : p.dentro === 0 ? `Cerrado · abre hoy a las ${hhmm(p.abre)}`
         : p.dentro === 1 ? `Cerrado · abre mañana a las ${hhmm(p.abre)}` : `Cerrado · abre el ${NOMBRE_DIA[p.dia]} a las ${hhmm(p.abre)}`;
+      titulo = 'Cerrado';
+      detalle = !p ? '' : p.dentro === 0 ? `Abre hoy ${hhmm(p.abre)}` : p.dentro === 1 ? `Abre mañana ${hhmm(p.abre)}` : `Abre el ${NOMBRE_DIA[p.dia]} ${hhmm(p.abre)}`;
     }
-    cajas.forEach((c) => { c.dataset.estado = estado; c.textContent = texto; c.title = texto; c.hidden = false; });
+    cajas.forEach((c) => {
+      c.dataset.estado = estado;
+      if (c.closest('.top')) {
+        const lines = document.createElement('span');
+        lines.className = 'estado-lineas';
+        const label = document.createElement('strong');
+        label.textContent = titulo;
+        lines.append(label);
+        if (detalle) {
+          const time = document.createElement('span');
+          time.textContent = detalle;
+          lines.append(time);
+        }
+        c.replaceChildren(lines);
+      } else {
+        c.textContent = texto;
+      }
+      c.title = texto;
+      c.hidden = false;
+    });
   }
   pintarEstado();
   setInterval(pintarEstado, 60000);
@@ -162,20 +185,45 @@
       let modo = 0, pago = 0;
       const hoy = ahora();
       const guisado = d.delDia ? d.delDia[hoy.dia] : '';
-      const menu = el('div', { class: 'menu' });
+      const menu = el('div', { class: d.cartaVisual ? 'menu menu-visual' : 'menu' });
       if (guisado) menu.append(el('p', { class: 'del-dia' }, el('span', {}, 'Guisado de hoy'), el('strong', {}, guisado)));
-      d.categorias.forEach((c) => {
-        menu.append(el('h3', { class: 'menu-cat' }, c.nombre));
+      const grupos = [];
+      const botones = [];
+      if (d.cartaVisual) {
+        const filtros = el('div', { class: 'fonda-filtros', role: 'group', 'aria-label': 'Filtrar la carta por categoría' });
+        const estado = el('p', { class: 'fonda-solo-lectura', 'aria-live': 'polite' });
+        ['Todo', ...d.categorias.map(c => c.nombre)].forEach((nombre, i) => {
+          const filtro = el('button', { type: 'button', 'aria-pressed': i === 0 ? 'true' : 'false', onclick: () => {
+            botones.forEach((btn, j) => btn.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+            grupos.forEach((grupo, j) => { grupo.hidden = i !== 0 && i !== j + 1; });
+            estado.textContent = i === 0 ? 'Mostrando toda la carta.' : 'Mostrando: ' + nombre + '.';
+          } }, nombre);
+          botones.push(filtro);
+          filtros.append(filtro);
+        });
+        menu.append(filtros, estado);
+      }
+      d.categorias.forEach((c, i) => {
+        const titulo = el('h3', { class: 'menu-cat' }, c.nombre);
+        const grupo = d.cartaVisual ? el('section', { class: 'fonda-categoria', 'aria-labelledby': 'fonda-cat-' + i }) : menu;
+        titulo.id = 'fonda-cat-' + i;
+        grupo.append(titulo);
+        const parrilla = d.cartaVisual ? el('div', { class: 'fonda-parrilla' }) : grupo;
+        if (d.cartaVisual) { grupo.append(parrilla); grupos.push(grupo); menu.append(grupo); }
         c.items.forEach((it) => {
-          it.out = el('output', { class: 'qty', 'aria-live': 'polite' }, '0');
-          const desc = guisado && it.n === 'Comida corrida' ? `${it.d} Hoy: ${guisado.toLowerCase()}.` : it.d;
-          menu.append(el('div', { class: 'menu-item' },
-            el('div', { class: 'menu-txt' }, el('strong', {}, it.n), el('p', {}, desc)),
-            el('span', { class: 'menu-price' }, money(it.p)),
-            el('div', { class: 'stepper' },
-              el('button', { type: 'button', 'aria-label': 'Quitar ' + it.n, onclick: () => cambiar(it, -1) }, '−'),
-              it.out,
-              el('button', { type: 'button', 'aria-label': 'Agregar ' + it.n, onclick: () => cambiar(it, 1) }, '+'))));
+          it.out = el('output', { class: 'qty', 'aria-live': 'polite', 'aria-label': 'Cantidad de ' + it.n }, '0');
+          const desc = guisado && it.n === 'Comida corrida' ? it.d + ' Hoy: ' + guisado.toLowerCase() + '.' : it.d;
+          const txt = el('div', { class: 'menu-txt' }, el('strong', {}, it.n), el('p', {}, desc));
+          const price = el('span', { class: 'menu-price' }, money(it.p));
+          const stepper = el('div', { class: 'stepper' },
+            el('button', { type: 'button', 'aria-label': 'Quitar ' + it.n, onclick: () => cambiar(it, -1) }, '−'),
+            it.out,
+            el('button', { type: 'button', 'aria-label': 'Agregar ' + it.n, onclick: () => cambiar(it, 1) }, '+'));
+          if (!d.cartaVisual) { parrilla.append(el('div', { class: 'menu-item' }, txt, price, stepper)); return; }
+          const foto = it.foto && /^img\/[a-z0-9/.-]+\.webp$/.test(it.foto)
+            ? el('img', { class: 'fonda-foto', src: it.foto, alt: '', width: 740, height: 460, loading: 'lazy', decoding: 'async' }) : null;
+          parrilla.append(el('article', { class: 'menu-item fonda-platillo' }, foto,
+            el('div', { class: 'fonda-contenido' }, txt, el('div', { class: 'fonda-precio-cantidad' }, price, stepper))));
         });
       });
       const lista = el('ul', { class: 'resumen-lista' });
@@ -865,14 +913,7 @@ document.querySelectorAll('.dc-ba').forEach((box) => {
     if (avisoLargo) avisoLargo.textContent = `Así se vería la página de ${negocio}. Los precios, los horarios y la dirección son de ejemplo: los cambiamos por los tuyos.`;
   }
 
-  // Volver: si llegaste desde la página de Andamio, regresa al mismo punto; si no, a las demos
-  const volver = panel.querySelector('[data-volver]');
-  volver?.addEventListener('click', (ev) => {
-    let previa = null;
-    try { previa = document.referrer ? new URL(document.referrer) : null; } catch (e) { previa = null; }
-    const desdeAndamio = previa && previa.origin === location.origin && !/\/plantillas\/[^/]+\.html$/.test(previa.pathname);
-    if (desdeAndamio && history.length > 1) { ev.preventDefault(); history.back(); }
-  });
+  // El regreso usa el enlace fijo al catálogo, también en accesos directos.
 
   // "La quiero": WhatsApp de Andamio con el giro (y el nombre, si lo hay)
   const wa = panel.dataset.andamioWa;
