@@ -8,11 +8,16 @@
   <title>Academia Lumen · Plantilla de ejemplo para escuela o academia</title>
   <meta name="description" content="Academia en Toluca: inglés para niños y adultos, regularización y preparación para examen de admisión.">
   <meta name="robots" content="noindex">
+  <meta property="og:title" content="Academia Lumen">
+  <meta property="og:description" content="Inglés, regularización y preparación para examen de admisión en Toluca. Grupos de máximo 12 alumnos.">
+  <meta name="theme-color" content="#9D174D">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Academia Lumen","description":"Academia en Toluca: inglés para niños y adultos, regularización y preparación para examen de admisión.","telephone":"+523329192239","address":{"@type":"PostalAddress","streetAddress":"Av. Hidalgo Pte. 450, Col. Centro","addressLocality":"Toluca","addressRegion":"Estado de México","addressCountry":"MX"},"employee":{"@type":"Person","name":"Mtra. Mariana Rosales Ibarra","jobTitle":"Coordinadora académica"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto dura cada nivel de inglés?","acceptedAnswer":{"@type":"Answer","text":"Cuatro meses por nivel con dos clases por semana."}},{"@type":"Question","name":"¿Hay clases en línea?","acceptedAnswer":{"@type":"Answer","text":"Sí, las clases particulares pueden ser en línea."}},{"@type":"Question","name":"¿Qué pasa si mi hijo falta?","acceptedAnswer":{"@type":"Answer","text":"Puede reponer la clase en otro grupo del mismo nivel esa semana."}},{"@type":"Question","name":"¿La clase muestra tiene costo?","acceptedAnswer":{"@type":"Answer","text":"No. Es una clase completa con el grupo. Si no te convence, no pagas nada."}}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&family=Hanken+Grotesk:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="plantilla.css?v=47">
-  <link rel="stylesheet" href="giros.css?v=45">
+  <link rel="stylesheet" href="giros.css?v=46">
   <style>:root{--bg:#FBF7FA;--surface:#FFFFFF;--ink:#2B1630;--soft:#6A5470;--brand:#9D174D;--brand-ink:#FFFFFF;--accent:#FBE1EC;--display:"Space Grotesk",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif;--radius:10px;}</style>
   <script>(function(){var T={"sobrio":{"--brand":"#1F2A44","--brand-ink":"#FFFFFF","--accent":"#E3E6EC","--bg":"#F5F6F8","--ink":"#161B26","--soft":"#555E6E"},"calido":{"--brand":"#B4471F","--brand-ink":"#FFFFFF","--accent":"#F6DDB0","--bg":"#FBF4EA","--ink":"#2C1A10","--soft":"#6E5444"},"fresco":{"--brand":"#0F7B6C","--brand-ink":"#FFFFFF","--accent":"#CDEFE6","--bg":"#F2FAF8","--ink":"#0F2E2A","--soft":"#4A6965"},"moderno":{"--brand":"#5B3FE0","--brand-ink":"#FFFFFF","--accent":"#FFD8C2","--bg":"#F7F6FD","--ink":"#17132E","--soft":"#5A5675"}},k=new URLSearchParams(location.search).get("tema"),t=T[k];if(!t)return;var s=document.documentElement.style;for(var v in t)s.setProperty(v,t[v]);document.documentElement.dataset.tema=k;})();</script>
 <link rel="stylesheet" href="experiencia-auto-v38.css">
@@ -47,7 +52,7 @@
     <div class="wrap">
       <a class="logo" href="#"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40 50 22l42 18-42 18z"/><path d="M26 48v18c0 6 11 12 24 12s24-6 24-12V48"/><path d="M92 40v24"/></svg><span data-negocio>Academia Lumen</span></a>
       <p class="estado" data-estado hidden></p>
-      <nav aria-label="Principal"><a href="#grupos">Grupos</a><a href="#servicios">Cursos</a><a href="#ubicacion">Ubicación</a><a href="#preguntas">Preguntas</a></nav>
+      <nav aria-label="Principal"><a href="#grupos">Grupos</a><a href="#servicios">Cursos</a><a href="#persona">Coordinadora</a><a href="#proceso">Inscripción</a><a href="#ubicacion">Ubicación</a></nav>
       <a class="btn" data-wa="Hola, quiero apartar una clase muestra." href="#">Apartar clase muestra</a>
     </div>
   </header>
@@ -57,7 +62,7 @@
       <div class="deco" aria-hidden="true"><svg class="garabato" viewBox="0 0 220 60"><path d="M6 40c30-26 52 14 80-6s48-24 70 0 38 10 58-8"/></svg></div>
       <div class="wrap">
         <div class="hero-copy">
-          <h1>Inglés y regularización que sí se notan en la boleta.</h1>
+          <p class="temporada" data-hasta="2027-02-01">Inscripciones de enero abiertas</p><h1>Inglés y regularización que sí se notan en la boleta.</h1>
           <p class="lead">Grupos de máximo 12 alumnos en Toluca, para niños, jóvenes y adultos. Clase muestra sin costo.</p>
           <div class="actions">
             <a class="btn" data-wa="Hola, quiero apartar una clase muestra." href="#">Apartar clase muestra</a>
@@ -88,6 +93,40 @@
         <div class="services"><article class="service"><h3>Inglés para niños</h3><p>De 6 a 12 años, con juegos y material incluido.</p><p class="price">$1,100/mes</p></article><article class="service"><h3>Inglés para adultos</h3><p>Conversación y gramática, niveles A1 a B2.</p><p class="price">$1,300/mes</p></article><article class="service"><h3>Regularización</h3><p>Matemáticas y español para primaria y secundaria.</p><p class="price">$900/mes</p></article><article class="service"><h3>Examen de admisión</h3><p>Preparación para UNAM, IPN y UAEMéx.</p><p class="price">$4,500 el curso</p></article><article class="service"><h3>Computación</h3><p>Office, internet y mecanografía.</p><p class="price">$850/mes</p></article><article class="service"><h3>Clases particulares</h3><p>Uno a uno, en la academia o en línea.</p><p class="price">$350 la hora</p></article></div>
       </div>
     </section>
+    <section id="persona" class="dc-doc alt">
+      <div class="wrap dc-doc-grid">
+        <div class="dc-ficha">
+          <span class="pf-mono" aria-hidden="true">MR</span>
+          <p class="dc-ced"><strong>Mtra. Mariana Rosales Ibarra</strong><span>Coordinadora académica (ejemplo)</span><span>Certificación para enseñar inglés (ejemplo)</span></p>
+        </div>
+        <div class="dc-doc-txt">
+          <h2 class="section-title">Conoce a tu coordinadora</h2>
+          <p class="dc-esp">Inglés · Regularización · Preparación para examen de admisión</p>
+          <p class="dc-bio">Antes de inscribirte, te hago una evaluación corta para ponerte en el grupo que te toca. Cada mes les mando a las familias cómo va su hijo: qué mejoró y en qué necesita apoyo. Si un grupo no le acomoda, buscamos otro horario antes de que pierda clases.</p>
+          <ul class="dc-cifras"><li><strong data-count="11" data-prefix="" data-sep="1">11</strong><span>años enseñando</span></li><li><strong data-count="12" data-prefix="" data-sep="1">12</strong><span>alumnos máximo por grupo</span></li><li><strong data-count="24" data-prefix="" data-sep="1">24</strong><span>horas para responderte</span></li></ul>
+          <a class="btn" data-wa="Hola, quiero agendar una clase muestra." href="#">Agendar clase muestra</a>
+        </div>
+      </div>
+    </section>
+    <section id="proceso" class="pf-proceso">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Cómo te inscribes</h2>
+          <p class="section-sub">Sabes en qué grupo quedas y cuánto pagas antes de empezar.</p>
+        </div>
+        <ol class="steps"><li><h3>Clase muestra</h3><p>Sin costo. Conoces al maestro y al grupo.</p></li><li><h3>Evaluación de nivel</h3><p>Quince minutos para saber en qué grupo empiezas.</p></li><li><h3>Inscripción por escrito</h3><p>Grupo, horario, mensualidad y fechas del nivel.</p></li><li><h3>Primer día</h3><p>Te llega por WhatsApp el material y el salón.</p></li></ol>
+      </div>
+    </section>
+    <section id="resenas" class="dc-resenas alt">
+      <div class="wrap">
+        <div class="section-head dc-res-head">
+          <h2 class="section-title">Lo que dicen las familias</h2>
+          <p class="dc-prom"><strong data-count="4.8" data-dec="1">4.8</strong><span class="dc-estrellas" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg></span><span>6 reseñas de alumnos y familias</span></p>
+        </div>
+        <ul class="dc-res-lista" tabindex="0" aria-label="Reseñas de alumnos y familias"><li class="dc-res"><div class="dc-res-top"><span class="dc-av dc-av0" aria-hidden="true">RV</span><div><strong>Rocío Valdés</strong><span>hace 3 semanas</span></div></div><span class="dc-estrellas" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg></span><p>Mi hijo subió de 6 a 8.5 en matemáticas en un bimestre. Me mandan avances cada mes por WhatsApp.</p></li><li class="dc-res"><div class="dc-res-top"><span class="dc-av dc-av1" aria-hidden="true">JA</span><div><strong>Jorge Arriaga Solís</strong><span>hace 1 mes</span></div></div><span class="dc-estrellas" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg></span><p>Entré a inglés de adultos sin saber casi nada. Los grupos son chicos y la maestra sí te corrige.</p></li><li class="dc-res"><div class="dc-res-top"><span class="dc-av dc-av2" aria-hidden="true">PC</span><div><strong>Paola Contreras</strong><span>hace 2 meses</span></div></div><span class="dc-estrellas" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg></span><p>La clase muestra me ayudó a decidir. Me ubicaron en el nivel correcto desde el primer día.</p></li><li class="dc-res"><div class="dc-res-top"><span class="dc-av dc-av3" aria-hidden="true">EN</span><div><strong>Emilio Navarro</strong><span>hace 2 meses</span></div></div><span class="dc-estrellas" role="img" aria-label="4 de 5 estrellas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path class="vacia" d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg></span><p>Buen curso de preparación para el examen de admisión. El horario del sábado se llena rápido.</p></li><li class="dc-res"><div class="dc-res-top"><span class="dc-av dc-av4" aria-hidden="true">SG</span><div><strong>Sandra Gallegos Pérez</strong><span>hace 3 meses</span></div></div><span class="dc-estrellas" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg></span><p>Mis dos hijas están en grupos distintos y las reposiciones de clase nos salvaron varias semanas.</p></li><li class="dc-res"><div class="dc-res-top"><span class="dc-av dc-av0" aria-hidden="true">LM</span><div><strong>Luis Medina</strong><span>hace 4 meses</span></div></div><span class="dc-estrellas" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.9 17.6l1-5.8-4.2-4.1 5.8-.8z"/></svg></span><p>Me dieron por escrito el costo de todo el nivel. No hubo cobros sorpresa.</p></li></ul>
+        <p class="dc-ba-nota">Reseñas de ejemplo para esta página de demostración.</p>
+      </div>
+    </section>
     <section class="sec-why">
       <div class="wrap">
         <div class="section-head"><h2 class="section-title">Por qué confiar en nosotros</h2></div>
@@ -114,7 +153,7 @@
     <section id="preguntas" class="faq">
       <div class="wrap">
         <div class="section-head"><h2 class="section-title">Preguntas frecuentes</h2></div>
-        <details><summary>¿Cuánto dura cada nivel de inglés?</summary><p>Cuatro meses por nivel con dos clases por semana.</p></details><details><summary>¿Hay clases en línea?</summary><p>Sí, las clases particulares pueden ser en línea.</p></details><details><summary>¿Qué pasa si mi hijo falta?</summary><p>Puede reponer la clase en otro grupo del mismo nivel esa semana.</p></details>
+        <details><summary>¿Cuánto dura cada nivel de inglés?</summary><p>Cuatro meses por nivel con dos clases por semana.</p></details><details><summary>¿Hay clases en línea?</summary><p>Sí, las clases particulares pueden ser en línea.</p></details><details><summary>¿Qué pasa si mi hijo falta?</summary><p>Puede reponer la clase en otro grupo del mismo nivel esa semana.</p></details><details><summary>¿La clase muestra tiene costo?</summary><p>No. Es una clase completa con el grupo. Si no te convence, no pagas nada.</p></details>
       </div>
     </section>
 
@@ -158,7 +197,7 @@
   </footer>
 
   <a class="wa-float" data-wa="Hola, quiero apartar una clase muestra." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
-  <script src="plantilla.js?v=50" defer></script>
+  <script src="plantilla.js?v=51" defer></script>
 <script src="experiencia-auto-v38.js" defer></script>
 </body>
 </html>
