@@ -543,3 +543,12 @@ section.tool .tool-cierre:not(.horizontal) { border-top: 4px solid var(--brand);
 .dc-extras li::before { content: ""; position: absolute; left: 0; top: .5em; width: .6rem; height: .6rem; border-radius: 50%; background: var(--brand); }
 .dc-cara { object-position: 50% 32%; }
 .g-consultorio-dental.h-foto .hero-art img { aspect-ratio: 4 / 4.6; object-position: 50% 8%; }
+
+/* ---- Perfiles (inmobiliaria, despacho, salon): monograma, proceso y portada sin foto ---- */
+.pf-mono { display: grid; place-items: center; width: min(210px, 52vw); aspect-ratio: 1; border-radius: 50%; background: var(--brand); color: var(--brand-ink); font: 700 clamp(2.6rem, 8vw, 3.6rem)/1 var(--display); letter-spacing: .02em; border: 6px solid var(--surface); box-shadow: 0 0 0 2px var(--brand); }
+.dc-ced span { display: block; }
+.pf-proceso .steps { margin-top: .5rem; }
+
+/* ---- Portada sin foto (giro nuevo que todavía no tiene su imagen): color de marca con el ícono del giro ---- */
+.hero-art.sin-foto { background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--brand) 82%, #fff), var(--brand) 62%, color-mix(in srgb, var(--brand) 72%, #000)); color: var(--accent); }
+.hero-art.sin-foto svg { color: var(--accent); opacity: .92; }

@@ -264,6 +264,7 @@ const GIROS = {
   "extensiones-cabello": ["Extensiones de cabello", "Basica", "Catálogo de servicios y agenda por especialidad"],
   "maquillaje": ["Maquillaje y peinado", "Basica", "Catálogo de servicios y agenda por especialidad"],
   restaurante: ['Restaurante o fonda', 'Basica', 'Carta con pedido en línea y total con envío'],
+  'salon-eventos': ['Salón de eventos', 'Completa', 'Cotizador por tipo de evento, invitados y paquete'],
 };
 
 function recomendar(giro, objetivo) {

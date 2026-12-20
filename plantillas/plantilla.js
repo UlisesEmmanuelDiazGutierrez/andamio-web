@@ -481,6 +481,40 @@
       pintar();
     },
 
+    // Salón de eventos: tipo de evento, invitados y paquete -> rango de precio y mensaje para apartar la fecha
+    evento(ui, d) {
+      let t = 0, p = 1;
+      const inv = el('input', { type: 'number', min: 10, max: 1000, step: 5, value: d.tipos[0].inv, inputmode: 'numeric' });
+      const res = el('div', { class: 'tool-resultado grande' });
+      const r500 = (n) => Math.round(n / 500) * 500;
+      function calc() {
+        const ti = d.tipos[t];
+        const n = Math.min(ti.max, Math.max(ti.min, Math.round(+inv.value || 0)));
+        const base = ti.renta + ti.pp[p] * n;
+        return { n, lo: r500(base * 0.92), hi: r500(base * 1.08), pp: ti.pp[p], ti };
+      }
+      function pintar() {
+        const c = calc();
+        res.replaceChildren(el('span', { class: 'cifra' }, `${money(c.lo)} a ${money(c.hi)}`),
+          el('span', {}, `${c.ti.n} para ${c.n} invitados · paquete ${d.paquetes[p].toLowerCase()}`),
+          el('span', { class: 'tool-label' }, `Desde ${money(c.pp)} por persona, más la renta del salón`),
+          el('span', { class: 'garantia' }, d.notas[p]));
+      }
+      inv.addEventListener('input', pintar);
+      ui.append(el('div', { class: 'tool-dos' },
+        el('div', {},
+          grupo('Tipo de evento', chips('Tipo de evento', d.tipos.map((x) => x.n), 0, (i) => { t = i; inv.value = d.tipos[i].inv; pintar(); })),
+          field('Invitados aproximados', inv),
+          grupo('Paquete', chips('Paquete', d.paquetes, p, (i) => { p = i; pintar(); }))),
+        el('div', { class: 'tool-cierre' }, el('p', { class: 'tool-label' }, 'Rango estimado'), res,
+          boton('Preguntar por mi fecha', () => {
+            const c = calc();
+            abrirWA(['Hola, quiero cotizar un evento.', `Evento: ${c.ti.n}, ${c.n} invitados, paquete ${d.paquetes[p].toLowerCase()}.`, `Rango que vi en su página: ${money(c.lo)} a ${money(c.hi)}.`, 'Fecha que tengo en mente: ']);
+          }),
+          el('p', { class: 'tool-nota' }, `Para ${d.tipos[t].n.toLowerCase()} aceptamos de ${d.tipos[t].min} a ${d.tipos[t].max} invitados. La cotización cerrada, con la renta exacta de tu fecha, te la damos por escrito.`))));
+      pintar();
+    },
+
     // Constructora: comparador del plano a la obra terminada
     obra(ui, d) {
       const src = `img/${d.foto}.webp`;
