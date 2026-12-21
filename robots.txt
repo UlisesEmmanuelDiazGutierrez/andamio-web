@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ulisesemmanueldiazgutierrez.github.io/andamio-web/sitemap.xml
+Sitemap: https://andamio-estudio.pages.dev/sitemap.xml

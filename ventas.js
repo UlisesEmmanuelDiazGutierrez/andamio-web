@@ -18,7 +18,30 @@ const conIva = (n) => (conFactura ? Math.round(n * (1 + IVA)) : n);
 const PRESENCIA = 1500;
 const POLIZA = 2500;             // al mes, pagada por adelantado
 const HORA_CAMBIOS = 450;        // cambios que se salen de lo que cubre la póliza
-const NOMBRES = { Basica: 'página básica', Completa: 'página completa', Presencia: 'póliza Presencia Digital', Poliza: 'póliza Crecimiento Digital', Medida: 'tienda o app a la medida' };
+const NOMBRES = { Basica: 'página básica', Completa: 'página completa', Presencia: 'póliza Presencia Digital', Poliza: 'póliza Crecimiento Digital', Medida: 'tienda o app a la medida',
+  Pro: 'página Pro', PolBasica: 'póliza Básica', Crecimiento: 'póliza Crecimiento Digital' };
+
+// ===== Sitio nuevo (<html data-sitio="2">): tres paquetes y tres pólizas, sin cruzarse =====
+// Lista aprobada por los socios el 21/12/2026. Solo la usan las páginas del sitio nuevo; las landings de Perla
+// y la de dentistas siguen con PRECIOS, PRESENCIA y POLIZA de arriba (no se tocan).
+// Si cambia un precio, cámbialo aquí: tarjetas, totales del primer año, pago anual, diagnóstico y calculadoras se recalculan.
+const V2 = {
+  Completa: 14900,     // [DECISIÓN SOCIOS: si queda fijo o como rango]
+  Pro: 25000,          // [DECISIÓN SOCIOS: propuesta $25,000]
+  PolBasica: 450,      // [DECISIÓN SOCIOS: propuesta $450/mes; si incluye minutos de cambios]
+  Presencia: 1500,
+  Crecimiento: 3000,   // [DECISIÓN SOCIOS: propuesta $3,000/mes; antes $2,500]
+  mesesAnual: 10,      // [DECISIÓN SOCIOS: pago anual = 12 meses al precio de 10]
+};
+// Cada paquete sugiere una sola póliza (mismo color de acento en la tarjeta, el icono y la póliza).
+const SUGERIDA = { Basica: 'PolBasica', Completa: 'Presencia', Pro: 'Crecimiento' };
+// Meses de póliza que ya van incluidos en el precio de la página. Hoy solo el primero de Presencia (regla vigente).
+// [DECISIÓN SOCIOS: si el primer mes incluido aplica también a la Básica y a Crecimiento]
+const MES_INCLUIDO = { PolBasica: 0, Presencia: 1, Crecimiento: 0 };
+const precioPaqueteV2 = (p) => (p === 'Basica' ? precioBasica() : V2[p]);
+const mesesCobradosV2 = (p) => 12 - MES_INCLUIDO[SUGERIDA[p]];
+// Único cálculo del total del primer año: página + meses de la póliza sugerida.
+const totalAnoV2 = (p) => precioPaqueteV2(p) + V2[SUGERIDA[p]] * mesesCobradosV2(p);
 
 const fmt = (v) => '$' + v.toLocaleString('es-MX', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const pesos = (n) => fmt(n);
@@ -32,6 +55,7 @@ const sitioNuevo = () => document.documentElement.dataset.sitio === '2';
 // (se cobran 11); Crecimiento elegida desde el inicio cobra sus 12 meses (CLAUDE.md, precios vigentes).
 // [DECISIÓN SOCIOS] Si se crea una póliza solo de hosting y dominio, agrégala aquí y en precios.html (#poliza-hosting).
 function totalPrimerAno(clave) {
+  if (!clave.includes('+')) return pesos(conIva(totalAnoV2(clave)));   // sitio nuevo: paquete con su póliza sugerida
   const [pagina, poliza] = clave.split('+');
   const meses = poliza === 'Presencia' ? PRESENCIA * 11 : POLIZA * 12;
   if (pagina === 'Basica') return pesos(conIva(precioBasica() + meses));
@@ -54,6 +78,11 @@ function el(tag, attrs = {}, ...kids) {
 // Debajo del precio va, en chico, si lleva IVA o no (depende del interruptor).
 const notaIva = () => el('p', { class: 'price-iva' }, conFactura ? 'IVA incluido (16%)' : '+16% IVA si necesitas factura');
 function bloquePrecio(paquete) {
+  if (sitioNuevo() && paquete !== 'Basica' && paquete !== 'Medida' && V2[paquete] != null) {
+    const mensual = ['PolBasica', 'Presencia', 'Crecimiento'].includes(paquete);
+    if (mensual) return [el('p', { class: 'price' }, pesos(conIva(V2[paquete])), ' ', el('span', { class: 'unit' }, 'al mes')), notaIva()];
+    return [el('p', { class: 'price' }, pesos(conIva(V2[paquete]))), notaIva()];
+  }
   if (paquete === 'Basica') {
     const p = PRECIOS.Basica;
     if (!fundadorVigente()) return [el('p', { class: 'price' }, pesos(conIva(p.pagina))), notaIva()];
@@ -87,6 +116,10 @@ function bloquePrecio(paquete) {
 
 // Una línea con el precio, para los mensajes de WhatsApp.
 function resumenPrecio(paquete) {
+  if (sitioNuevo() && paquete !== 'Basica' && V2[paquete] != null) {
+    const mensual = ['PolBasica', 'Presencia', 'Crecimiento'].includes(paquete);
+    return `${pesos(conIva(V2[paquete]))}${mensual ? ' al mes' : ''}`;
+  }
   if (paquete === 'Basica') return fundadorVigente() ? `${pesos(conIva(PRECIOS.Basica.fundador))} (precio de fundador)` : pesos(conIva(PRECIOS.Basica.pagina));
   if (paquete === 'Completa') return `de ${pesos(conIva(PRECIOS.Completa.pagina))} a ${pesos(conIva(PRECIOS.Completa.hasta))}`;
   if (paquete === 'Poliza' || paquete === 'Presencia') return `${pesos(conIva(paquete === 'Presencia' ? PRESENCIA : POLIZA))} al mes`;
@@ -131,6 +164,14 @@ function pintarPrecios() {
     n.textContent = conFactura ? 'Los precios de abajo ya incluyen el 16% de IVA.' : 'Si necesitas factura, se suma el 16% de IVA.';
   });
   document.querySelectorAll('[data-total-ano]').forEach((n) => { n.textContent = totalPrimerAno(n.dataset.totalAno); });
+  // Sitio nuevo: precio suelto, meses cobrados del primer año y pago anual de cada póliza.
+  document.querySelectorAll('[data-precio-v2]').forEach((n) => { n.textContent = pesos(conIva(precioPaqueteV2(n.dataset.precioV2))); });
+  document.querySelectorAll('[data-meses-ano]').forEach((n) => {
+    const p = n.dataset.mesesAno, m = mesesCobradosV2(p);
+    n.textContent = m === 12 ? '12 meses' : `${m} meses (el primero va incluido)`;
+  });
+  document.querySelectorAll('[data-anual]').forEach((n) => { n.textContent = pesos(conIva(V2[n.dataset.anual] * V2.mesesAnual)); });
+  document.querySelectorAll('[data-meses-anual]').forEach((n) => { n.textContent = V2.mesesAnual; });
   document.querySelectorAll('[data-pie-iva]').forEach((n) => { n.textContent = conFactura ? 'IVA incluido' : '+16% IVA si necesitas factura'; });
   pintarResultado();
 }
@@ -246,6 +287,14 @@ function prepararCalcPacientes() {
         return;
       }
       // data-con-poliza: la cuenta cubre el primer año completo (página básica + 11 meses de Presencia Digital).
+      // Sitio nuevo: data-con-poliza="Completa" usa el total del primer año del paquete con su póliza sugerida.
+      if (sitioNuevo() && SUGERIDA[f.dataset.conPoliza]) {
+        const p = f.dataset.conPoliza;
+        const anual = conIva(totalAnoV2(p));
+        const m = Math.ceil(anual / consulta);
+        out.textContent = `Con una ganancia de ${pesos(consulta)} por ${f.dataset.unidad}, necesitas aproximadamente ${m.toLocaleString('es-MX')} ${m === 1 ? f.dataset.unidad : f.dataset.unidades} en todo el año para cubrir ${pesos(anual)}: la ${NOMBRES[p]} más ${mesesCobradosV2(p)} meses de ${NOMBRES[SUGERIDA[p]]}.`;
+        return;
+      }
       if ('conPoliza' in f.dataset) {
         const anual = conIva(precioBasica() + PRESENCIA * 11);
         const m = Math.ceil(anual / consulta);
@@ -280,9 +329,8 @@ const GIROS = {
   veterinaria: ['Veterinaria', 'Completa', 'Bloque de urgencias y calendario de vacunas'],
   'taller-mecanico': ['Taller mecánico', 'Basica', 'Cotizador por servicio y tipo de auto'],
   gimnasio: ['Gimnasio', 'Basica', 'Horario de clases con clase de prueba gratis'],
-  // [PENDIENTE: demo] nutriólogo y psicólogo todavía no tienen demo; el diagnóstico lleva a su página de venta.
-  nutriologo: ['Nutriólogo', 'Completa', 'Servicios con precio y agenda de primera consulta por WhatsApp', 'nutriologos/'],
-  psicologo: ['Psicólogo', 'Completa', 'Enfoque, modalidades y agenda de primera sesión por WhatsApp', 'psicologos/'],
+  nutriologo: ['Nutriólogo', 'Completa', 'Elección de servicio y modalidad que abre WhatsApp con la cita armada'],
+  psicologo: ['Psicólogo', 'Completa', 'Elección de tipo de sesión, modalidad y horario que abre WhatsApp'],
   "estetica": ["Estética integral", "Basica", "Catálogo de servicios y agenda por especialidad"],
   "barberia": ["Barbería", "Basica", "Catálogo de servicios y agenda por especialidad"],
   "unas": ["Estudio de uñas", "Basica", "Catálogo de servicios y agenda por especialidad"],
@@ -293,9 +341,18 @@ const GIROS = {
   "maquillaje": ["Maquillaje y peinado", "Basica", "Catálogo de servicios y agenda por especialidad"],
   restaurante: ['Restaurante o fonda', 'Basica', 'Carta con pedido en línea y total con envío'],
   'salon-eventos': ['Salón de eventos', 'Completa', 'Cotizador por tipo de evento, invitados y paquete'],
+  // "Otro negocio": el visitante escribe su giro y llega en el mensaje de WhatsApp.
+  otro: ['Otro negocio', 'Completa', 'La herramienta que mejor le quede a tu giro', 'plantillas/'],
 };
 
 function recomendar(giro, objetivo) {
+  // Sitio nuevo: la herramienta del giro siempre va en la completa; agenda o reservas en línea, en la Pro.
+  if (sitioNuevo()) {
+    if (objetivo === 'vender') return 'Medida';
+    if (objetivo === 'catalogo') return 'Pro';
+    if (objetivo === 'herramienta') return 'Completa';
+    return 'Basica';
+  }
   if (objetivo === 'vender') return 'Medida';
   if (objetivo === 'catalogo') return 'Completa';
   if (objetivo === 'herramienta') return GIROS[giro][1];
@@ -318,10 +375,17 @@ function actualizarEspecialidades() {
   f.hidden = !belleza; f.disabled = !belleza;
   if (!belleza) f.querySelectorAll('input').forEach(i => {i.checked = false;});
 }
+function actualizarOtro() {
+  const f = diag.querySelector('#diag-otro');
+  if (!f) return;
+  const otro = valor('giro') === 'otro';
+  f.hidden = !otro; f.disabled = !otro;
+}
 function giroElegido() { return valor('giro') === 'estetica' ? valor('especialidad') : valor('giro'); }
 
 function mostrarPaso(n, enfocar = true) {
   actualizarEspecialidades();
+  actualizarOtro();
   paso = n;
   const pasos = diag.querySelectorAll('.diag-step');
   pasos.forEach((f) => { f.hidden = Number(f.dataset.step) !== n; });
@@ -344,7 +408,8 @@ function pintarResultado() {
   if (!resultado || !diag) return;
   const { giro, objetivo, negocio, tema } = resultado;
   const paquete = recomendar(giro, objetivo);
-  const [nombreGiro, , herramienta] = GIROS[giro];
+  const [nombreBase, , herramienta] = GIROS[giro];
+  const nombreGiro = giro === 'otro' && resultado.otroGiro ? resultado.otroGiro : nombreBase;
   // Giros sin demo todavía (4.º dato de GIROS): el botón lleva a su página de venta.
   const sinDemo = GIROS[giro][3];
   const demo = sinDemo || `plantillas/${giro}.html?negocio=${encodeURIComponent(negocio)}${TEMAS[tema] ? `&tema=${tema}` : ''}`;
@@ -356,7 +421,11 @@ function pintarResultado() {
     'Me gustaría platicarlo.',
   ].join('\n');
   const wa = typeof CONTACTO !== 'undefined' ? CONTACTO.whatsapp : '';
-  const extra = paquete === 'Completa' ? ' Además, varias secciones, más contenido y funciones como agenda o reservas en línea.' : '';
+  const extra = sitioNuevo()
+    ? (paquete === 'Completa' ? ' Además, varias secciones y la herramienta de tu giro.' : paquete === 'Pro' ? ' Además, varias secciones, la herramienta de tu giro y agenda o reservas en línea.' : '')
+    : (paquete === 'Completa' ? ' Además, varias secciones, más contenido y funciones como agenda o reservas en línea.' : '');
+  // En la básica no va la herramienta del giro: solo lo esencial.
+  const trae = sitioNuevo() && paquete === 'Basica' ? 'servicios con precio' : herramienta.charAt(0).toLowerCase() + herramienta.slice(1);
 
   const datos = { negocio, giro: nombreGiro, objetivo, paquete: NOMBRES[paquete], tema: TEMAS[tema] || 'original' };
   const caja = diag.querySelector('.diag-result');
@@ -365,10 +434,10 @@ function pintarResultado() {
     el('h4', {}, paquete === 'Medida' ? 'Te conviene una cotización a la medida' : `Te conviene la ${NOMBRES[paquete]}`),
     el('p', {}, paquete === 'Medida'
       ? 'Una tienda con carrito y pagos en línea, o una app, se cotiza según lo que necesites. Te respondemos con un precio cerrado antes de empezar.'
-      : `Tu página trae ${herramienta.charAt(0).toLowerCase() + herramienta.slice(1)}, botón de WhatsApp, mapa y horarios.${extra}`),
+      : `Tu página trae ${trae}, botón de WhatsApp, mapa y horarios.${extra}`),
     ...bloquePrecio(paquete),
     el('div', { class: 'diag-actions' },
-      el('a', { class: 'btn', href: demo, onclick: () => registrarProspecto({ ...datos, accion: 'demo' }) }, sinDemo ? `Ver la página para ${nombreGiro.toLowerCase()}s` : 'Ver mi demo'),
+      el('a', { class: 'btn', href: demo, onclick: () => registrarProspecto({ ...datos, accion: 'demo' }) }, giro === 'otro' ? 'Ver todos los giros' : sinDemo ? `Ver la página para ${nombreGiro.toLowerCase()}s` : 'Ver mi demo'),
       el('a', { class: 'btn btn-ghost', href: `https://wa.me/${wa}?text=${encodeURIComponent(resumen)}`, target: '_blank', rel: 'noopener', onclick: () => registrarProspecto({ ...datos, accion: 'whatsapp' }) }, 'Enviarles esto por WhatsApp'),
       el('button', { type: 'button', class: 'diag-again', onclick: reiniciar }, 'Hacer el diagnóstico otra vez'),
     ),
@@ -389,7 +458,7 @@ if (diag) {
   mostrarPaso(1, false);
 
   diag.addEventListener('change', (e) => {
-    if (e.target.name === 'giro') actualizarEspecialidades();
+    if (e.target.name === 'giro') { actualizarEspecialidades(); actualizarOtro(); }
     diag.querySelector('.diag-error').textContent = '';
   });
 
@@ -402,6 +471,10 @@ if (diag) {
       diag.querySelector(`.diag-step[data-step="${paso}"] input`)?.focus();
       return;
     }
+    if (paso === 1 && valor('giro') === 'otro' && !valor('otro_giro')) {
+      diag.querySelector('.diag-error').textContent = 'Escribe qué tipo de negocio tienes.';
+      diag.querySelector('#diag-otro input')?.focus(); return;
+    }
     if (paso === 1 && (!GIROS[giroElegido()] || (valor('giro') === 'estetica' && !ESPECIALIDADES.has(valor('especialidad'))))) {
       diag.querySelector('.diag-error').textContent = 'Selecciona una especialidad de estética.';
       diag.querySelector('#diag-especialidades input')?.focus(); return;
@@ -410,6 +483,7 @@ if (diag) {
     resultado = {
       giro: giroElegido(), objetivo: valor('objetivo'),
       negocio: valor('negocio').replace(/\s+/g, ' ').slice(0, 50),
+      otroGiro: valor('giro') === 'otro' ? valor('otro_giro').replace(/\s+/g, ' ').slice(0, 40) : '',
       tema: valor('tema'),
     };
     diag.querySelectorAll('.diag-step').forEach((f) => { f.hidden = true; });
@@ -421,6 +495,7 @@ if (diag) {
     caja.hidden = false;
     pintarResultado();
     registrarProspecto({ ...resultado, tema: TEMAS[resultado.tema] || 'original', accion: 'diagnostico' });
+    document.dispatchEvent(new CustomEvent('andamio:diagnostico', { detail: { giro: resultado.giro, paquete: recomendar(resultado.giro, resultado.objetivo) } }));   // analitica.js
     caja.focus({ preventScroll: true });
     caja.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });

@@ -2,19 +2,19 @@
 <html lang="es-MX" data-sitio="2">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cloudflareinsights.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nosotros y contacto | Andamio Estudio, páginas web en Guadalajara</title>
   <meta name="description" content="Somos un estudio de tres personas en Guadalajara que hace páginas web por giro. Escríbenos por WhatsApp o agenda una llamada de 20 minutos.">
-  <link rel="canonical" href="https://ulisesemmanueldiazgutierrez.github.io/andamio-web/nosotros.html">
+  <link rel="canonical" href="https://andamio-estudio.pages.dev/nosotros.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="Andamio Estudio">
   <meta property="og:title" content="Nosotros y contacto | Andamio Estudio, páginas web en Guadalajara">
   <meta property="og:description" content="Somos un estudio de tres personas en Guadalajara que hace páginas web por giro. Escríbenos por WhatsApp o agenda una llamada de 20 minutos.">
-  <meta property="og:url" content="https://ulisesemmanueldiazgutierrez.github.io/andamio-web/nosotros.html">
-  <meta property="og:image" content="https://ulisesemmanueldiazgutierrez.github.io/andamio-web/og-andamio.png">
+  <meta property="og:url" content="https://andamio-estudio.pages.dev/nosotros.html">
+  <meta property="og:image" content="https://andamio-estudio.pages.dev/og-andamio.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="sitio.css?v=3">
+  <link rel="stylesheet" href="sitio.css?v=4">
   <!-- [PENDIENTE: token] Cloudflare Web Analytics (gratis, sin cookies): dash.cloudflare.com > Analytics & Logs > Web Analytics > Add a site.
        Pega el token y quita los signos de comentario. Va igual en todas las páginas del sitio.
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "PENDIENTE_TOKEN"}'></script>
@@ -46,7 +46,7 @@
       <a href="nosotros.html" aria-current="page">Nosotros</a>
       <a href="preguntas.html">Preguntas</a>
     </nav>
-    <a class="btn btn-small" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="#contacto">Cotizar</a>
+    <a class="btn btn-small" data-evento="cotizar" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros.html#contacto">Cotizar</a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
       <svg class="barras" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -97,13 +97,13 @@
       </div>
       <dl class="contacto-datos">
         <div><dt>WhatsApp y teléfono</dt><dd><a data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="https://wa.me/523329192239">33 2919 2239</a></dd></div>
-        <div><dt>Correo</dt><dd><a data-correo href="mailto:emmanuel.udiaz@gmail.com">emmanuel.udiaz@gmail.com</a></dd></div>
+        <!-- [PENDIENTE: correo de Andamio Estudio] Al tenerlo: <div><dt>Correo</dt><dd><a data-correo href="mailto:...">...</a></dd></div> -->
         <div><dt>Dónde estamos</dt><dd>Guadalajara, Jalisco. Trabajamos a distancia; no tenemos oficina para recibir visitas.</dd></div>
       </dl>
       <div class="actions">
         <a class="btn" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="https://wa.me/523329192239">Escribir por WhatsApp</a>
         <!-- [PENDIENTE: enlace de agenda (Google Calendar o Cal.com)]. Mientras, pide la llamada por WhatsApp. -->
-        <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Quiero agendar una llamada de 20 minutos. Me acomoda este día y hora: " href="https://wa.me/523329192239">Agenda una llamada de 20 minutos</a>
+        <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Quiero pedir una llamada de 20 minutos. Me acomoda este día y hora: " href="https://wa.me/523329192239">Pide una llamada de 20 minutos</a>
       </div>
       <figure class="mx-map">
         <figcaption class="mx-caption"><strong>Base en Guadalajara, Jalisco</strong><span>Atendemos en todo México por WhatsApp y videollamada.</span></figcaption>
@@ -127,7 +127,7 @@
         <h2>Contacto</h2>
         <ul>
           <li><a data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros.html#contacto">WhatsApp 33 2919 2239</a></li>
-          <li><a data-correo href="nosotros.html#contacto">emmanuel.udiaz@gmail.com</a></li>
+          <!-- [PENDIENTE: correo de Andamio Estudio] Al tenerlo, agrega aquí <li><a data-correo href="mailto:...">correo</a></li> y cámbialo en CORREO_ANDAMIO de main.js. -->
           <li><a href="tel:+523329192239">Llamar al 33 2919 2239</a></li>
         </ul>
       </div>
@@ -144,8 +144,9 @@
     <p class="foot-legal"><a href="aviso-de-privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos del servicio</a> · © <span id="year"></span> Andamio Estudio</p>
   </footer>
 
-  <script src="main.js?v=51" defer></script>
-  <script src="ventas.js?v=50" defer></script>
-  <script src="sitio.js?v=1" defer></script>
+  <script src="main.js?v=52" defer></script>
+  <script src="ventas.js?v=51" defer></script>
+  <script src="sitio.js?v=2" defer></script>
+  <script src="analitica.js?v=1" defer></script>
 </body>
 </html>
