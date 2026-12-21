@@ -63,6 +63,7 @@ Formato: fecha · archivo y sección · qué cambió · por qué (punto de la li
 | 21/12/2026 | `sitemap.xml`, `robots.txt` | Dirección final de Cloudflare Pages | Punto 10 |
 | 21/12/2026 | `main.js`, `CORREO_ANDAMIO` | Se deja igual (lo usan las páginas de Perla y la de dentistas) con nota `[PENDIENTE]` | Regla de no tocar páginas ajenas |
 | 21/12/2026 | `plantillas/img/capturas/`, `plantillas/img/mini/` | Capturas WebP de celular (390 px) y escritorio de las demos, tomadas con Chrome | Puntos 8 y 9 |
+| 21/12/2026 | GitHub Pages (paso A) | Rama unida a `main` (`fbc4760`) y publicada. En vivo responden 200: inicio, Precios, nutriólogos, psicólogos, las seis demos revisadas, dentistas, lista de giros y `analitica.js`; una ruta inexistente da 404 con estilos y enlaces correctos; totales del inicio $10,300 / $31,400 / $61,000; sin errores en consola | Punto 11-A. Cloudflare (paso B) espera la revisión de los socios |
 
 ## No hecho (y por qué)
 
