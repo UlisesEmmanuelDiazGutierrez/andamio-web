@@ -160,3 +160,5 @@
 /* Landing de giro sin teléfono de ejemplo */
 .dp-hero.dp-hero-sola { grid-template-columns: minmax(0, 1fr); }
 .dp-hero-sola .hero-copy { max-width: 44rem; }
+.pdf-paquetes { margin: 1.25rem 0 0; color: inherit; opacity: .9; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
+.pdf-paquetes a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
