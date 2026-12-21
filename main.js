@@ -5,7 +5,7 @@
 // Correo de Andamio: cámbialo solo aquí (los enlaces «correo» y «Mandar un correo» se arman con esta constante).
 const CORREO_ANDAMIO = 'emmanuel.udiaz@gmail.com';
 const CONTACTO = {
-  marca: 'Andamio',                  // nombre provisional
+  marca: 'Andamio Estudio',          // marca decidida por el equipo (20/12/2026)
   whatsapp: '523329192239',         // lada de país + número, sin espacios ni +
   correo: CORREO_ANDAMIO,
   ciudad: 'Guadalajara, Jalisco',

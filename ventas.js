@@ -26,6 +26,17 @@ const pesos2 = (n) => '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2
 const fundadorVigente = () => FUNDADOR.activo && Boolean(PRECIOS.Basica.fundador);
 const precioBasica = () => (fundadorVigente() ? PRECIOS.Basica.fundador : PRECIOS.Basica.pagina);
 const ahorroFundador = () => PRECIOS.Basica.pagina - PRECIOS.Basica.fundador;
+const sitioNuevo = () => document.documentElement.dataset.sitio === '2';
+
+// Total del primer año: página + 12 meses de póliza. El primer mes de Presencia va incluido en la página
+// (se cobran 11); Crecimiento elegida desde el inicio cobra sus 12 meses (CLAUDE.md, precios vigentes).
+// [DECISIÓN SOCIOS] Si se crea una póliza solo de hosting y dominio, agrégala aquí y en precios.html (#poliza-hosting).
+function totalPrimerAno(clave) {
+  const [pagina, poliza] = clave.split('+');
+  const meses = poliza === 'Presencia' ? PRESENCIA * 11 : POLIZA * 12;
+  if (pagina === 'Basica') return pesos(conIva(precioBasica() + meses));
+  return `${pesos(conIva(PRECIOS.Completa.pagina + meses))} a ${pesos(conIva(PRECIOS.Completa.hasta + meses))}`;
+}
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
@@ -46,6 +57,12 @@ function bloquePrecio(paquete) {
   if (paquete === 'Basica') {
     const p = PRECIOS.Basica;
     if (!fundadorVigente()) return [el('p', { class: 'price' }, pesos(conIva(p.pagina))), notaIva()];
+    // Sitio nuevo (<html data-sitio="2">): sin precio tachado; el regular se explica en texto.
+    if (sitioNuevo()) return [
+      el('p', { class: 'price' }, pesos(conIva(p.fundador))),
+      notaIva(),
+      el('p', { class: 'price-note' }, `Precio de fundador para nuestros primeros ${FUNDADOR.lugares} clientes. Precio regular ${pesos(conIva(p.pagina))} a partir del cliente ${FUNDADOR.lugares + 1}.`),
+    ];
     return [
       el('p', { class: 'price price-fund' },
         el('s', { class: 'price-old' }, el('span', { class: 'sr-only' }, 'antes '), pesos(conIva(p.pagina))), ' ',
@@ -113,6 +130,7 @@ function pintarPrecios() {
   document.querySelectorAll('[data-iva-leyenda]').forEach((n) => {
     n.textContent = conFactura ? 'Los precios de abajo ya incluyen el 16% de IVA.' : 'Si necesitas factura, se suma el 16% de IVA.';
   });
+  document.querySelectorAll('[data-total-ano]').forEach((n) => { n.textContent = totalPrimerAno(n.dataset.totalAno); });
   document.querySelectorAll('[data-pie-iva]').forEach((n) => { n.textContent = conFactura ? 'IVA incluido' : '+16% IVA si necesitas factura'; });
   pintarResultado();
 }
