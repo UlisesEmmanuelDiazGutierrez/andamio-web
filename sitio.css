@@ -151,3 +151,12 @@
 @media (max-width: 760px) { .foot-v2 .foot-in { grid-template-columns: 1fr; } }
 @media (min-width: 761px) { .precio-v2 .development-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 54rem; } }
 .faq-mas { margin-top: 1.25rem; font-weight: 700; }
+/* Giros sin demo todavía: tarjeta con sus colores en lugar de captura */
+.tpl-sin-foto .tpl-swatch { height: auto; aspect-ratio: 16 / 9; }
+@media (max-width: 720px) {
+  .tpl.tpl-sin-foto a { grid-template-columns: 1fr; }
+  .tpl-sin-foto .tpl-swatch { display: flex; height: 10px; margin-bottom: .2rem; }
+}
+/* Landing de giro sin teléfono de ejemplo */
+.dp-hero.dp-hero-sola { grid-template-columns: minmax(0, 1fr); }
+.dp-hero-sola .hero-copy { max-width: 44rem; }

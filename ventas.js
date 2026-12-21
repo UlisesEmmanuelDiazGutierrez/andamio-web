@@ -245,6 +245,13 @@ function prepararCalcPacientes() {
         out.textContent = 'Escribe tu ganancia promedio para estimar cuántas transacciones necesitas.';
         return;
       }
+      // data-con-poliza: la cuenta cubre el primer año completo (página básica + 11 meses de Presencia Digital).
+      if ('conPoliza' in f.dataset) {
+        const anual = conIva(precioBasica() + PRESENCIA * 11);
+        const m = Math.ceil(anual / consulta);
+        out.textContent = `Con una ganancia de ${pesos(consulta)} por ${f.dataset.unidad}, necesitas aproximadamente ${m.toLocaleString('es-MX')} ${m === 1 ? f.dataset.unidad : f.dataset.unidades} en todo el año para cubrir ${pesos(anual)}: la página básica más 11 meses de Presencia Digital (el primero va incluido).`;
+        return;
+      }
       const n = Math.ceil(precio / consulta);
       const unidad = n === 1 ? f.dataset.unidad : f.dataset.unidades;
       out.textContent = `Con una ganancia de ${pesos(consulta)} por ${f.dataset.unidad}, necesitas aproximadamente ${n.toLocaleString('es-MX')} ${unidad} para cubrir ${pesos(precio)} del desarrollo básico. No incluye la póliza.`;
@@ -273,6 +280,9 @@ const GIROS = {
   veterinaria: ['Veterinaria', 'Completa', 'Bloque de urgencias y calendario de vacunas'],
   'taller-mecanico': ['Taller mecánico', 'Basica', 'Cotizador por servicio y tipo de auto'],
   gimnasio: ['Gimnasio', 'Basica', 'Horario de clases con clase de prueba gratis'],
+  // [PENDIENTE: demo] nutriólogo y psicólogo todavía no tienen demo; el diagnóstico lleva a su página de venta.
+  nutriologo: ['Nutriólogo', 'Completa', 'Servicios con precio y agenda de primera consulta por WhatsApp', 'nutriologos/'],
+  psicologo: ['Psicólogo', 'Completa', 'Enfoque, modalidades y agenda de primera sesión por WhatsApp', 'psicologos/'],
   "estetica": ["Estética integral", "Basica", "Catálogo de servicios y agenda por especialidad"],
   "barberia": ["Barbería", "Basica", "Catálogo de servicios y agenda por especialidad"],
   "unas": ["Estudio de uñas", "Basica", "Catálogo de servicios y agenda por especialidad"],
@@ -335,7 +345,9 @@ function pintarResultado() {
   const { giro, objetivo, negocio, tema } = resultado;
   const paquete = recomendar(giro, objetivo);
   const [nombreGiro, , herramienta] = GIROS[giro];
-  const demo = `plantillas/${giro}.html?negocio=${encodeURIComponent(negocio)}${TEMAS[tema] ? `&tema=${tema}` : ''}`;
+  // Giros sin demo todavía (4.º dato de GIROS): el botón lleva a su página de venta.
+  const sinDemo = GIROS[giro][3];
+  const demo = sinDemo || `plantillas/${giro}.html?negocio=${encodeURIComponent(negocio)}${TEMAS[tema] ? `&tema=${tema}` : ''}`;
   const resumen = [
     'Hola, hice el diagnóstico en su página:',
     `• Negocio: ${negocio} (${nombreGiro})`,
@@ -356,7 +368,7 @@ function pintarResultado() {
       : `Tu página trae ${herramienta.charAt(0).toLowerCase() + herramienta.slice(1)}, botón de WhatsApp, mapa y horarios.${extra}`),
     ...bloquePrecio(paquete),
     el('div', { class: 'diag-actions' },
-      el('a', { class: 'btn', href: demo, onclick: () => registrarProspecto({ ...datos, accion: 'demo' }) }, 'Ver mi demo'),
+      el('a', { class: 'btn', href: demo, onclick: () => registrarProspecto({ ...datos, accion: 'demo' }) }, sinDemo ? `Ver la página para ${nombreGiro.toLowerCase()}s` : 'Ver mi demo'),
       el('a', { class: 'btn btn-ghost', href: `https://wa.me/${wa}?text=${encodeURIComponent(resumen)}`, target: '_blank', rel: 'noopener', onclick: () => registrarProspecto({ ...datos, accion: 'whatsapp' }) }, 'Enviarles esto por WhatsApp'),
       el('button', { type: 'button', class: 'diag-again', onclick: reiniciar }, 'Hacer el diagnóstico otra vez'),
     ),

@@ -28,7 +28,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="sitio.css?v=1">
+  <link rel="stylesheet" href="sitio.css?v=2">
   <!-- [PENDIENTE: token] Cloudflare Web Analytics (gratis, sin cookies): dash.cloudflare.com > Analytics & Logs > Web Analytics > Add a site.
        Pega el token y quita los signos de comentario. Va igual en todas las páginas del sitio.
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "PENDIENTE_TOKEN"}'></script>
@@ -68,8 +68,9 @@
       <p class="giro-chips-t">Ve directo a tu giro:</p>
       <ul class="giro-chips">
         <li><a href="plantillas/giros/gimnasio.html">Gimnasios</a></li>
-        <!-- [PENDIENTE: fase 2] nutriologos.html y psicologos.html -->
+        <li><a href="nutriologos/">Nutriólogos</a></li>
         <li><a href="consultorios-dentales.html">Dentistas</a></li>
+        <li><a href="psicologos/">Psicólogos</a></li>
         <li><a href="plantillas/belleza-catalogo.html">Estéticas y belleza</a></li>
         <li><a href="plantillas/giros/restaurante.html">Restaurantes</a></li>
         <li><a href="plantillas/giros/academia.html">Escuelas</a></li>
@@ -218,6 +219,15 @@
             <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
+        <li data-paquetes="Completa" class="tpl tpl-sin-foto" style="--a:#2F7D4F;--b:#DDEFD9">
+          <a href="nutriologos/">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Nutriólogo</span>
+            <span class="tpl-what">Servicios con precio y cómo es la primera consulta, para que el paciente agende por WhatsApp ya decidido.</span>
+            <span class="tpl-meta">Desde <span data-precio-basica>$4,900</span> con la básica; la herramienta del giro va en la completa</span>
+            <span class="tpl-go">Ver qué incluye</span>
+          </a>
+        </li>
         <li data-paquetes="Completa" class="tpl" style="--a:#0E7C7B;--b:#D5EEEA">
           <a href="consultorios-dentales.html">
             <img class="tpl-photo" src="plantillas/img/mini/consultorio-dental.webp?v=29" alt="" width="640" height="360" loading="lazy">
@@ -226,6 +236,15 @@
             <span class="tpl-what">Agenda por WhatsApp, mapa y reseñas. Prueba el cálculo de pagos y compara los paquetes para consultorios.</span>
             <span class="tpl-meta">Desde <span data-precio-basica>$4,900</span> con la básica; la herramienta del giro va en la completa</span>
             <span class="tpl-go">Ver página y ejemplo</span>
+          </a>
+        </li>
+        <li data-paquetes="Completa" class="tpl tpl-sin-foto" style="--a:#4B4FA8;--b:#E2E1F5">
+          <a href="psicologos/">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Psicólogo</span>
+            <span class="tpl-what">Tu enfoque, cómo es la primera sesión y si atiendes en línea, para que quien busca terapia se anime a escribirte.</span>
+            <span class="tpl-meta">Desde <span data-precio-basica>$4,900</span> con la básica; la herramienta del giro va en la completa</span>
+            <span class="tpl-go">Ver qué incluye</span>
           </a>
         </li>
         <li data-paquetes="Basica Completa" class="tpl" style="--a:#A94668;--b:#F3D0DC"><a href="plantillas/belleza-catalogo.html"><img class="tpl-photo" src="plantillas/img/beauty-estetica.webp" alt="Estética y belleza" width="768" height="512" loading="lazy"><span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="tpl-giro">Estética y belleza</span><span class="tpl-what">7 especialidades: uñas, pestañas, cabello, tintes, extensiones, maquillaje y estética integral. </span><span class="tpl-meta">Página básica desde <span data-precio-basica>$4,900</span></span><span class="tpl-go">Ver especialidades</span></a></li>
@@ -322,7 +341,9 @@
           <legend>¿Qué tipo de negocio tienes?</legend>
           <div class="opts opts-giro">
             <label class="opt"><input type="radio" name="giro" value="gimnasio" required><span>Gimnasio</span></label>
+            <label class="opt"><input type="radio" name="giro" value="nutriologo"><span>Nutriólogo</span></label>
             <label class="opt"><input type="radio" name="giro" value="consultorio-dental"><span>Consultorio dental</span></label>
+            <label class="opt"><input type="radio" name="giro" value="psicologo"><span>Psicólogo</span></label>
             <label class="opt"><input type="radio" name="giro" value="estetica"><span>Estética y belleza<small>Elige tu especialidad</small></span></label>
             <label class="opt"><input type="radio" name="giro" value="restaurante"><span>Restaurante o fonda</span></label>
             <label class="opt"><input type="radio" name="giro" value="academia"><span>Escuela o academia</span></label>
@@ -507,7 +528,7 @@
   </footer>
 
   <script src="main.js?v=51" defer></script>
-  <script src="ventas.js?v=49" defer></script>
+  <script src="ventas.js?v=50" defer></script>
   <script src="sitio.js?v=1" defer></script>
 </body>
 </html>
