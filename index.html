@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=52">
+  <link rel="stylesheet" href="styles.css?v=53">
   <!-- three.js viene de jsDelivr; el navegador comprueba que el archivo sea exactamente el de la versión 0.170.0.
        Si cambias la versión, actualiza este hash (data.jsdelivr.com) y la ruta en CSP_SITIO de generar_plantillas.py. -->
   <script type="importmap">{"imports":{},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js":"sha256-zh+kGN4WoZSVqfcklVgOMBXXdFwpbTzgSFiX+QLd7fs="}}</script>
@@ -53,6 +53,7 @@
     <section class="hero hero-andamio">
       <div class="hero-copy">
         <h1>No vendemos una plantilla: vendemos que te lleguen clientes.</h1>
+        <p class="temporada" data-hasta="2027-02-01">Enero es temporada de inscripciones, bodas y declaraciones. Si nos mandas tu material hoy, tu página básica puede estar lista <strong data-entrega="7">en 7 días hábiles</strong>, con precio de fundador de <span data-precio-basica>$4,900</span> para los primeros 5 clientes.</p>
         <p class="lead">Tu página, Google Maps y WhatsApp trabajan juntos para que te encuentren en Google y te escriban. Y cada mes te mostramos los resultados con números.</p>
         <div class="actions">
           <a class="btn" href="#diag">Ver mi página de ejemplo</a>
@@ -344,6 +345,35 @@
       </div>
       <p class="tpl-filter" hidden aria-live="polite"><span></span> <button type="button" class="link-btn" id="tpl-todos">Ver todos los giros</button></p>
       <ul class="tpl-list">
+        <li data-paquetes="Completa" class="tpl" style="--a:#9D174D;--b:#FBE1EC">
+          <a href="plantillas/giros/academia.html">
+            <img class="tpl-photo" src="plantillas/img/mini/academia.webp?v=29" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Escuela o academia</span>
+            <span class="tpl-what">Que las familias encuentren el grupo correcto. Permite filtrar por edad y curso para comparar las opciones relevantes.</span>
+            <span class="tpl-meta">Paquete sugerido: página completa</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
+          </a>
+        </li>
+        <li data-paquetes="Completa" class="tpl" style="--a:#6B2D3E;--b:#EADBC0">
+          <a href="plantillas/giros/salon-eventos.html">
+            <img class="tpl-photo" src="plantillas/img/mini/salon-eventos.webp?v=29" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-giro">Salón de eventos</span>
+            <span class="tpl-what">Elige tipo de evento, invitados y paquete y mira un rango de precio antes de preguntar por tu fecha por WhatsApp.</span>
+            <span class="tpl-meta">Paquete sugerido: página completa</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
+          </a>
+        </li>
+        <li data-paquetes="Completa" class="tpl" style="--a:#1F2A44;--b:#E4DCCB">
+          <a href="plantillas/giros/despacho-contable.html">
+            <img class="tpl-photo" src="plantillas/img/mini/despacho-contable.webp?v=29" alt="" width="640" height="360" loading="lazy">
+            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tpl-giro">Despacho contable o legal</span>
+            <span class="tpl-what">De una duda suelta a una consulta bien planteada. Tres preguntas orientan al cliente hacia un plan; no sustituyen asesoría ni dictamen.</span>
+            <span class="tpl-meta">Paquete sugerido: página completa</span>
+            <span class="tpl-go">Ver página y ejemplo</span>
+          </a>
+        </li>
         <li data-paquetes="Completa" class="tpl" style="--a:#0E7C7B;--b:#D5EEEA">
           <a href="consultorios-dentales.html">
             <img class="tpl-photo" src="plantillas/img/mini/consultorio-dental.webp?v=29" alt="" width="640" height="360" loading="lazy">
@@ -364,16 +394,6 @@
             <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
-        <li data-paquetes="Completa" class="tpl" style="--a:#1F2A44;--b:#E4DCCB">
-          <a href="plantillas/giros/despacho-contable.html">
-            <img class="tpl-photo" src="plantillas/img/mini/despacho-contable.webp?v=29" alt="" width="640" height="360" loading="lazy">
-            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="tpl-giro">Despacho contable o legal</span>
-            <span class="tpl-what">De una duda suelta a una consulta bien planteada. Tres preguntas orientan al cliente hacia un plan; no sustituyen asesoría ni dictamen.</span>
-            <span class="tpl-meta">Paquete sugerido: página completa</span>
-            <span class="tpl-go">Ver página y ejemplo</span>
-          </a>
-        </li>
         <li data-paquetes="Completa" class="tpl" style="--a:#24323D;--b:#F2D58A">
           <a href="plantillas/giros/constructora.html">
             <img class="tpl-photo" src="plantillas/img/mini/constructora.webp?v=29" alt="" width="640" height="360" loading="lazy">
@@ -384,17 +404,7 @@
             <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
-        <li data-paquetes="Completa" class="tpl" style="--a:#9D174D;--b:#FBE1EC">
-          <a href="plantillas/giros/academia.html">
-            <img class="tpl-photo" src="plantillas/img/mini/academia.webp?v=29" alt="" width="640" height="360" loading="lazy">
-            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="tpl-giro">Escuela o academia</span>
-            <span class="tpl-what">Que las familias encuentren el grupo correcto. Permite filtrar por edad y curso para comparar las opciones relevantes.</span>
-            <span class="tpl-meta">Paquete sugerido: página completa</span>
-            <span class="tpl-go">Ver página y ejemplo</span>
-          </a>
-        </li>
-        <li data-paquetes="Completa" class="tpl" style="--a:#1F6FD1;--b:#FFE9A8">
+        <li data-paquetes="Completa" class="tpl tpl-more" style="--a:#1F6FD1;--b:#FFE9A8">
           <a href="plantillas/giros/veterinaria.html">
             <img class="tpl-photo" src="plantillas/img/mini/veterinaria.webp?v=29" alt="" width="640" height="360" loading="lazy">
             <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -437,15 +447,6 @@
             <span class="tpl-go">Ver página y ejemplo</span>
           </a>
         </li>
-        <li data-paquetes="Completa" class="tpl tpl-more" style="--a:#6B2D3E;--b:#EADBC0">
-          <a href="plantillas/giros/salon-eventos.html">
-            <span class="tpl-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="tpl-giro">Salón de eventos</span>
-            <span class="tpl-what">Elige tipo de evento, invitados y paquete y mira un rango de precio antes de preguntar por tu fecha por WhatsApp.</span>
-            <span class="tpl-meta">Paquete sugerido: página completa</span>
-            <span class="tpl-go">Ver página y ejemplo</span>
-          </a>
-        </li>
       </ul>
       <p class="tpl-all" hidden><button type="button" class="btn btn-ghost" id="ver-giros" aria-expanded="false">Ver todos los giros</button></p>
       <form class="diag" id="diag" action="plantillas/index.html" method="get" novalidate>
@@ -458,18 +459,18 @@
         <fieldset class="diag-step" data-step="1">
           <legend>¿Qué tipo de negocio tienes?</legend>
           <div class="opts opts-giro">
-            <label class="opt"><input type="radio" name="giro" value="consultorio-dental" required><span>Consultorio dental</span></label>
-            <label class="opt"><input type="radio" name="giro" value="inmobiliaria"><span>Inmobiliaria</span></label>
+            <label class="opt"><input type="radio" name="giro" value="academia" required><span>Escuela o academia</span></label>
+            <label class="opt"><input type="radio" name="giro" value="salon-eventos"><span>Salón de eventos</span></label>
             <label class="opt"><input type="radio" name="giro" value="despacho-contable"><span>Despacho contable o legal</span></label>
+            <label class="opt"><input type="radio" name="giro" value="consultorio-dental"><span>Consultorio dental</span></label>
+            <label class="opt"><input type="radio" name="giro" value="inmobiliaria"><span>Inmobiliaria</span></label>
             <label class="opt"><input type="radio" name="giro" value="constructora"><span>Construcción y remodelación</span></label>
-            <label class="opt"><input type="radio" name="giro" value="academia"><span>Escuela o academia</span></label>
             <label class="opt"><input type="radio" name="giro" value="veterinaria"><span>Veterinaria</span></label>
             <label class="opt"><input type="radio" name="giro" value="taller-mecanico"><span>Taller mecánico</span></label>
             <label class="opt"><input type="radio" name="giro" value="gimnasio"><span>Gimnasio</span></label>
             <label class="opt"><input type="radio" name="giro" value="estetica"><span>Estética y belleza<small>Elige tu especialidad</small></span></label>
             <label class="opt"><input type="radio" name="giro" value="barberia"><span>Barbería</span></label>
             <label class="opt"><input type="radio" name="giro" value="restaurante"><span>Restaurante o fonda</span></label>
-            <label class="opt"><input type="radio" name="giro" value="salon-eventos"><span>Salón de eventos</span></label>
           </div>
           <fieldset class="diag-especialidades" id="diag-especialidades" hidden>
             <legend>¿En qué te especializas?</legend><p>Elige la demo que mejor representa tus servicios.</p>
@@ -772,6 +773,6 @@
   </dialog>
 
   <script src="main.js?v=50" defer></script>
-  <script src="ventas.js?v=47" defer></script>
+  <script src="ventas.js?v=48" defer></script>
 </body>
 </html>

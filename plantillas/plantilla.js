@@ -1045,3 +1045,10 @@ document.querySelectorAll('.dc-ba').forEach((box) => {
   });
   window.parent.postMessage({ tipo: 'estudio-listo' }, location.origin);
 })();
+
+// Temporada: [data-hasta] se oculta desde esa fecha y [data-desde] aparece desde esa fecha (hora de CDMX).
+(function () {
+  var hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
+  document.querySelectorAll('[data-hasta]').forEach(function (el) { if (hoy >= el.dataset.hasta) el.hidden = true; });
+  document.querySelectorAll('[data-desde]').forEach(function (el) { if (hoy >= el.dataset.desde) el.hidden = false; });
+})();

@@ -459,3 +459,27 @@ prepararCalcPacientes();
     io.observe(el);
   });
 })();
+
+// Temporada: [data-hasta] se oculta desde esa fecha y [data-desde] aparece desde esa fecha (hora de CDMX).
+(function () {
+  var hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
+  document.querySelectorAll('[data-hasta]').forEach(function (el) { if (hoy >= el.dataset.hasta) el.hidden = true; });
+  document.querySelectorAll('[data-desde]').forEach(function (el) { if (hoy >= el.dataset.desde) el.hidden = false; });
+})();
+
+// Fecha de entrega: N días hábiles desde mañana, sin fines de semana ni días de descanso obligatorio.
+(function () {
+  var FESTIVOS = ['2026-12-25', '2027-01-01', '2027-02-01', '2027-03-15', '2027-05-01', '2027-09-16', '2027-11-15', '2027-12-25'];
+  var iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' });
+  var bonita = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  document.querySelectorAll('[data-entrega]').forEach(function (el) {
+    var n = parseInt(el.dataset.entrega, 10) || 7;
+    var d = new Date(iso.format(new Date()) + 'T12:00:00Z');
+    while (n > 0) {
+      d.setUTCDate(d.getUTCDate() + 1);
+      var dia = d.getUTCDay(), clave = d.toISOString().slice(0, 10);
+      if (dia !== 0 && dia !== 6 && FESTIVOS.indexOf(clave) < 0) n--;
+    }
+    el.textContent = 'el ' + bonita.format(d);
+  });
+})();

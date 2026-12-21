@@ -552,3 +552,7 @@ section.tool .tool-cierre:not(.horizontal) { border-top: 4px solid var(--brand);
 /* ---- Portada sin foto (giro nuevo que todavía no tiene su imagen): color de marca con el ícono del giro ---- */
 .hero-art.sin-foto { background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--brand) 82%, #fff), var(--brand) 62%, color-mix(in srgb, var(--brand) 72%, #000)); color: var(--accent); }
 .hero-art.sin-foto svg { color: var(--accent); opacity: .92; }
+
+/* Temporada (se oculta sola con data-hasta) */
+.temporada { display: inline-block; margin: 0 0 .9rem; padding: .35rem .8rem; border-radius: 999px; background: var(--accent); color: var(--brand); font-weight: 700; font-size: .92rem; line-height: 1.3; }
+.temporada[hidden] { display: none; }
