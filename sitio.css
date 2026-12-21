@@ -162,3 +162,110 @@
 .dp-hero-sola .hero-copy { max-width: 44rem; }
 .pdf-paquetes { margin: 1.25rem 0 0; color: inherit; opacity: .9; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
 .pdf-paquetes a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ===== Revisión externa (21/12/2026) ===== */
+/* 4. Un solo interlineado para todos los títulos grandes (antes: .95 en el inicio y el heredado de 1.6 en Precios) */
+.v2 h1, .v2 .pagina-head h1, .v2 .hero-v2 h1 { line-height: 1.08; }
+
+/* 4. Encabezado del inicio con la escena 3D en la mitad derecha (recuperada de ebf7ceb) */
+.hero-v2.hero-3d {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "copy stage" "giros stage";
+  gap: 0 clamp(1.4rem, 3.4vw, 3.4rem); align-items: start;
+}
+.hero-3d .hero-copy { grid-area: copy; }
+.hero-3d .hero-giros { grid-area: giros; }
+.hero-3d .hero-stage {
+  grid-area: stage; align-self: center; position: relative; isolation: isolate; margin: 0;
+  height: clamp(340px, 40vw, 540px); border-radius: clamp(18px, 2.7vw, 30px); overflow: hidden; border: 1px solid #ccd5ff;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(253,253,255,.98), rgba(235,238,255,.1) 67%),
+    linear-gradient(rgba(64,83,180,.07) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(90deg, rgba(64,83,180,.07) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(145deg, #f8f9ff, #e1e7ff);
+}
+.hero-3d #stack3d { cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-3d .fallback-capas { animation: andamio-float 6s ease-in-out infinite; }
+  .hero-3d .fallback-capas::before { animation: andamio-capa-atras 5s ease-in-out infinite; }
+  .hero-3d .fallback-capas::after { animation: andamio-capa-media 5s ease-in-out infinite; }
+}
+/* En celular: debajo de los botones, más chica y fija (sin three.js). */
+@media (max-width: 799px) {
+  .hero-v2.hero-3d { grid-template-columns: 1fr; grid-template-areas: "copy" "stage" "giros"; }
+  .hero-3d .hero-stage { height: clamp(200px, 52vw, 300px); margin-top: 1.5rem; }
+  .hero-3d .stage-capas span { font-size: .68rem; padding: .25rem .45rem; }
+  .hero-3d .fallback-capas { animation: none !important; }
+  .hero-3d .fallback-capas::before, .hero-3d .fallback-capas::after { animation: none !important; }
+}
+
+/* 9. Demos del inicio: captura de celular en pantallas chicas */
+.demo-row picture { display: block; }
+@media (max-width: 600px) {
+  .demo-row .demo-shot { aspect-ratio: 3 / 4; max-height: 420px; }
+}
+
+/* 3. Etiqueta corta de precio en las tarjetas de giro */
+.tpl-meta b { display: inline-block; margin: 0 .4rem .3rem 0; padding: .15rem .5rem; border-radius: 6px; background: var(--paper); font-weight: 600; font-size: .88rem; }
+.tpl-meta b:last-child { background: color-mix(in srgb, var(--signal) 45%, #fff); }
+
+/* 6. Diagnóstico: icono de línea (Lucide) arriba del texto */
+.opts-ic .opt span { justify-items: start; }
+.opt-ic { width: 26px; height: 26px; fill: none; stroke: var(--cobalt); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .2rem; }
+.opt input:checked + span .opt-ic { stroke: var(--ink); }
+.diag-otro { border: 0; padding: 0; margin: 1rem 0 0; }
+.diag-otro legend { font-weight: 700; margin-bottom: .4rem; }
+/* Al tocar una opción el navegador no debe saltar al radio oculto */
+.opt { scroll-margin: 0; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+
+/* 2 y 5. Tres paquetes y tres pólizas: un color de acento por paquete, el mismo en su póliza sugerida */
+[data-acento="basica"] { --acc: var(--cobalt); --acc-claro: #DDE3FF; }
+[data-acento="completa"] { --acc: var(--signal); --acc-claro: #FFF1C7; }
+[data-acento="pro"] { --acc: var(--ink); --acc-claro: #E4E7F2; }
+.plan[data-acento] { border-top: 8px solid var(--acc); }
+.plan-featured[data-acento="completa"] { border-top-color: var(--ink); }
+.plan[data-acento] .mini-stack { margin: 2.6rem 0 .4rem 1.1rem; }
+.plan[data-acento] .mini-stack i:last-child { background: var(--acc); }
+.plan[data-acento="completa"].plan-featured .mini-stack i:last-child { background: #fff; }
+.plan[data-acento] .total-ano { background: var(--acc-claro); }
+.plan-featured .total-ano { background: rgba(255,255,255,.65); }
+@media (min-width: 761px) { .precio-v2 .development-plans.planes-3, .planes-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; } }
+@media (min-width: 761px) and (max-width: 1050px) { .planes-3 { grid-template-columns: 1fr 1fr; } }
+.sello-fundador .sello-t1 { font-size: 11px; letter-spacing: .08em; }
+.sello-t3 { fill: var(--signal); font: 800 13.5px/1 var(--display); letter-spacing: .04em; }
+.plan-sugiere { margin: .9rem 0 0; font-size: .95rem; }
+.plan-sugiere b { display: inline-flex; align-items: center; gap: .4rem; }
+.plan-sugiere b::before { content: ""; width: .8rem; height: .8rem; border-radius: 3px; background: var(--acc); border: 1px solid var(--ink); }
+.poliza-anual { margin: .6rem 0 0; font-size: .92rem; color: var(--ink-soft); }
+.plan-featured .poliza-anual { color: #3d3a2a; }
+
+/* 9. Barra fija de WhatsApp también en el inicio: deja espacio para que no tape el pie */
+@media (max-width: 760px) { .con-fija { padding-bottom: 76px; } }
+
+/* 8. Camino del cliente y "qué debe incluir tu cotización" */
+.camino { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; counter-reset: paso; }
+.camino li { counter-increment: paso; background: #fff; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.camino img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-bottom: 2px solid var(--ink); background: var(--paper); }
+.camino h3 { font-size: 1.05rem; margin: .8rem .9rem 0; }
+.camino h3::before { content: counter(paso) ". "; color: var(--cobalt); }
+.camino p { margin: .3rem .9rem .9rem; font-size: .95rem; color: var(--ink-soft); }
+@media (max-width: 1000px) { .camino { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .camino { grid-template-columns: 1fr; } .camino img { aspect-ratio: 16 / 10; } }
+.cotizacion-lista { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.cotizacion-lista li { padding: .9rem 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.cotizacion-lista strong { display: block; }
+.cotizacion-lista span { color: var(--ink-soft); font-size: .95rem; }
+@media (max-width: 700px) { .cotizacion-lista { grid-template-columns: 1fr; } }
+
+/* 7. Teléfono con la demo en el encabezado de nutriólogos y psicólogos */
+.dp-hero.dp-hero-demo { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: center; }
+.tel-demo { display: block; justify-self: center; width: min(100%, 320px); aspect-ratio: 9 / 18.5; border: 10px solid var(--ink); border-radius: 36px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px -24px rgba(20,27,61,.55); }
+.tel-demo iframe { width: 100%; height: 100%; border: 0; display: block; }
+.tel-demo-link { display: block; text-align: center; margin-top: .75rem; font-weight: 700; }
+@media (max-width: 860px) { .dp-hero.dp-hero-demo { grid-template-columns: 1fr; } .tel-demo { width: min(100%, 280px); } }
+.tel-demo-wrap { display: grid; justify-items: center; text-decoration: none; color: var(--ink); }
+.tel-demo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.tel-demo-link { color: var(--cobalt); font-weight: 700; margin-top: .75rem; min-height: 44px; display: inline-flex; align-items: center; }
+.camino-sec .demo-nota { margin-top: 1.25rem; }
+.plan-demo { margin: .6rem 0 0; font-weight: 700; }
+.plan-demo a { color: inherit; }

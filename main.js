@@ -3,6 +3,7 @@
 // Si cambias la marca o el WhatsApp, cámbialos también en: <head> y <noscript> de index.html,
 // y en MARCA / WHATSAPP de herramientas/generar_plantillas.py (luego regenera las plantillas).
 // Correo de Andamio: cámbialo solo aquí (los enlaces «correo» y «Mandar un correo» se arman con esta constante).
+// [PENDIENTE: correo de Andamio Estudio] Las páginas del sitio nuevo ya no muestran correo; este valor solo lo usan las páginas de Perla y la de dentistas.
 const CORREO_ANDAMIO = 'emmanuel.udiaz@gmail.com';
 const CONTACTO = {
   marca: 'Andamio Estudio',          // marca decidida por el equipo (20/12/2026)
@@ -155,12 +156,17 @@ function hasWebGL() {
   } catch { return false; }
 }
 
-if (canvas && !hasWebGL()) {
+// Sitio nuevo: la escena es decorativa. En celular (menos de 800 px) o con "reducir movimiento" se queda la imagen fija
+// (.stage-fallback) y three.js no se descarga. En escritorio carga cuando la página ya terminó, para no frenar el texto.
+const escenaPermitida = !document.documentElement.dataset.sitio || (innerWidth >= 800 && !reduceMotion);
+if (canvas && (!hasWebGL() || !escenaPermitida)) {
   document.documentElement.classList.add('no-webgl');
 } else if (canvas) {
-  import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')
+  const arrancar = () => import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')
     .then((THREE) => startScene(THREE))
     .catch(() => document.documentElement.classList.add('no-webgl'));
+  const despues = () => ('requestIdleCallback' in window ? requestIdleCallback(arrancar, { timeout: 2500 }) : setTimeout(arrancar, 600));
+  if (document.readyState === 'complete') despues(); else addEventListener('load', despues, { once: true });
 }
 
 const C = {
