@@ -1,0 +1,5 @@
+# Las demos (plantillas/*.html) usan negocios ficticios: no van en el sitemap, pero se pueden rastrear.
+User-agent: *
+Allow: /
+
+Sitemap: https://ulisesemmanueldiazgutierrez.github.io/andamio-web/sitemap.xml
