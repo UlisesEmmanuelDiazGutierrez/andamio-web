@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX" data-sitio="2">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Términos del servicio | Andamio Estudio</title>
+  <meta name="description" content="Condiciones del servicio de diseño y desarrollo de páginas web: pagos, entregas, cambios, cancelación y pagos atrasados.">
   <link rel="canonical" href="https://andamio-estudio.pages.dev/terminos.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
@@ -14,76 +15,102 @@
   <meta property="og:description" content="Condiciones del servicio de diseño y desarrollo de páginas web: pagos, entregas, cambios, cancelación y pagos atrasados.">
   <meta property="og:url" content="https://andamio-estudio.pages.dev/terminos.html">
   <meta property="og:image" content="https://andamio-estudio.pages.dev/og-andamio.png">
-  <meta name="description" content="Condiciones del servicio de diseño y desarrollo de páginas web: pagos, entregas, cambios, cancelación y pagos atrasados.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#141B3D">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=29">
-  <style>
-    .legal { max-width: 44rem; margin: 0 auto; padding: 3rem var(--gutter) 5rem; }
-    .legal h1 { font-size: var(--t-xl); line-height: 1.05; font-variation-settings: "wdth" 85; margin: 1.5rem 0 1rem; }
-    .legal h2 { font-size: var(--t-md); margin: 2.25rem 0 .6rem; }
-    .legal p, .legal li { color: var(--ink-soft); }
-    .legal ul { padding-left: 1.2rem; }
-    .legal li + li { margin-top: .35rem; }
-    .legal table { width: 100%; border-collapse: collapse; margin: .75rem 0; font-size: .95rem; }
-    .legal th, .legal td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); vertical-align: top; }
-    .legal thead th { color: var(--ink); }
-    .legal .table-wrap { overflow-x: auto; }
-  </style>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=53">
+  <link rel="stylesheet" href="sitio.css?v=5">
 </head>
-<body>
-  <!-- Versión simplificada. Es la misma base que CONTRATO_BASE.md: si cambias una regla, cámbiala en los dos. -->
-  <main class="legal">
-    <a href="index.html">Volver al inicio</a>
-    <h1>Términos del servicio</h1>
-    <p>Última actualización: 17 de diciembre de 2026.</p>
-    <p>Estos términos aplican a los servicios de diseño y desarrollo de páginas web que presta <strong>Andamio</strong>, equipo de diseño y desarrollo web en Guadalajara, Jalisco, México, integrado por Ulises Emmanuel Díaz Gutiérrez, Perla Esmeralda Cerpa Rodríguez y Saúl Ernesto Rojo Suárez (“nosotros”), a quien contrata (“tú”). Antes de empezar firmamos un contrato con estas mismas reglas, tu paquete, las fechas y los montos.</p>
+<body class="v2">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav">
+    <a class="marca" href="./" aria-label="Andamio Estudio, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 16 19l11 6-11 6z" fill="#FFC93C"/><path d="M5 18 16 12l11 6-11 6z" fill="#2F4BFF"/><path d="M5 11 16 5l11 6-11 6z" fill="currentColor"/></svg>
+      <span class="marca-txt"><b>ANDAMIO</b><span>estudio</span></span>
+    </a>
+    <nav id="menu" aria-label="Principal">
+      <a href="./#demos">Demos</a>
+      <a href="plantillas/">Todos los giros</a>
+      <a href="precios.html">Precios</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="preguntas.html">Preguntas</a>
+    </nav>
+    <a class="btn btn-small" data-evento="cotizar" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros.html#contacto">Cotizar<span class="solo-escritorio"> por WhatsApp</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <svg class="barras" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <main id="contenido">
+    <section class="pagina-head">
+      <p class="migas"><a href="./">Inicio</a> / Términos del servicio</p>
+      <h1>Términos del servicio</h1>
+      <p>Última actualización: 22 de diciembre de 2026.</p>
+    </section>
+
+    <section class="legal-v2">
+    <p>Estos términos aplican a los servicios de diseño y desarrollo de páginas web que presta <strong>Andamio Estudio</strong>, equipo de diseño y desarrollo web en Guadalajara, Jalisco, México, integrado por Ulises Emmanuel Díaz Gutiérrez, Perla Esmeralda Cerpa Rodríguez y Saúl Ernesto Rojo Suárez (“nosotros”), a quien contrata (“tú”). Antes de empezar firmamos un contrato con estas mismas reglas, tu paquete, las fechas y los montos.</p>
 
     <h2>1. Precios</h2>
     <p>Todos los precios están en pesos mexicanos (MXN). Si necesitas factura, se les suma el 16% de IVA.</p>
-    <div class="table-wrap">
-      <table>
+    <div class="scroll-x">
+      <table class="tabla-ano">
         <thead><tr><th scope="col">Paquete</th><th scope="col">Precio</th><th scope="col">Entrega</th><th scope="col">Rondas de cambios</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Página básica</th><td>$5,900 (precio de fundador: $4,900)</td><td>7 días hábiles</td><td>1</td></tr>
-          <tr><th scope="row">Página completa</th><td>De $14,900 a $24,900, según secciones y funciones</td><td>Desde 14 días hábiles, según el alcance</td><td>2</td></tr>
-          <tr><th scope="row">Presencia Digital</th><td>$1,500 al mes, pagada por adelantado</td><td>No aplica</td><td>No aplica</td></tr>
-          <tr><th scope="row">Crecimiento Digital</th><td>$2,500 al mes, pagada por adelantado</td><td>No aplica</td><td>Según alcance acordado</td></tr>
+          <tr><th scope="row">Básica</th><td>$5,900<span data-fundador> (precio de fundador: $4,900)</span></td><td>7 días hábiles</td><td>1</td></tr>
+          <tr><th scope="row">Completa</th><td>$14,900</td><td>Desde 14 días hábiles, según el alcance</td><td>2</td></tr>
+          <tr><th scope="row">Pro</th><td>$25,000</td><td>Según el alcance, por escrito antes de empezar</td><td>Por escrito en tu contrato</td></tr>
+          <tr><th scope="row">Mantenimiento En línea</th><td>$450 al mes</td><td>No aplica</td><td>No aplica</td></tr>
+          <tr><th scope="row">Mantenimiento Al día</th><td>$1,500 al mes</td><td>No aplica</td><td>Cambios de contenido incluidos</td></tr>
+          <tr><th scope="row">Mantenimiento con Promoción</th><td>$3,000 al mes</td><td>No aplica</td><td>Cambios de contenido incluidos</td></tr>
           <tr><th scope="row">Tiendas en línea y apps a medida</th><td>Cotización personalizada</td><td>Según el proyecto</td><td>Según el proyecto</td></tr>
         </tbody>
       </table>
     </div>
     <ul>
       <li><strong>Forma de pago de la página:</strong> 50% de anticipo para empezar y 50% al entregar, cuando apruebas la versión final y antes de publicar. Para las tiendas y apps a medida, las fechas de pago se acuerdan por escrito en la cotización.</li>
-      <li><strong>Precio de fundador:</strong> los primeros 5 clientes pagan la página básica en $4,900 en lugar de $5,900, a cambio de permiso para mostrar su página como ejemplo de nuestro trabajo. Cuando se acaben los 5 lugares, el precio es $5,900.</li>
+      <li data-fundador><strong>Precio de fundador:</strong> los primeros 5 clientes pagan la página básica en $4,900 en lugar de $5,900, a cambio de permiso para mostrar su página como ejemplo de nuestro trabajo. Cuando se acaben los 5 lugares, el precio es $5,900.</li>
       <li><strong>Extras:</strong> página adicional $1,500; hora de cambios $450.</li>
       <li><strong>Tiendas:</strong> la comisión por venta (~3.5%) la cobra directamente la pasarela de pago (Mercado Pago o Stripe) a tu cuenta. No es un cobro nuestro.</li>
-      <li><strong>Facturas:</strong> sí damos factura. Al precio se le suma el 16% de IVA (página básica $6,844, o $5,684 con precio de fundador; página completa de $17,284 a $28,884; Presencia Digital $1,740 al mes; Crecimiento Digital $2,900 al mes). Nos mandas tus datos fiscales y te la enviamos por correo.</li>
+      <li><strong>Facturas:</strong> sí damos factura. Al precio se le suma el 16% de IVA (básica $6,844<span data-fundador>, o $5,684 con precio de fundador</span>; completa $17,284; Pro $29,000; mantenimiento $522, $1,740 y $3,480 al mes). Nos mandas tus datos fiscales y te la enviamos por correo.</li>
     </ul>
 
-    <h2>2. Pólizas mensuales</h2>
-    <p>Las dos pólizas son opcionales, se pagan por adelantado cada mes y se pueden contratar junto con tu página o después. El primer mes de Presencia Digital va incluido en el precio de tu página. El desarrollo se paga por separado. Mientras tengas una póliza activa no hay un cargo anual adicional por hosting y dominio.</p>
-    <h3>Presencia Digital — $1,500 al mes</h3>
+    <h2>2. Mantenimiento mensual</h2>
+    <p>Los tres mantenimientos son opcionales, se pagan por adelantado cada mes y los puedes contratar junto con tu página o después. También puedes pagar el año completo: $4,500, $15,000 o $30,000. Los tres incluyen hosting y dominio, sin cobro anual aparte. El primer mes de Al día va incluido en el precio de la página completa.</p>
+    <h3>En línea: $450 al mes</h3>
     <ul>
       <li>Hosting, dominio a tu nombre y certificado de seguridad SSL.</li>
-      <li>Reporte mensual de visitas y clics a WhatsApp.</li>
-      <li>Copias de seguridad, mantenimiento preventivo y soporte técnico básico.</li>
+      <li>Copias de seguridad, revisión de que tu página siga en línea y revisión mensual de velocidad.</li>
     </ul>
-    <h3>Crecimiento Digital — $2,500 al mes</h3>
+    <h3>Al día: $1,500 al mes</h3>
     <ul>
-      <li>Todo lo de Presencia Digital, más un reporte avanzado y recomendaciones de mejora.</li>
-      <li>Optimización SEO, gestión de Google Maps y seguimiento de reseñas.</li>
-      <li>Actualizaciones de contenido según el alcance acordado al contratar y soporte prioritario.</li>
+      <li>Todo lo de En línea, más los cambios de textos, fotos, precios y horarios.</li>
+      <li>Tu perfil de Google al día, soporte por WhatsApp y reporte mensual de visitas y clics a WhatsApp.</li>
     </ul>
-    <p>Los cambios de contenido con Presencia Digital, sin póliza o fuera del alcance acordado de Crecimiento Digital se cotizan a $450 por hora, previo acuerdo. Si no contratas una póliza, puedes alojar la página con tu propio proveedor, sin costos de hosting a cargo de Andamio.</p>
+    <h3>Con Promoción: $3,000 al mes</h3>
+    <ul>
+      <li>Todo lo de Al día, más publicaciones o anuncios cada mes, según lo acordado por escrito.</li>
+      <li>Reporte con recomendaciones de mejora y soporte prioritario.</li>
+    </ul>
+    <p>Sin mantenimiento Al día o con Promoción, los cambios de contenido cuestan $450 por hora y te decimos cuántas horas son antes de empezar. Si no contratas ningún mantenimiento, te entregamos tus archivos y tú pagas tu dominio y tu hosting.</p>
 
     <h2>3. Plazos y entrega de tu material</h2>
     <ul>
       <li>El plazo de entrega corre desde que recibimos el anticipo <strong>y</strong> todo tu material completo: textos, fotos, logo y datos del negocio.</li>
       <li>Si pasan más de 15 días hábiles sin que nos envíes tu material, el proyecto entra en pausa. Se retoma cuando lo recibimos, con un nuevo plazo de entrega. La pausa no da derecho a reembolso.</li>
     </ul>
+
+    <h3>Si nos atrasamos nosotros</h3>
+    <!-- [PENDIENTE: monto de descuento por día hábil de atraso] -->
+    <p>Si no te entregamos en la fecha del contrato por causa nuestra, te regresamos tu anticipo completo.</p>
 
     <h2>4. Rondas de cambios</h2>
     <p>Una ronda de cambios es una sola lista consolidada con los ajustes de contenido o estilo que quieras sobre el diseño que ya aprobaste: textos, fotos, colores u orden de elementos. Cambiar la estructura de la página o pedir un rediseño no es una ronda de cambios y se cotiza aparte.</p>
@@ -98,21 +125,53 @@
 
     <h2>6. Cancelación</h2>
     <ul>
-      <li>Puedes cancelar la póliza cuando quieras, avisando con un mes de anticipación.</li>
+      <li>Puedes cancelar el mantenimiento cuando quieras, avisando con un mes de anticipación.</li>
       <li>Al terminar de pagar tu página, te entregamos los archivos de tu página y el acceso a tu dominio.</li>
     </ul>
 
     <h2 id="reembolsos">7. Reembolsos y garantía de diseño</h2>
-    <p><strong>Ves tu demo antes de pagar.</strong> La demo inicial es gratis, una por prospecto, y si no contratas no pagas nada. Si contratas, pagas 50% para empezar y revisas tu página en un enlace privado; la publicamos en tu dominio definitivo cuando apruebas la versión final y pagas el 50% restante. Una vez que recibimos el anticipo y empezamos el desarrollo, no hay reembolsos.</p>
+    <p><strong>Pruebas una demo antes de pagar.</strong> La demo inicial es gratis, una por prospecto, y si no contratas no pagas nada. Si contratas, pagas 50% para empezar y revisas tu página en un enlace privado; la publicamos en tu dominio definitivo cuando apruebas la versión final y pagas el 50% restante. Si cancelas tú cuando ya recibimos el anticipo y empezamos el desarrollo, el anticipo no se reembolsa. Si no te entregamos en la fecha del contrato por causa nuestra, te regresamos tu anticipo completo.</p>
 
     <h2>8. Propiedad</h2>
-    <p>El dominio queda registrado a tu nombre. Al terminar de pagar tu página, los archivos y accesos son tuyos. Podemos mostrar tu página en nuestro portafolio, salvo que nos pidas por escrito que no lo haga.</p>
+    <p>El dominio queda registrado a tu nombre. Al terminar de pagar tu página, los archivos y accesos son tuyos. <span data-fundador>Con precio de fundador, nos dejas mostrar tu página como ejemplo.</span> Con precio normal, la mostramos solo si lo aceptas por escrito.</p>
 
     <h2>9. Lo que no incluye</h2>
-    <p>Lo que no aparece en tu paquete se cotiza aparte con un precio cerrado; por ejemplo: agenda con calendario automático, sistemas con usuarios, integraciones especiales, sesiones de fotos o carga de más productos de los incluidos.</p>
+    <p>Lo que no aparece en tu paquete se cotiza aparte con un precio cerrado; por ejemplo: agenda en línea en la básica o la completa, sistemas con usuarios, integraciones especiales, sesiones de fotos o carga de más productos de los incluidos.</p>
 
     <h2>10. Contacto</h2>
-    <p>Para cualquier duda sobre estos términos: <a href="https://wa.me/523329192239">WhatsApp 33 2919 2239</a> <!-- [PENDIENTE: correo de Andamio Estudio] -->.</p>
+    <p>Para cualquier duda sobre estos términos: <a href="https://wa.me/523329192239">WhatsApp 33 2919 2239</a>.</p>
+    </section>
   </main>
+
+  <footer class="foot foot-v2">
+    <div class="foot-in">
+      <div>
+        <a class="marca" href="./" aria-label="Andamio Estudio, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 16 19l11 6-11 6z" fill="#FFC93C"/><path d="M5 18 16 12l11 6-11 6z" fill="#2F4BFF"/><path d="M5 11 16 5l11 6-11 6z" fill="currentColor"/></svg><span class="marca-txt"><b>ANDAMIO</b><span>estudio</span></span></a>
+        <p>Páginas web por giro para negocios. Equipo en Guadalajara, Jalisco; atendemos en todo México.</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros.html#contacto">WhatsApp 33 2919 2239</a></li>
+          <li><a href="tel:+523329192239">Llamar al 33 2919 2239</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Sitio</h2>
+        <ul>
+          <li><a href="plantillas/">Todos los giros</a></li>
+          <li><a href="precios.html">Precios</a></li>
+          <li><a href="nosotros.html">Nosotros y contacto</a></li>
+          <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-legal"><a href="aviso-de-privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos del servicio</a> · © <span id="year"></span> Andamio Estudio</p>
+  </footer>
+
+  <script src="main.js?v=53" defer></script>
+  <script src="ventas.js?v=52" defer></script>
+  <script src="sitio.js?v=3" defer></script>
+  <script src="analitica.js?v=2" defer></script>
 </body>
 </html>

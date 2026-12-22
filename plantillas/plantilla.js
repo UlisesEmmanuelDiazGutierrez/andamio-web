@@ -9,10 +9,11 @@
   const TZ = b.dataset.tz || 'America/Mexico_City';
   let HORARIO = null;
   try { HORARIO = JSON.parse(b.dataset.horario || 'null'); } catch { HORARIO = null; }
+  const MENSAJE = document.querySelector('.demo-bar-2') ? b.dataset.waFijo : '';   // las demos con barra nueva mandan siempre el mismo mensaje
   const MOVIMIENTO = matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
   document.querySelectorAll('[data-wa]').forEach((a) => {
-    a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa)}`;
+    a.href = `https://wa.me/${WA}?text=${encodeURIComponent(MENSAJE || a.dataset.wa)}`;
     a.target = '_blank';
     a.rel = 'noopener';
   });
@@ -845,7 +846,7 @@
     const valores = [null, 'venta', 'renta'];
     const est = { op: 0, max: 0 };
     const vacio = el('p', { class: 'filtro-vacio', hidden: true }, 'No hay propiedades de ejemplo con ese presupuesto. ',
-      el('a', { href: `https://wa.me/${WA}?text=${encodeURIComponent('Hola, busco una propiedad. ¿Me mandan opciones?')}`, target: '_blank', rel: 'noopener' }, 'Pídenos más opciones por WhatsApp'));
+      el('a', { href: `https://wa.me/${WA}?text=${encodeURIComponent(MENSAJE || 'Hola, busco una propiedad. ¿Me mandan opciones?')}`, target: '_blank', rel: 'noopener' }, 'Pídenos más opciones por WhatsApp'));
     function aplicar() {
       let n = 0;
       cards.forEach((card) => {
@@ -915,10 +916,12 @@ document.querySelectorAll('.dc-ba').forEach((box) => {
 })();
 
 // ---- Demo personalizada: ?negocio=Nombre (o ?nombre=) pone ese nombre; ?tema= cambia la paleta ----
-// Los colores de la paleta se aplican en el <head> de cada plantilla (TEMAS en generar_plantillas.py).
+// Los colores de la paleta se aplican en el <head> de cada plantilla.
 (function () {
   const q = new URLSearchParams(location.search);
   let n = (q.get('negocio') || q.get('nombre') || '').replace(/\s+/g, ' ').trim();
+  const barra = document.querySelector('.demo-bar-2');
+  if (barra) barra.dataset.original = document.querySelector('[data-negocio]')?.textContent || '';
   if (!n) return;
   if (n.length > 50) n = n.slice(0, 50).replace(/\s+\S*$/, '');
   const viejo = document.querySelector('[data-negocio]')?.textContent || '';
@@ -927,8 +930,78 @@ document.querySelectorAll('.dc-ba').forEach((box) => {
   document.documentElement.dataset.negocio = n;
 })();
 
+// ---- Básica o completa: ?paquete=basica|completa|pro. Solo en las demos que marcan sus secciones extra ----
+// ?vista=1 quita la barra: la usa la portada del sitio para enseñar la demo dentro de un teléfono.
+(function () {
+  const panel = document.querySelector('.demo-bar-2');
+  if (!panel) return;
+  const raiz = document.documentElement, q = new URLSearchParams(location.search);
+  const pedido = q.get('paquete');
+  const paquete = pedido === 'basica' ? 'basica' : 'completa';
+  raiz.dataset.paquete = paquete;
+  if (q.get('vista') === '1') { panel.hidden = true; raiz.dataset.vista = '1'; }
+
+  const enlaces = [...panel.querySelectorAll('[data-paq]')];
+  const direccion = (cambios) => {
+    const u = new URL(location.href);
+    u.hash = '';
+    Object.entries(cambios).forEach(([k, v]) => (v ? u.searchParams.set(k, v) : u.searchParams.delete(k)));
+    return u;
+  };
+  const poner = () => enlaces.forEach((a) => { a.href = direccion({ paquete: a.dataset.paq }).href; });
+  enlaces.forEach((a) => a.toggleAttribute('aria-current', a.dataset.paq === paquete));
+  enlaces.forEach((a) => { if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'true'); });
+  poner();
+  const actual = panel.querySelector('[data-paq-actual]');
+  if (actual && paquete === 'basica') actual.textContent = `la básica, ${enlaces[0].textContent.replace(/^[^$]*/, '')}`;
+
+  if (pedido === 'pro' && !panel.hidden) {
+    const p = document.createElement('p');
+    p.className = 'db-pro';
+    p.setAttribute('role', 'note');
+    p.textContent = 'La Pro agrega agenda en línea.';
+    panel.after(p);
+  }
+
+  // En la básica se ocultan las secciones extra; lo que apuntaba a ellas abre WhatsApp o desaparece
+  if (paquete === 'basica') {
+    document.querySelectorAll('[data-extra]').forEach((s) => { s.hidden = true; });
+    document.querySelectorAll('body > header a[href^="#"], main a[href^="#"], body > footer a[href^="#"]').forEach((a) => {
+      const id = a.getAttribute('href').slice(1);
+      if (!id || !document.getElementById(id)?.closest('[data-extra]')) return;
+      if (!a.classList.contains('btn')) { a.hidden = true; return; }
+      a.textContent = 'Escribir por WhatsApp';
+      a.href = `https://wa.me/${document.body.dataset.whatsapp}?text=${encodeURIComponent(document.body.dataset.waFijo || 'Hola, quiero informes.')}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  }
+
+  // Nombre del negocio: se escribe en la barra y cambia la demo al momento
+  const form = panel.querySelector('[data-nombre]'), campo = form?.elements.negocio;
+  const marcas = [...document.querySelectorAll('[data-negocio]')].filter((n) => n !== raiz);
+  if (campo) {
+    const inicial = panel.dataset.original || '';
+    campo.value = raiz.dataset.negocio || '';
+    campo.addEventListener('input', () => {
+      const v = campo.value.replace(/\s+/g, ' ').trim();
+      marcas.forEach((n) => { n.textContent = v || inicial || n.textContent; });
+      if (v) raiz.dataset.negocio = v; else delete raiz.dataset.negocio;
+      history.replaceState(history.state, '', direccion({ negocio: v, nombre: '' }));
+      poner();
+    });
+    form.addEventListener('submit', (e) => { e.preventDefault(); campo.blur(); scrollTo({ top: 0 }); });
+  }
+
+  // El botón flotante se quita mientras se ve una tabla que taparía
+  const tabla = document.querySelector('[data-sin-flotante]'), flotante = document.querySelector('.wa-float');
+  if (tabla && flotante && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => flotante.classList.toggle('apartado', e.isIntersecting)).observe(tabla);
+  }
+})();
+
 // ---- Panel de Andamio (solo en las demos): volver, probar la herramienta, colores y "la quiero" ----
-// El Estudio lo oculta en su vista previa y lo borra al exportar, así que todo aquí depende de que exista.
+// Todo aquí depende de que el panel exista.
 (function () {
   const panel = document.querySelector('.demo-bar');
   if (!panel) return;
@@ -953,6 +1026,7 @@ document.querySelectorAll('.dc-ba').forEach((box) => {
   const wa = panel.dataset.andamioWa;
   const temaActual = () => NOMBRES[raiz.dataset.tema] || '';
   const mensaje = () => {
+    if (panel.classList.contains('demo-bar-2')) return document.body.dataset.waFijo;
     const t = temaActual();
     return `Hola, vi la demo de ${giro}${negocio ? ` con el nombre ${negocio}` : ''}${t ? ` y la paleta ${t}` : ''}. Quiero una página así para mi negocio.`;
   };
@@ -994,8 +1068,8 @@ document.querySelectorAll('.dc-ba').forEach((box) => {
   }
 
   // Probar la herramienta: lleva a la primera herramienta del giro
-  const herramienta = document.querySelector('main section.tool[id]');
-  if (herramienta) {
+  const herramienta = document.querySelector('main section.tool[data-extra][id]') || document.querySelector('main section.tool[id]');
+  if (herramienta && raiz.dataset.paquete !== 'basica') {
     panel.querySelectorAll('[data-probar]').forEach((b) => {
       b.hidden = false;
       b.addEventListener('click', () => {
@@ -1009,10 +1083,10 @@ document.querySelectorAll('.dc-ba').forEach((box) => {
   }
 })();
 
-// ---- Vista previa del Estudio (herramienta interna, herramientas/estudio/) ----
-// Solo escucha mensajes de una ventana padre del mismo origen. Sin Estudio no hace nada.
+// ---- Vista previa ----
+// Solo escucha mensajes de una ventana padre del mismo origen; si no la hay, no hace nada.
 // Recibe { tipo: 'estudio', ops: [...] } y aplica cada operación con textContent o variables CSS,
-// nunca con HTML. Las mismas operaciones las aplica estudio.js al exportar la página.
+// nunca con HTML.
 (function () {
   if (window.parent === window) return;
   const HREF_OK = /^(https:\/\/wa\.me\/|tel:|mailto:|https:\/\/www\.google\.com\/maps\/)/;

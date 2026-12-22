@@ -181,7 +181,7 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .cards-compact .card { border-top: 4px solid var(--brand); }
 .cards-compact .price { font-size: 2rem; }
 
-/* Fotos (generadas con Nano Banana 3, ver herramientas/) */
+/* Fotos */
 .hero-art.has-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-art.has-photo .badge { z-index: 1; }
 .card .ph-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -190,7 +190,7 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
   .hero-art.has-photo img { position: static; height: auto; aspect-ratio: 4 / 3; }
 }
 
-/* ===== Herramientas por giro (ver herramientas/herramientas_giros.py) ===== */
+/* ===== Herramientas por giro ===== */
 [hidden] { display: none !important; }
 section { --panel: var(--surface); }
 section.alt { --panel: var(--bg); }
@@ -346,8 +346,7 @@ button.btn { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .btn, .card { transition: none; } .btn:active, .card:hover { transform: none; } }
 
 /* ===== Panel de Andamio: solo en las demos =====
-   Enmarca la plantilla con la marca del estudio, un botón para volver y "la quiero".
-   El Estudio lo oculta en su vista previa y lo borra al exportar (clase demo-bar). */
+   Enmarca la plantilla con la marca del estudio, un botón para volver y "la quiero". */
 .demo-bar {
   --db-ink: #141B3D; --db-soft: #B9C0DD; --db-amarillo: #FFC93C; --db-azul: #2F4BFF; --db-h: 58px;
   position: sticky; top: 0; z-index: 40;
@@ -473,3 +472,36 @@ button.btn { cursor: pointer; }
   .demo-bar .db-volver svg { width: 15px; }
   .db-volver-mobile { display: inline; font-size: .78rem; }
 }
+
+/* ===== Barra con nombre del negocio y cambio de paquete (demo-bar-2) ===== */
+.demo-bar-2 .db-id { flex: 0 1 20rem; }
+.db-nombre { flex: 1; min-width: 0; margin: 0; }
+.db-nombre label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.db-nombre input { width: 100%; min-height: 44px; padding: 0 .85rem; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: #fff; color: var(--db-ink); font: 500 1rem/1.2 "Hanken Grotesk", system-ui, sans-serif; }
+.db-nombre input::placeholder { color: #5A6180; opacity: 1; }
+.db-paq { display: flex; flex: none; padding: 3px; gap: 3px; border-radius: 12px; background: rgba(255,255,255,.12); }
+.db-paq a { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 .8rem; border-radius: 9px; color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.db-paq a[aria-current="true"] { background: #fff; color: var(--db-ink); }
+.db-pro { margin: 0; padding: .7rem 1rem; background: #FFC93C; color: #141B3D; font: 600 1rem/1.35 "Hanken Grotesk", system-ui, sans-serif; text-align: center; }
+.wa-float { transition: transform .2s cubic-bezier(.23,1,.32,1), visibility .2s; }
+.wa-float.apartado { transform: translateX(calc(100% + 2rem)); visibility: hidden; }
+.desliza { display: none; }
+@media (max-width: 760px) { .desliza { display: block; margin: 1rem 0 0; font-weight: 600; } }
+@media (max-width: 1500px) { .demo-bar-2 .db-acciones .db-probar, .demo-bar-2 .db-acciones .db-temas legend { display: none; } }
+@media (max-width: 1240px) { .demo-bar-2 .db-acciones .db-temas { display: none; } }
+@media (max-width: 900px) {
+  .demo-bar-2 { --db-h: 112px; flex-wrap: wrap; gap: .5rem; }
+  .demo-bar-2 .db-acciones { display: contents; }
+  .demo-bar-2 .db-logo { display: none; }
+  .demo-bar-2 .db-id { order: 1; flex: 1 1 calc(100% - 8.5rem); }
+  .demo-bar-2 .db-quiero { order: 2; min-height: 44px; flex: 0 0 7.5rem; }
+  .demo-bar-2 .db-volver { order: 3; min-height: 44px; }
+  .demo-bar-2 .db-paq { order: 4; flex: 1 1 0; min-width: 0; }
+  .demo-bar-2 .db-paq a { flex: 1; padding: 0 .3rem; font-size: .82rem; }
+  .demo-bar-2 .db-mas { order: 5; width: 44px; min-height: 44px; }
+  body:has(> .demo-bar-2:not([hidden])) { padding-bottom: 112px; }
+  body:has(> .demo-bar-2:not([hidden])) .wa-float { bottom: calc(112px + 1rem + env(safe-area-inset-bottom)); }
+  body:has(> .demo-bar-2:not([hidden])) .pedido-barra:not([hidden]) { bottom: calc(112px + 1.1rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) { .demo-bar-2 .db-volver svg { display: none; } .demo-bar-2 .db-paq a { font-size: .76rem; } }
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }

@@ -1,6 +1,6 @@
 # URLs limpias por giro para Cloudflare Pages (GitHub Pages ignora este archivo).
 # Cloudflare ya sirve /precios, /nosotros, /preguntas, etc. sin ".html".
-# Las landings de Perla viven en /plantillas/giros/ con rutas relativas (../../), por eso se redirigen (301) en lugar de reescribirse.
+# Las páginas de giro viven en /plantillas/giros/ con rutas relativas (../../), por eso se redirigen (301) en lugar de reescribirse.
 # Nutriólogos y psicólogos ya tienen carpeta propia: /nutriologos/ y /psicologos/.
 /gimnasios            /plantillas/giros/gimnasio            301
 /dentistas            /consultorios-dentales                301

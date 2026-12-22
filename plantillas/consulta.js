@@ -31,7 +31,7 @@
     }
     salida.textContent = mensaje();
     boton.removeAttribute('aria-disabled');
-    boton.href = `https://wa.me/${WA}?text=${encodeURIComponent(mensaje())}`;
+    boton.href = `https://wa.me/${WA}?text=${encodeURIComponent(document.body.dataset.waFijo || mensaje())}`;
   }
 
   form.addEventListener('change', pintar);

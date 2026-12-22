@@ -1,13 +1,9 @@
 // ===== Precios y diagnóstico =====
-// Va aparte de main.js para que, si algo de la escena 3D falla, el diagnóstico y los precios sigan funcionando.
+// Precios en pesos mexicanos, sin IVA. Con factura se suma el 16%.
 
-// Precios en pesos mexicanos (MXN). Los de lista no llevan IVA; si el cliente pide factura se suma el 16% (interruptor «Ver precios con factura»).
-// Cámbialos aquí y se actualizan las tarjetas, el sello de oferta, el diagnóstico y la calculadora. Las cifras
-// escritas a mano en index.html (héroe, #paquetes, #comparar, preguntas), consultorios-dentales.html, terminos.html
-// y CONTRATO_BASE.md se cambian aparte. herramientas/generar_plantillas.py lee estos valores para el panel de las demos.
-
-// Precio de fundador: pon activo en false cuando se acaben los 5 lugares y todo el sitio muestra solo el precio normal.
-const FUNDADOR = { activo: true, lugares: 5 };
+// Precio de fundador. Al llegar tomados a 5 (o con activo en false) todo el sitio muestra solo el precio normal.
+// tomados y fecha se llenan desde la configuración del sitio; sin esos datos no se muestra cuántos lugares quedan.
+const FUNDADOR = { activo: true, lugares: 5, tomados: null, fecha: '' };
 const PRECIOS = {
   Basica: { pagina: 5900, fundador: 4900 },     // con FUNDADOR.activo se cobra el de fundador
   Completa: { pagina: 14900, hasta: 24900 },    // el precio final depende de secciones y funciones
@@ -21,39 +17,38 @@ const HORA_CAMBIOS = 450;        // cambios que se salen de lo que cubre la pól
 const NOMBRES = { Basica: 'página básica', Completa: 'página completa', Presencia: 'póliza Presencia Digital', Poliza: 'póliza Crecimiento Digital', Medida: 'tienda o app a la medida',
   Pro: 'página Pro', PolBasica: 'póliza Básica', Crecimiento: 'póliza Crecimiento Digital' };
 
-// ===== Sitio nuevo (<html data-sitio="2">): tres paquetes y tres pólizas, sin cruzarse =====
-// Lista aprobada por los socios el 21/12/2026. Solo la usan las páginas del sitio nuevo; las landings de Perla
-// y la de dentistas siguen con PRECIOS, PRESENCIA y POLIZA de arriba (no se tocan).
-// Si cambia un precio, cámbialo aquí: tarjetas, totales del primer año, pago anual, diagnóstico y calculadoras se recalculan.
+// ===== Sitio con <html data-sitio="2">: tres paquetes y tres mantenimientos =====
 const V2 = {
-  Completa: 14900,     // [DECISIÓN SOCIOS: si queda fijo o como rango]
-  Pro: 25000,          // [DECISIÓN SOCIOS: propuesta $25,000]
-  PolBasica: 450,      // [DECISIÓN SOCIOS: propuesta $450/mes; si incluye minutos de cambios]
+  Completa: 14900,
+  Pro: 25000,
+  PolBasica: 450,
   Presencia: 1500,
-  Crecimiento: 3000,   // [DECISIÓN SOCIOS: propuesta $3,000/mes; antes $2,500]
-  mesesAnual: 10,      // [DECISIÓN SOCIOS: pago anual = 12 meses al precio de 10]
+  Crecimiento: 3000,
+  mesesAnual: 10,      // pago anual: 12 meses al precio de 10
 };
-// Cada paquete sugiere una sola póliza (mismo color de acento en la tarjeta, el icono y la póliza).
+const NOMBRES_V2 = { Basica: 'página básica', Completa: 'página completa', Pro: 'página Pro', Medida: 'tienda o app a la medida',
+  PolBasica: 'mantenimiento En línea', Presencia: 'mantenimiento Al día', Crecimiento: 'mantenimiento con Promoción' };
+const TITULOS_V2 = { Basica: 'Básica: que te encuentren', Completa: 'Completa: que te pidan por WhatsApp', Pro: 'Pro: que aparten solos' };
+const MENSUALES_V2 = ['PolBasica', 'Presencia', 'Crecimiento'];
+// Cada paquete sugiere un solo mantenimiento.
 const SUGERIDA = { Basica: 'PolBasica', Completa: 'Presencia', Pro: 'Crecimiento' };
-// Meses de póliza que ya van incluidos en el precio de la página. Hoy solo el primero de Presencia (regla vigente).
-// [DECISIÓN SOCIOS: si el primer mes incluido aplica también a la Básica y a Crecimiento]
+// Meses de mantenimiento que ya van incluidos en el precio de la página.
 const MES_INCLUIDO = { PolBasica: 0, Presencia: 1, Crecimiento: 0 };
 const precioPaqueteV2 = (p) => (p === 'Basica' ? precioBasica() : V2[p]);
 const mesesCobradosV2 = (p) => 12 - MES_INCLUIDO[SUGERIDA[p]];
-// Único cálculo del total del primer año: página + meses de la póliza sugerida.
+// Único cálculo del total del primer año: página + meses del mantenimiento sugerido.
 const totalAnoV2 = (p) => precioPaqueteV2(p) + V2[SUGERIDA[p]] * mesesCobradosV2(p);
 
 const fmt = (v) => '$' + v.toLocaleString('es-MX', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const pesos = (n) => fmt(n);
 const pesos2 = (n) => '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const fundadorVigente = () => FUNDADOR.activo && Boolean(PRECIOS.Basica.fundador);
+const fundadorVigente = () => FUNDADOR.activo && !(FUNDADOR.tomados >= FUNDADOR.lugares) && Boolean(PRECIOS.Basica.fundador);
+const nombreDe = (p) => (sitioNuevo() ? NOMBRES_V2[p] : NOMBRES[p]);
 const precioBasica = () => (fundadorVigente() ? PRECIOS.Basica.fundador : PRECIOS.Basica.pagina);
 const ahorroFundador = () => PRECIOS.Basica.pagina - PRECIOS.Basica.fundador;
 const sitioNuevo = () => document.documentElement.dataset.sitio === '2';
 
-// Total del primer año: página + 12 meses de póliza. El primer mes de Presencia va incluido en la página
-// (se cobran 11); Crecimiento elegida desde el inicio cobra sus 12 meses (CLAUDE.md, precios vigentes).
-// [DECISIÓN SOCIOS] Si se crea una póliza solo de hosting y dominio, agrégala aquí y en precios.html (#poliza-hosting).
+// Total del primer año: página + 12 meses de póliza. El primer mes de Presencia va incluido en la página (se cobran 11).
 function totalPrimerAno(clave) {
   if (!clave.includes('+')) return pesos(conIva(totalAnoV2(clave)));   // sitio nuevo: paquete con su póliza sugerida
   const [pagina, poliza] = clave.split('+');
@@ -77,21 +72,30 @@ function el(tag, attrs = {}, ...kids) {
 // Lo que se ve como precio en cada tarjeta y en el resultado del diagnóstico.
 // Debajo del precio va, en chico, si lleva IVA o no (depende del interruptor).
 const notaIva = () => el('p', { class: 'price-iva' }, conFactura ? 'IVA incluido (16%)' : '+16% IVA si necesitas factura');
-function bloquePrecio(paquete) {
-  if (sitioNuevo() && paquete !== 'Basica' && paquete !== 'Medida' && V2[paquete] != null) {
-    const mensual = ['PolBasica', 'Presencia', 'Crecimiento'].includes(paquete);
-    if (mensual) return [el('p', { class: 'price' }, pesos(conIva(V2[paquete])), ' ', el('span', { class: 'unit' }, 'al mes')), notaIva()];
-    return [el('p', { class: 'price' }, pesos(conIva(V2[paquete]))), notaIva()];
+// Sitio nuevo: primero lo que pagas para empezar y luego los dos totales, sin y con factura, al mismo tamaño.
+function bloquePrecioV2(paquete) {
+  const mensual = MENSUALES_V2.includes(paquete);
+  const n = precioPaqueteV2(paquete);
+  const conF = pesos(Math.round(n * (1 + IVA)));
+  const total = el('p', { class: 'price price-doble' }, el('span', {}, `${pesos(n)}${mensual ? ' al mes' : ''}`), ' · ', el('span', {}, `con factura ${conF}`));
+  if (mensual) return [total];
+  const mitad = pesos(n / 2);
+  const partes = [el('p', { class: 'pago-inicial' }, `Empiezas con ${mitad} y pagas ${mitad} al entregar.`), total];
+  if (paquete === 'Basica' && fundadorVigente()) {
+    partes.push(el('p', { class: 'price-note' }, `Precio de fundador para nuestros primeros ${FUNDADOR.lugares} clientes. A partir del ${FUNDADOR.lugares + 1}, ${pesos(PRECIOS.Basica.pagina)}. A cambio, nos dejas mostrar tu página como ejemplo.`));
+    if (textoQuedan()) partes.push(el('p', { class: 'price-note quedan' }, textoQuedan()));
   }
+  return partes;
+}
+const textoQuedan = () => (fundadorVigente() && FUNDADOR.tomados != null && FUNDADOR.fecha
+  ? `Quedan ${FUNDADOR.lugares - FUNDADOR.tomados} de ${FUNDADOR.lugares}, al ${FUNDADOR.fecha}.` : '');
+const textoMantenimiento = (p) => `Mantenimiento opcional: ${pesos(V2[SUGERIDA[p]])} al mes. Con él, tu primer año suma ${pesos(totalAnoV2(p))}.`;
+
+function bloquePrecio(paquete) {
+  if (sitioNuevo() && paquete !== 'Medida') return bloquePrecioV2(paquete);
   if (paquete === 'Basica') {
     const p = PRECIOS.Basica;
     if (!fundadorVigente()) return [el('p', { class: 'price' }, pesos(conIva(p.pagina))), notaIva()];
-    // Sitio nuevo (<html data-sitio="2">): sin precio tachado; el regular se explica en texto.
-    if (sitioNuevo()) return [
-      el('p', { class: 'price' }, pesos(conIva(p.fundador))),
-      notaIva(),
-      el('p', { class: 'price-note' }, `Precio de fundador para nuestros primeros ${FUNDADOR.lugares} clientes. Precio regular ${pesos(conIva(p.pagina))} a partir del cliente ${FUNDADOR.lugares + 1}.`),
-    ];
     return [
       el('p', { class: 'price price-fund' },
         el('s', { class: 'price-old' }, el('span', { class: 'sr-only' }, 'antes '), pesos(conIva(p.pagina))), ' ',
@@ -116,10 +120,8 @@ function bloquePrecio(paquete) {
 
 // Una línea con el precio, para los mensajes de WhatsApp.
 function resumenPrecio(paquete) {
-  if (sitioNuevo() && paquete !== 'Basica' && V2[paquete] != null) {
-    const mensual = ['PolBasica', 'Presencia', 'Crecimiento'].includes(paquete);
-    return `${pesos(conIva(V2[paquete]))}${mensual ? ' al mes' : ''}`;
-  }
+  if (sitioNuevo() && paquete !== 'Basica' && V2[paquete] != null) return `${pesos(V2[paquete])}${MENSUALES_V2.includes(paquete) ? ' al mes' : ''}`;
+  if (sitioNuevo() && paquete === 'Basica') return `${pesos(precioPaqueteV2('Basica'))}${fundadorVigente() ? ', precio de fundador' : ''}`;
   if (paquete === 'Basica') return fundadorVigente() ? `${pesos(conIva(PRECIOS.Basica.fundador))} (precio de fundador)` : pesos(conIva(PRECIOS.Basica.pagina));
   if (paquete === 'Completa') return `de ${pesos(conIva(PRECIOS.Completa.pagina))} a ${pesos(conIva(PRECIOS.Completa.hasta))}`;
   if (paquete === 'Poliza' || paquete === 'Presencia') return `${pesos(conIva(paquete === 'Presencia' ? PRESENCIA : POLIZA))} al mes`;
@@ -131,6 +133,7 @@ const textoFactura = () => (conFactura ? 'Precio con factura (IVA incluido).' : 
 
 function mensajePaquete(paquete) {
   if (paquete === 'Medida') return 'Hola, quiero cotizar una tienda en línea o una app a la medida.';
+  if (sitioNuevo()) return `Hola, me interesa ${MENSUALES_V2.includes(paquete) ? 'el' : 'la'} ${NOMBRES_V2[paquete]}: ${resumenPrecio(paquete)}.`;
   const que = `la ${NOMBRES[paquete]}`;
   return `Hola, me interesa ${que}: ${resumenPrecio(paquete)}. ${textoFactura()}`;
 }
@@ -155,6 +158,8 @@ function pintarPrecios() {
     s.querySelectorAll('[data-sello-monto]').forEach((t) => { t.textContent = `-${pesos(ahorroFundador())}`; });
   });
   document.querySelectorAll('[data-fundador]').forEach((n) => { n.hidden = !fundadorVigente(); });
+  document.querySelectorAll('[data-mantenimiento]').forEach((n) => { n.textContent = textoMantenimiento(n.dataset.mantenimiento); });
+  document.querySelectorAll('[data-quedan]').forEach((n) => { n.textContent = textoQuedan(); n.hidden = !textoQuedan(); });
   document.querySelectorAll('[data-precio-basica]').forEach((n) => { n.textContent = pesos(conIva(precioBasica())); });
   document.querySelectorAll('[data-precio-lista]').forEach((n) => { n.textContent = pesos(conIva(PRECIOS.Basica.pagina)); });
   document.querySelectorAll('[data-precio-presencia]').forEach((n) => { n.textContent = pesos(conIva(PRESENCIA)); });
@@ -164,7 +169,7 @@ function pintarPrecios() {
     n.textContent = conFactura ? 'Los precios de abajo ya incluyen el 16% de IVA.' : 'Si necesitas factura, se suma el 16% de IVA.';
   });
   document.querySelectorAll('[data-total-ano]').forEach((n) => { n.textContent = totalPrimerAno(n.dataset.totalAno); });
-  // Sitio nuevo: precio suelto, meses cobrados del primer año y pago anual de cada póliza.
+  // Sitio nuevo: precio suelto, meses cobrados del primer año y pago anual de cada mantenimiento.
   document.querySelectorAll('[data-precio-v2]').forEach((n) => { n.textContent = pesos(conIva(precioPaqueteV2(n.dataset.precioV2))); });
   document.querySelectorAll('[data-meses-ano]').forEach((n) => {
     const p = n.dataset.mesesAno, m = mesesCobradosV2(p);
@@ -176,9 +181,7 @@ function pintarPrecios() {
   pintarResultado();
 }
 
-// ---- Registro de prospectos (opcional) ----
-// Pega aquí la URL de tu Google Apps Script (instrucciones en docs/registro-prospectos.gs).
-// Vacía = no se registra nada y todo sigue funcionando igual.
+// ---- Registro de prospectos (opcional). Vacía = no se guarda ni se envía nada. ----
 const REGISTRO_URL = '';
 
 // Envía el diagnóstico a tu hoja de Google sin frenar al visitante: si falla, no pasa nada.
@@ -273,7 +276,7 @@ function prepararFactura() {
   });
 }
 
-// ---- Calculadora de la landing para dentistas: ¿cuántos pacientes pagan tu página? ----
+// ---- Calculadora de las páginas de giro: ¿cuántas ventas pagan tu página? ----
 function prepararCalcPacientes() {
   const f = document.getElementById('calc-pacientes');
   if (!f) return;
@@ -283,16 +286,15 @@ function prepararCalcPacientes() {
     const precio = conIva(precioBasica());
     if (f.dataset.unidad) {
       if (!Number.isFinite(consulta) || consulta < 0.01) {
-        out.textContent = 'Escribe tu ganancia promedio para estimar cuántas transacciones necesitas.';
+        out.textContent = sitioNuevo() ? `Escribe tu ganancia promedio y te decimos cuántas ${f.dataset.unidades} pagan tu página.` : 'Escribe tu ganancia promedio para estimar cuántas transacciones necesitas.';
         return;
       }
-      // data-con-poliza: la cuenta cubre el primer año completo (página básica + 11 meses de Presencia Digital).
-      // Sitio nuevo: data-con-poliza="Completa" usa el total del primer año del paquete con su póliza sugerida.
-      if (sitioNuevo() && SUGERIDA[f.dataset.conPoliza]) {
-        const p = f.dataset.conPoliza;
-        const anual = conIva(totalAnoV2(p));
+      // Sitio nuevo: arranca con la básica y su mantenimiento; se puede cambiar a la completa.
+      if (sitioNuevo()) {
+        const p = f.elements.plan && f.elements.plan.value === 'Completa' ? 'Completa' : 'Basica';
+        const anual = totalAnoV2(p);
         const m = Math.ceil(anual / consulta);
-        out.textContent = `Con una ganancia de ${pesos(consulta)} por ${f.dataset.unidad}, necesitas aproximadamente ${m.toLocaleString('es-MX')} ${m === 1 ? f.dataset.unidad : f.dataset.unidades} en todo el año para cubrir ${pesos(anual)}: la ${NOMBRES[p]} más ${mesesCobradosV2(p)} meses de ${NOMBRES[SUGERIDA[p]]}.`;
+        out.textContent = `Con una ganancia de ${pesos(consulta)} por ${f.dataset.unidad}, necesitas ${m.toLocaleString('es-MX')} ${m === 1 ? f.dataset.unidad : f.dataset.unidades} en todo el año para cubrir ${pesos(anual)}: la ${NOMBRES_V2[p]} más ${mesesCobradosV2(p)} meses de ${NOMBRES_V2[SUGERIDA[p]]}${MES_INCLUIDO[SUGERIDA[p]] ? ' (el primero va incluido)' : ''}.`;
         return;
       }
       if ('conPoliza' in f.dataset) {
@@ -317,9 +319,10 @@ function prepararCalcPacientes() {
 }
 
 // ---- Diagnóstico ----
-// Paletas de la demo: mismos nombres que TEMAS en herramientas/generar_plantillas.py.
+// Paletas de la demo.
 const TEMAS = { sobrio: 'Sobrio', calido: 'Cálido', fresco: 'Fresco', moderno: 'Moderno' };
-// Mismo orden que las tarjetas de #plantillas: primero los giros con mayor disposición de pago (docs/AUDITORIA_ESTRATEGICA.md).
+// Demos que ya distinguen entre la básica y la completa con ?paquete=.
+const CON_PAQUETE = new Set(['consultorio-dental', 'inmobiliaria', 'despacho-contable', 'constructora', 'academia', 'veterinaria', 'taller-mecanico', 'gimnasio', 'nutriologo', 'psicologo', 'salon-eventos']);
 const GIROS = {
   'consultorio-dental': ['Consultorio dental', 'Completa', 'Calculadora de meses sin intereses por tratamiento'],
   inmobiliaria: ['Inmobiliaria', 'Completa', 'Filtro de venta o renta, calculadora de crédito y captación de vendedores'],
@@ -412,11 +415,11 @@ function pintarResultado() {
   const nombreGiro = giro === 'otro' && resultado.otroGiro ? resultado.otroGiro : nombreBase;
   // Giros sin demo todavía (4.º dato de GIROS): el botón lleva a su página de venta.
   const sinDemo = GIROS[giro][3];
-  const demo = sinDemo || `plantillas/${giro}.html?negocio=${encodeURIComponent(negocio)}${TEMAS[tema] ? `&tema=${tema}` : ''}`;
+  const demo = sinDemo || `plantillas/${giro}.html?negocio=${encodeURIComponent(negocio)}${TEMAS[tema] ? `&tema=${tema}` : ''}${sitioNuevo() && CON_PAQUETE.has(giro) ? `&paquete=${{ Basica: 'basica', Pro: 'pro' }[paquete] || 'completa'}` : ''}`;
   const resumen = [
     'Hola, hice el diagnóstico en su página:',
     `• Negocio: ${negocio} (${nombreGiro})`,
-    `• Paquete recomendado: ${NOMBRES[paquete]} (${resumenPrecio(paquete)})`,
+    `• Paquete recomendado: ${nombreDe(paquete)} (${resumenPrecio(paquete)})`,
     ...(TEMAS[tema] ? [`• Colores que me gustaron: ${TEMAS[tema]}`] : []),
     'Me gustaría platicarlo.',
   ].join('\n');
@@ -427,15 +430,16 @@ function pintarResultado() {
   // En la básica no va la herramienta del giro: solo lo esencial.
   const trae = sitioNuevo() && paquete === 'Basica' ? 'servicios con precio' : herramienta.charAt(0).toLowerCase() + herramienta.slice(1);
 
-  const datos = { negocio, giro: nombreGiro, objetivo, paquete: NOMBRES[paquete], tema: TEMAS[tema] || 'original' };
+  const datos = { negocio, giro: nombreGiro, objetivo, paquete: nombreDe(paquete), tema: TEMAS[tema] || 'original' };
   const caja = diag.querySelector('.diag-result');
   caja.replaceChildren(...[
     el('p', { class: 'diag-kicker' }, `Para ${negocio}`),
-    el('h4', {}, paquete === 'Medida' ? 'Te conviene una cotización a la medida' : `Te conviene la ${NOMBRES[paquete]}`),
+    el('h4', {}, paquete === 'Medida' ? 'Te conviene una cotización a la medida' : `Te conviene la ${sitioNuevo() ? TITULOS_V2[paquete] : NOMBRES[paquete]}`),
     el('p', {}, paquete === 'Medida'
       ? 'Una tienda con carrito y pagos en línea, o una app, se cotiza según lo que necesites. Te respondemos con un precio cerrado antes de empezar.'
       : `Tu página trae ${trae}, botón de WhatsApp, mapa y horarios.${extra}`),
     ...bloquePrecio(paquete),
+    sitioNuevo() && SUGERIDA[paquete] ? el('p', { class: 'mant-linea' }, textoMantenimiento(paquete)) : null,
     el('div', { class: 'diag-actions' },
       el('a', { class: 'btn', href: demo, onclick: () => registrarProspecto({ ...datos, accion: 'demo' }) }, giro === 'otro' ? 'Ver todos los giros' : sinDemo ? `Ver la página para ${nombreGiro.toLowerCase()}s` : 'Ver mi demo'),
       el('a', { class: 'btn btn-ghost', href: `https://wa.me/${wa}?text=${encodeURIComponent(resumen)}`, target: '_blank', rel: 'noopener', onclick: () => registrarProspecto({ ...datos, accion: 'whatsapp' }) }, 'Enviarles esto por WhatsApp'),

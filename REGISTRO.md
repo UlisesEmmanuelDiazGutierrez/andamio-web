@@ -1,3 +1,47 @@
+# Registro de cambios: segunda revisión externa (rama `fase5-revision-externa`)
+
+Se edita en la carpeta fuente y se genera. El número es el punto de la lista de 49 que lo pidió. Los nombres de dueño de abajo cambian en esto: las landings de giro que no son de belleza, barbería ni fonda, y la de dentistas, ya se trabajan aquí.
+
+| Fecha | Archivo | Qué cambió | Punto |
+|---|---|---|---|
+| 22/12/2026 | Carpeta fuente y generador (no se publican) | Fuente nueva con copia de lo publicado, sin archivos de Perla. El generador excluye los de Perla y se detiene si aparece uno. Dirección, medición y lugares de fundador en un solo archivo de configuración | 1, 2, 19, 40, 44 |
+| 22/12/2026 | `ventas.js` | Una lista de precios, nombres nuevos, pago inicial y dos totales, mantenimiento opcional, calculadora única, `FUNDADOR.tomados` y `fecha`, diagnóstico que abre la demo con su paquete, sin notas internas. Las ramas que usan las páginas de Perla quedan igual | 3, 10, 11, 13, 16, 17, 19, 22, 36, 45 |
+| 22/12/2026 | `main.js`, `analitica.js` | Sin correo personal, notas internas ni escena 3D; el menú deja de marcar Demos al salir de la sección | 24, 45, 46 |
+| 22/12/2026 | `index.html` | Orden nuevo, portada con demo de gimnasio y nombre del negocio, dos demos, precios, garantías, equipo; textos del 26 al 28; sin sección de testimonios; `#paquetes` en elemento vacío; `priceRange` | 6, 10 a 13, 18, 23 a 28, 38, 42, 43, 48 |
+| 22/12/2026 | `precios.html` | Tres paquetes y tres mantenimientos en tres columnas desde 1,100 px, pago anual, etiqueta Opcional, reporte sin citas, bloque Lo que también debes saber. Se quitó el interruptor de factura porque cada tarjeta muestra los dos totales | 6, 10 a 18, 35, 37 |
+| 22/12/2026 | `consultorios-dentales.html`, `plantillas/giros/` (8 páginas) | Rehechas con la estructura de nutriólogos | 4, 5, 28 a 30, 41, 47 |
+| 22/12/2026 | `nutriologos/`, `psicologos/` | Precios, condición de fundador, nombres y calculadora | 6, 10, 11, 13, 36 |
+| 22/12/2026 | Once demos propias en `plantillas/` | Nombre del negocio, versión de $4,900 y de $14,900, un solo mensaje de WhatsApp; seis demos pasan a Zapopan o Guadalajara; aviso en el horario del gimnasio; Reseñas de ejemplo en la dental | 20, 21, 22, 31 a 34 |
+| 22/12/2026 | `plantillas/plantilla.css`, `plantilla.js`, `consulta.js` | Barra nueva, activa solo en las once demos propias | 20 a 22, 32, 33 |
+| 22/12/2026 | `plantillas/index.html` | Encabezado y menú del sitio, canónica y etiquetas para compartir. Las tarjetas de giros de Perla no cambian | 23, 41, 47 |
+| 22/12/2026 | `sitio.css`, `sitio.js` | Portada, tarjetas, sello, barra fija que se quita mientras se ve el botón de la portada | 15, 16, 24, 25, 46 |
+| 22/12/2026 | `terminos.html` | Tres paquetes, tres mantenimientos, montos con factura, garantía por atraso y fecha | 7, 38 |
+| 22/12/2026 | `preguntas.html` | Respuesta sobre cambios y nombres de mantenimiento | 8, 13 |
+| 22/12/2026 | `aviso-de-privacidad.html` | Se quita el registro del diagnóstico, que está apagado | 44 |
+| 22/12/2026 | `nosotros.html` | Se quedan las iniciales; fotos y frases pendientes | 39 |
+| 22/12/2026 | `paquetes/*.pdf` | Regenerados: $10,300 y $31,400 el primer año; completa a precio fijo y sin agenda en línea | 9 |
+| 22/12/2026 | `sitemap.xml`, `robots.txt`, `_headers`, `security.txt` | Fecha, contacto sin correo personal y permisos sin la escena 3D | 40, 45 |
+| 22/12/2026 | `plantillas/img/capturas/`, `plantillas/img/mini/` | Capturas nuevas de las demos | 4, 24 |
+
+**Pruebas (22/12/2026).** Revisión automática a 390 y 1366 px de 41 vistas por ancho: sin desborde horizontal ni imágenes rotas. Las herramientas de las once demos responden sin errores. Las 20 páginas de Perla se compararon antes y después a los dos anchos: mismo texto, enlaces y alto.
+
+**Búsqueda del punto 49** (todo lo que no es de Perla):
+- `2,500`: 2 resultados, son "$12,500" (pago inicial de la Pro). También sale "72,500" en la dirección de una tipografía de dos demos.
+- `24,900`: 0. `antes $5,900`: 0.
+- `Precio sin factura`: 1, en `ventas.js`, en la parte que solo usan las páginas de Perla.
+- `póliza`: 0 en páginas. En `ventas.js` y `styles.css` queda lo que usan las páginas de Perla.
+
+## Sugerencias para Perla (22/12/2026)
+
+- **Urgente:** belleza, barbería y fonda siguen con la lista vieja ("antes $5,900", completa de $14,900 a $24,900, Crecimiento a $2,500). La vigente es $4,900 / $14,900 / $25,000 y mantenimiento de $450 / $1,500 / $3,000.
+- Sus demos sugieren la básica y enseñan la herramienta de la completa. Se puede usar la barra nueva (`demo-bar-2`) con `data-extra` en las secciones de la completa.
+- La fonda está en Puebla; el resto del sitio, en Guadalajara y Zapopan.
+- Cambiar "póliza" por "mantenimiento" y quitar "alojar por tu cuenta".
+- Sus páginas usan el menú y encabezado anteriores.
+- Los diseños por especialidad son un acierto; conviene conservarlos.
+
+---
+
 # Registro de cambios: revisión externa (rama `fase4-revision`)
 
 Formato: fecha · archivo y sección · qué cambió · por qué (punto de la lista o dato en que se basa).

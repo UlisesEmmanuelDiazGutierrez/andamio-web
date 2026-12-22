@@ -1,6 +1,5 @@
-// ===== Google Analytics 4 (apagado hasta tener el ID) =====
-// [PENDIENTE: ID de medición G-XXXXXXX] Pégalo en GA_ID y se enciende en todas las páginas del sitio nuevo y en las
-// demos de nutriólogo y psicólogo. Vacío = no se carga nada ni se manda nada.
+// ===== Google Analytics 4 =====
+// Sin ID no se carga ni se manda nada. El ID se pone en la configuración del sitio.
 // Se carga después de la página (defer + al terminar de cargar), así que nunca frena el texto ni los botones.
 // Eventos que registra:
 //   clic_whatsapp      cada botón o enlace a WhatsApp, con giro y paquete

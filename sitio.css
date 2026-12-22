@@ -1,5 +1,5 @@
 /* Andamio Estudio: estilos del sitio nuevo (inicio, precios, nosotros, preguntas, 404, aviso).
-   Va después de styles.css. Las landings de giros de Perla NO cargan este archivo. */
+   Va después de styles.css. */
 
 /* ---- Lo que se ve, se ve sin esperar animaciones ---- */
 .js-anim .reveal, .js-anim .reveal.in { opacity: 1 !important; translate: none !important; transition: none !important; }
@@ -167,37 +167,6 @@
 /* 4. Un solo interlineado para todos los títulos grandes (antes: .95 en el inicio y el heredado de 1.6 en Precios) */
 .v2 h1, .v2 .pagina-head h1, .v2 .hero-v2 h1 { line-height: 1.08; }
 
-/* 4. Encabezado del inicio con la escena 3D en la mitad derecha (recuperada de ebf7ceb) */
-.hero-v2.hero-3d {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "copy stage" "giros stage";
-  gap: 0 clamp(1.4rem, 3.4vw, 3.4rem); align-items: start;
-}
-.hero-3d .hero-copy { grid-area: copy; }
-.hero-3d .hero-giros { grid-area: giros; }
-.hero-3d .hero-stage {
-  grid-area: stage; align-self: center; position: relative; isolation: isolate; margin: 0;
-  height: clamp(340px, 40vw, 540px); border-radius: clamp(18px, 2.7vw, 30px); overflow: hidden; border: 1px solid #ccd5ff;
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(253,253,255,.98), rgba(235,238,255,.1) 67%),
-    linear-gradient(rgba(64,83,180,.07) 1px, transparent 1px) 0 0 / 26px 26px,
-    linear-gradient(90deg, rgba(64,83,180,.07) 1px, transparent 1px) 0 0 / 26px 26px,
-    linear-gradient(145deg, #f8f9ff, #e1e7ff);
-}
-.hero-3d #stack3d { cursor: default; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-3d .fallback-capas { animation: andamio-float 6s ease-in-out infinite; }
-  .hero-3d .fallback-capas::before { animation: andamio-capa-atras 5s ease-in-out infinite; }
-  .hero-3d .fallback-capas::after { animation: andamio-capa-media 5s ease-in-out infinite; }
-}
-/* En celular: debajo de los botones, más chica y fija (sin three.js). */
-@media (max-width: 799px) {
-  .hero-v2.hero-3d { grid-template-columns: 1fr; grid-template-areas: "copy" "stage" "giros"; }
-  .hero-3d .hero-stage { height: clamp(200px, 52vw, 300px); margin-top: 1.5rem; }
-  .hero-3d .stage-capas span { font-size: .68rem; padding: .25rem .45rem; }
-  .hero-3d .fallback-capas { animation: none !important; }
-  .hero-3d .fallback-capas::before, .hero-3d .fallback-capas::after { animation: none !important; }
-}
-
 /* 9. Demos del inicio: captura de celular en pantallas chicas */
 .demo-row picture { display: block; }
 @media (max-width: 600px) {
@@ -218,7 +187,7 @@
 .opt { scroll-margin: 0; }
 .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 
-/* 2 y 5. Tres paquetes y tres pólizas: un color de acento por paquete, el mismo en su póliza sugerida */
+/* 2 y 5. Un color de acento por paquete, el mismo en su mantenimiento sugerido */
 [data-acento="basica"] { --acc: var(--cobalt); --acc-claro: #DDE3FF; }
 [data-acento="completa"] { --acc: var(--signal); --acc-claro: #FFF1C7; }
 [data-acento="pro"] { --acc: var(--ink); --acc-claro: #E4E7F2; }
@@ -229,15 +198,13 @@
 .plan[data-acento="completa"].plan-featured .mini-stack i:last-child { background: #fff; }
 .plan[data-acento] .total-ano { background: var(--acc-claro); }
 .plan-featured .total-ano { background: rgba(255,255,255,.65); }
-@media (min-width: 761px) { .precio-v2 .development-plans.planes-3, .planes-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; } }
-@media (min-width: 761px) and (max-width: 1050px) { .planes-3 { grid-template-columns: 1fr 1fr; } }
 .sello-fundador .sello-t1 { font-size: 11px; letter-spacing: .08em; }
-.sello-t3 { fill: var(--signal); font: 800 13.5px/1 var(--display); letter-spacing: .04em; }
+.sello-t3 { fill: var(--signal); font: 800 11.5px/1 var(--display); letter-spacing: .02em; }
 .plan-sugiere { margin: .9rem 0 0; font-size: .95rem; }
 .plan-sugiere b { display: inline-flex; align-items: center; gap: .4rem; }
 .plan-sugiere b::before { content: ""; width: .8rem; height: .8rem; border-radius: 3px; background: var(--acc); border: 1px solid var(--ink); }
-.poliza-anual { margin: .6rem 0 0; font-size: .92rem; color: var(--ink-soft); }
-.plan-featured .poliza-anual { color: #3d3a2a; }
+.mant-anual { margin: .6rem 0 0; font-size: .92rem; color: var(--ink-soft); }
+.plan-featured .mant-anual { color: #3d3a2a; }
 
 /* 9. Barra fija de WhatsApp también en el inicio: deja espacio para que no tape el pie */
 @media (max-width: 760px) { .con-fija { padding-bottom: 76px; } }
@@ -269,3 +236,84 @@
 .camino-sec .demo-nota { margin-top: 1.25rem; }
 .plan-demo { margin: .6rem 0 0; font-weight: 700; }
 .plan-demo a { color: inherit; }
+
+/* ===== Portada con la demo de un giro ===== */
+.hero-v2.hero-demo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 5vw, 5rem); align-items: center; }
+.hero-demo .hero-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.hero-demo h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+.hero-demo .hero-giros { order: 3; width: 100%; }
+.hero-demo .hero-nota { order: 2; margin: 1rem 0 0; color: var(--ink-soft); }
+.hero-prueba { display: grid; justify-items: center; gap: 1rem; min-width: 0; padding: clamp(1.1rem, 2.5vw, 1.75rem); border-radius: 24px; background: #DDE3FF; }
+.prueba-form { width: 100%; }
+.prueba-form label { display: block; margin-bottom: .5rem; font-weight: 700; }
+.prueba-fila { display: flex; gap: .5rem; }
+.prueba-fila input { flex: 1; min-width: 0; min-height: 48px; padding: 0 .9rem; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+.prueba-fila .btn { flex: none; }
+.hero-prueba .tel-demo { position: relative; width: 280px; aspect-ratio: 9 / 15; }
+.hero-prueba .tel-demo iframe { position: absolute; inset: 0 auto auto 0; width: 390px; height: calc(100% / .6667); transform: scale(.6667); transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+.hero-prueba .tel-demo.viva iframe { opacity: 1; }
+.prueba-nota { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+@media (max-width: 899px) {
+  .hero-v2.hero-demo { grid-template-columns: minmax(0, 1fr); }
+  .hero-demo .hero-giros, .hero-demo .hero-nota { order: 0; }
+  .hero-demo .giro-chips-t { margin-top: 1.1rem; }
+  .hero-demo .giro-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: .25rem var(--gutter) .6rem; -webkit-overflow-scrolling: touch; }
+  .hero-demo .giro-chips li { flex: none; }
+  .hero-demo .actions { margin-top: 1rem; }
+}
+.solo-escritorio { display: none; }
+@media (min-width: 901px) { .solo-escritorio { display: inline; } }
+.dp-fija { transition: transform .2s ease, visibility .2s; }
+.dp-fija.apartada { transform: translateY(100%); visibility: hidden; }
+.ancla { display: block; height: 0; }
+#giros { display: block; }
+
+/* ===== Tarjetas: pago inicial, dos totales y mantenimiento ===== */
+.v2 .planes-3, .v2 .plans.policy-plans.planes-3, .v2 .precio-v2 .development-plans.planes-3 { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin-inline: auto; gap: 2.25rem; }
+@media (min-width: 1100px) { .v2 .planes-3, .v2 .plans.policy-plans.planes-3, .v2 .precio-v2 .development-plans.planes-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 1.5rem; } }
+.v2 .plan h3 { font-size: 1.55rem; line-height: 1.15; }
+.v2 .plan .badge { white-space: normal; max-width: calc(100% - 2rem); text-align: center; line-height: 1.25; }
+.pago-inicial { margin: 1.1rem 0 .5rem; font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.v2 .price.price-doble { margin: 0 0 .8rem; font: 700 1.15rem/1.4 var(--body); letter-spacing: 0; font-variation-settings: normal; }
+.price-doble span { white-space: nowrap; }
+.v2 .price-note, .plan-featured .price-note { font-size: 1rem; }
+.mant-linea { margin: 1rem 0; padding: .7rem .85rem; border-radius: 12px; background: var(--acc-claro, var(--paper)); font-size: 1rem; line-height: 1.45; color: var(--ink); }
+.plan-featured .mant-linea { background: rgba(255,255,255,.65); }
+.v2 .plan > .btn { margin-top: 0; }
+.opcional { align-self: flex-start; margin: 0 0 .5rem; padding: .25rem .7rem; border: 2px solid var(--ink); border-radius: 8px; font-weight: 700; font-size: .95rem; background: #fff; color: var(--ink); }
+.v2 .plan-medida { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; }
+.demo-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) { .demo-row-2 { grid-template-columns: 1fr; } }
+.report-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+/* Para qué sirve, calculadora y reglas de pago */
+.para-que { margin-top: clamp(2rem, 5vw, 3.5rem); padding-top: 1.5rem; border-top: 2px solid var(--ink); }
+.para-que h3 { font-size: 1.5rem; }
+.para-que ul { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.para-que h4 { margin: 0 0 .3rem; font-size: 1.1rem; }
+.para-que li p { color: var(--ink-soft); }
+@media (max-width: 860px) { .para-que ul { grid-template-columns: 1fr; } }
+.calc-plan { display: grid; gap: .3rem; margin: .4rem 0 0; padding: 0; border: 0; }
+.calc-plan legend { padding: 0; font-weight: 600; }
+.calc-plan label { display: flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 500; cursor: pointer; }
+.calc-plan input { width: 20px; height: 20px; accent-color: var(--cobalt); }
+.debes-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2.5rem; margin: 1.5rem 0 0; }
+.debes-lista > div { padding-top: .9rem; border-top: 2px solid var(--ink); }
+.debes-lista dt { font-weight: 700; font-size: 1.1rem; }
+.debes-lista dd { margin: .3rem 0 0; color: var(--ink-soft); }
+@media (max-width: 700px) { .debes-lista { grid-template-columns: 1fr; } }
+.legal-v2 h3 { font-size: 1.1rem; margin-top: 1.4rem; }
+.legal-v2 .scroll-x { max-width: calc(100vw - 2 * var(--gutter)); }
+@media (prefers-reduced-motion: reduce) { .dp-fija, .hero-prueba .tel-demo iframe { transition: none; } }
+
+.v2 .plan ul { align-content: start; }
+.v2 .plan > .mant-linea { margin-top: auto; }
+.v2 .plan .plan-time { margin-bottom: 1rem; }
+.v2 .plan .plan-demo, .v2 .plan .plan-sugiere { margin-bottom: 1rem; }
+.v2 .policy-plans .price.price-doble { margin-top: 1rem; }
+.v2 .policy-section { margin-top: 0; }
+.v2 .policy-section .report { margin-inline: auto; }
+.v2 .report figcaption span { color: var(--ink); }
+.v2 .nav .btn-small { gap: .28em; }
+.v2 .btn { text-align: center; }
+@media (max-width: 1099px) { .v2 .planes-3 .plan-featured { padding-top: 2.6rem; } }
