@@ -19,7 +19,9 @@
 (function () {
   var heroe = document.querySelector('[data-heroe]'), barra = document.querySelector('.dp-fija');
   if (!heroe || !barra || !('IntersectionObserver' in window)) return;
+  barra.style.transition = 'none';   // al abrir ya está fuera, sin verse pasar
   barra.classList.add('apartada');
+  setTimeout(function () { barra.style.transition = ''; }, 300);
   new IntersectionObserver(function (es) { barra.classList.toggle('apartada', es[0].isIntersecting); }).observe(heroe);
 })();
 
@@ -54,7 +56,7 @@
   }
   function elegir() {
     var g = giro.value, texto = giro.options[giro.selectedIndex].text;
-    form.action = 'plantillas/' + g + '.html';
+    form.action = 'plantillas/' + g;
     campo.placeholder = 'Ej. ' + (EJEMPLOS[g] || 'Tu negocio');
     foto.src = 'plantillas/img/capturas/' + g + '-celular.webp?v=2';
     foto.alt = 'Demo de página para ' + texto.toLowerCase() + ' vista en un celular';
@@ -79,3 +81,15 @@ document.querySelectorAll('[data-busca]').forEach(function (form) {
   form.addEventListener('submit', function (e) { e.preventDefault(); pintar(); ir.click(); });
   pintar();
 });
+
+// Secciones que se abren (Precios): un enlace con ancla abre la suya
+(function () {
+  function abrir() {
+    var id = decodeURIComponent(location.hash.slice(1)), destino = id && document.getElementById(id), caja = destino && destino.closest('details');
+    if (!caja || caja.open) return;
+    caja.open = true;
+    destino.scrollIntoView();
+  }
+  addEventListener('hashchange', abrir);
+  abrir();
+})();

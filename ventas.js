@@ -2,8 +2,9 @@
 // Precios en pesos mexicanos, sin IVA. Con factura se suma el 16%.
 
 // Precio de fundador. Al llegar tomados a 5 (o con activo en false) todo el sitio muestra solo el precio normal.
-// tomados y fecha se llenan desde la configuración del sitio; sin esos datos no se muestra cuántos lugares quedan.
-const FUNDADOR = { activo: true, lugares: 5, tomados: 2, fecha: '22 de diciembre de 2026' };
+// OJO: tomados solo sube (y los lugares libres bajan) cuando un cliente PAGA SU ANTICIPO. Ni pláticas ni cotizaciones cuentan.
+// Al cambiarlo, actualiza también la fecha y vuelve a generar el sitio y los PDF: todo lo demás lee esta línea.
+const FUNDADOR = { activo: true, lugares: 5, tomados: 0, fecha: '22 de diciembre de 2026' };
 const PRECIOS = {
   Basica: { pagina: 5900, fundador: 4900 },     // con FUNDADOR.activo se cobra el de fundador
   Completa: { pagina: 14900, hasta: 24900 },    // el precio final depende de secciones y funciones
@@ -50,6 +51,7 @@ const sitioNuevo = () => document.documentElement.dataset.sitio === '2';
 
 // Total del primer año: página + 12 meses de póliza. El primer mes de Presencia va incluido en la página (se cobran 11).
 function totalPrimerAno(clave) {
+  if (clave.includes(':')) return pesos(totalCon(...clave.split(':')));   // paquete:mantenimiento
   if (!clave.includes('+')) return pesos(conIva(totalAnoV2(clave)));   // sitio nuevo: paquete con su póliza sugerida
   const [pagina, poliza] = clave.split('+');
   const meses = poliza === 'Presencia' ? PRESENCIA * 11 : POLIZA * 12;
@@ -87,8 +89,35 @@ function bloquePrecioV2(paquete) {
   }
   return partes;
 }
+const lugaresLibres = () => FUNDADOR.lugares - FUNDADOR.tomados;
 const textoQuedan = () => (fundadorVigente() && FUNDADOR.tomados != null && FUNDADOR.fecha
-  ? `${FUNDADOR.lugares - FUNDADOR.tomados === 1 ? 'Queda' : 'Quedan'} ${FUNDADOR.lugares - FUNDADOR.tomados} de ${FUNDADOR.lugares}, al ${FUNDADOR.fecha}.` : '');
+  ? `${lugaresLibres() === 1 ? 'Queda 1 lugar' : `Quedan ${lugaresLibres()} lugares`} de ${FUNDADOR.lugares}, al ${FUNDADOR.fecha}.` : '');
+// Tarjeta del sitio (cajas .caja-total): el total en grande y lo demás en chico. aviso: lugares de fundador, solo en la tarjeta de la Básica.
+function bloqueTotal(paquete, aviso) {
+  const mensual = MENSUALES_V2.includes(paquete);
+  const n = precioPaqueteV2(paquete);
+  const conF = pesos(Math.round(n * (1 + IVA)));
+  const partes = [
+    el('p', { class: 'precio-total' }, pesos(n), mensual ? el('small', {}, ' al mes') : null),
+    el('p', { class: 'precio-chico' }, `${mensual ? '' : `Empiezas con ${pesos(n / 2)} y pagas ${pesos(n / 2)} al entregar. `}Con factura, ${conF}${mensual ? ' al mes' : ''}.`),
+  ];
+  if (paquete === 'Basica' && fundadorVigente()) {
+    partes.push(el('p', { class: 'precio-chico' }, `Precio de fundador para nuestros primeros ${FUNDADOR.lugares} clientes. A partir del ${FUNDADOR.lugares + 1}, ${pesos(PRECIOS.Basica.pagina)}. A cambio, nos dejas mostrar tu página como ejemplo.`));
+    if (aviso && textoQuedan()) {
+      const puntos = Array.from({ length: FUNDADOR.lugares }, (_, i) => el('i', { class: i < FUNDADOR.tomados ? 'tomado' : null }));
+      partes.push(el('p', { class: 'quedan-lugares' }, el('span', { class: 'lugares-puntos', 'aria-hidden': 'true' }, puntos), el('span', {}, textoQuedan())));
+    }
+  }
+  return partes;
+}
+// Total del primer año: página + 12 meses de mantenimiento (Al día trae un mes incluido en la completa).
+const totalCon = (p, m) => precioPaqueteV2(p) + V2[m] * (12 - (p === 'Completa' ? MES_INCLUIDO[m] : 0));
+const textoPrimerAno = (p) => {
+  const base = `${pesos(totalCon(p, 'PolBasica'))} con mantenimiento En línea`;
+  if (p === 'Completa') return `${base} o ${pesos(totalCon(p, 'Presencia'))} con Al día (el primer mes de Al día va incluido).`;
+  if (p === 'Pro') return `${base} o ${pesos(totalCon(p, 'Crecimiento'))} con Promoción.`;
+  return `${base}.`;
+};
 const textoMantenimiento = (p) => `Mantenimiento opcional: ${pesos(V2[SUGERIDA[p]])} al mes. Con él, tu primer año suma ${pesos(totalAnoV2(p))}.`;
 
 function bloquePrecio(paquete) {
@@ -145,7 +174,7 @@ function pintarPrecios() {
     const paquete = card.dataset.paquete;
     const caja = card.querySelector('.price-box');
     if (!caja || !NOMBRES[paquete]) return;
-    caja.replaceChildren(...bloquePrecio(paquete));
+    caja.replaceChildren(...(caja.classList.contains('caja-total') && paquete !== 'Medida' ? bloqueTotal(paquete, true) : bloquePrecio(paquete)));
     // el botón manda por WhatsApp lo mismo que el cliente está viendo
     const btn = card.querySelector('[data-wa]');
     const nicho = document.body.dataset.nicho;   // páginas por giro: la póliza y los paquetes dicen para quién son
@@ -159,6 +188,7 @@ function pintarPrecios() {
   });
   document.querySelectorAll('[data-fundador]').forEach((n) => { n.hidden = !fundadorVigente(); });
   document.querySelectorAll('[data-mantenimiento]').forEach((n) => { n.textContent = textoMantenimiento(n.dataset.mantenimiento); });
+  document.querySelectorAll('[data-primer-ano]').forEach((n) => { n.textContent = textoPrimerAno(n.dataset.primerAno); });
   document.querySelectorAll('[data-quedan]').forEach((n) => { n.textContent = textoQuedan(); n.hidden = !textoQuedan(); });
   document.querySelectorAll('[data-precio-basica]').forEach((n) => { n.textContent = pesos(conIva(precioBasica())); });
   document.querySelectorAll('[data-precio-lista]').forEach((n) => { n.textContent = pesos(conIva(PRECIOS.Basica.pagina)); });
@@ -276,6 +306,13 @@ function prepararFactura() {
   });
 }
 
+// Gimnasio: 21 mensualidades son 2 socios si se quedan los 12 meses.
+function sociosDe(unidad, mensualidades) {
+  if (unidad !== 'mensualidad') return '';
+  const n = Math.ceil(mensualidades / 12);
+  return ` (${n.toLocaleString('es-MX')} ${n === 1 ? 'socio' : 'socios'}, si se ${n === 1 ? 'queda' : 'quedan'} los 12 meses)`;
+}
+
 // ---- Calculadora de las páginas de giro: ¿cuántas ventas pagan tu página? ----
 function prepararCalcPacientes() {
   const f = document.getElementById('calc-pacientes');
@@ -294,7 +331,7 @@ function prepararCalcPacientes() {
         const p = f.elements.plan && f.elements.plan.value === 'Completa' ? 'Completa' : 'Basica';
         const anual = totalAnoV2(p);
         const m = Math.ceil(anual / consulta);
-        out.textContent = `Con una ganancia de ${pesos(consulta)} por ${f.dataset.unidad}, necesitas ${m.toLocaleString('es-MX')} ${m === 1 ? f.dataset.unidad : f.dataset.unidades} en todo el año para cubrir ${pesos(anual)}: la ${NOMBRES_V2[p]} más ${mesesCobradosV2(p)} meses de ${NOMBRES_V2[SUGERIDA[p]]}${MES_INCLUIDO[SUGERIDA[p]] ? ' (el primero va incluido)' : ''}.`;
+        out.textContent = `Con una ganancia de ${pesos(consulta)} por ${f.dataset.unidad}, necesitas ${m.toLocaleString('es-MX')} ${m === 1 ? f.dataset.unidad : f.dataset.unidades} en todo el año${sociosDe(f.dataset.unidad, m)} para cubrir ${pesos(anual)}: la ${NOMBRES_V2[p]} más ${mesesCobradosV2(p)} meses de ${NOMBRES_V2[SUGERIDA[p]]}${MES_INCLUIDO[SUGERIDA[p]] ? ' (el primero va incluido)' : ''}.`;
         return;
       }
       if ('conPoliza' in f.dataset) {
@@ -415,7 +452,7 @@ function pintarResultado() {
   const nombreGiro = giro === 'otro' && resultado.otroGiro ? resultado.otroGiro : nombreBase;
   // Giros sin demo todavía (4.º dato de GIROS): el botón lleva a su página de venta.
   const sinDemo = GIROS[giro][3];
-  const demo = sinDemo || `plantillas/${giro}.html?negocio=${encodeURIComponent(negocio)}${TEMAS[tema] ? `&tema=${tema}` : ''}${sitioNuevo() && CON_PAQUETE.has(giro) ? `&paquete=${{ Basica: 'basica', Pro: 'pro' }[paquete] || 'completa'}` : ''}`;
+  const demo = sinDemo || `plantillas/${giro}?negocio=${encodeURIComponent(negocio)}${TEMAS[tema] ? `&tema=${tema}` : ''}${sitioNuevo() && CON_PAQUETE.has(giro) ? `&paquete=${{ Basica: 'basica', Pro: 'pro' }[paquete] || 'completa'}` : ''}`;
   const resumen = [
     'Hola, hice el diagnóstico en su página:',
     `• Negocio: ${negocio} (${nombreGiro})`,
@@ -438,10 +475,11 @@ function pintarResultado() {
     el('p', {}, paquete === 'Medida'
       ? 'Una tienda con carrito y pagos en línea, o una app, se cotiza según lo que necesites. Te respondemos con un precio cerrado antes de empezar.'
       : `Tu página trae ${trae}, botón de WhatsApp, mapa y horarios.${extra}`),
-    ...bloquePrecio(paquete),
-    sitioNuevo() && SUGERIDA[paquete] ? el('p', { class: 'mant-linea' }, textoMantenimiento(paquete)) : null,
+    ...(SUGERIDA[paquete] ? bloqueTotal(paquete, false) : bloquePrecio(paquete)),
+    SUGERIDA[paquete] ? el('p', { class: 'primer-ano-linea' }, el('b', {}, 'Primer año, sin factura: '), textoPrimerAno(paquete)) : null,
+    paquete === 'Pro' ? el('p', { class: 'precio-chico' }, 'La Pro todavía no tiene demo en línea: abrimos la de la completa y te explicamos la agenda en una llamada de 20 minutos.') : null,
     el('div', { class: 'diag-actions' },
-      el('a', { class: 'btn', href: demo, onclick: () => registrarProspecto({ ...datos, accion: 'demo' }) }, giro === 'otro' ? 'Ver todos los giros' : sinDemo ? `Ver la página para ${nombreGiro.toLowerCase()}s` : 'Ver mi demo'),
+      el('a', { class: 'btn', href: demo, onclick: () => registrarProspecto({ ...datos, accion: 'demo' }) }, giro === 'otro' ? 'Ver todos los giros' : sinDemo ? `Ver la página para ${nombreGiro.toLowerCase()}s` : paquete === 'Pro' ? 'Ver la demo de la completa' : 'Ver mi demo'),
       el('a', { class: 'btn btn-ghost', href: `https://wa.me/${wa}?text=${encodeURIComponent(resumen)}`, target: '_blank', rel: 'noopener', onclick: () => registrarProspecto({ ...datos, accion: 'whatsapp' }) }, 'Enviarles esto por WhatsApp'),
       el('button', { type: 'button', class: 'diag-again', onclick: reiniciar }, 'Hacer el diagnóstico otra vez'),
     ),
@@ -572,6 +610,8 @@ prepararCalcPacientes();
 // Temporada: [data-hasta] se oculta desde esa fecha y [data-desde] aparece desde esa fecha (hora de CDMX).
 (function () {
   var hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
+  // Título de temporada: un solo H1 que cambia a data-despues en la fecha data-cambia
+  document.querySelectorAll('[data-cambia]').forEach(function (el) { if (hoy >= el.dataset.cambia) el.textContent = el.dataset.despues; });
   document.querySelectorAll('[data-hasta]').forEach(function (el) { if (hoy >= el.dataset.hasta) el.hidden = true; });
   document.querySelectorAll('[data-desde]').forEach(function (el) { if (hoy >= el.dataset.desde) el.hidden = false; });
 })();

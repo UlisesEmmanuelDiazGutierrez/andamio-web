@@ -949,7 +949,10 @@ document.querySelectorAll('.dc-ba').forEach((box) => {
     Object.entries(cambios).forEach(([k, v]) => (v ? u.searchParams.set(k, v) : u.searchParams.delete(k)));
     return u;
   };
-  const poner = () => enlaces.forEach((a) => { a.href = direccion({ paquete: a.dataset.paq }).href; });
+  // La de $14,900 abre en lo que solo trae esa versión: su herramienta
+  const extra = document.querySelector('main section.tool[data-extra][id]') || document.querySelector('main section[data-extra][id]');
+  const poner = () => enlaces.forEach((a) => { a.href = direccion({ paquete: a.dataset.paq }).href + (a.dataset.paq === 'completa' && extra ? `#${extra.id}` : ''); });
+  if (paquete === 'completa' && extra && location.hash === `#${extra.id}`) addEventListener('load', () => extra.scrollIntoView());
   enlaces.forEach((a) => a.toggleAttribute('aria-current', a.dataset.paq === paquete));
   enlaces.forEach((a) => { if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'true'); });
   poner();
@@ -960,7 +963,7 @@ document.querySelectorAll('.dc-ba').forEach((box) => {
     const p = document.createElement('p');
     p.className = 'db-pro';
     p.setAttribute('role', 'note');
-    p.textContent = 'La Pro agrega agenda en línea.';
+    p.textContent = 'Esta es la demo de la completa. La Pro agrega agenda en línea y todavía no tiene demo.';
     panel.after(p);
   }
 

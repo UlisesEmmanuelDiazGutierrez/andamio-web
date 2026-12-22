@@ -15,5 +15,5 @@
 /veterinarias         /plantillas/giros/veterinaria         301
 /talleres-mecanicos   /plantillas/giros/taller-mecanico     301
 /giros                /plantillas/                          301
-# La 404 usa <base href="/andamio-web/"> para funcionar también en GitHub Pages; en Cloudflare esa carpeta no existe.
+# Direcciones viejas de GitHub Pages, con la carpeta /andamio-web/.
 /andamio-web/*        /:splat                               301

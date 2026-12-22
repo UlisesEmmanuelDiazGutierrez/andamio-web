@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="sitio.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="sitio.css?v=7">
 </head>
 <body class="v2">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -39,11 +39,11 @@
     <nav id="menu" aria-label="Principal">
       <a href="./#demos">Demos</a>
       <a href="plantillas/">Todos los giros</a>
-      <a href="precios.html" aria-current="page">Precios</a>
-      <a href="nosotros.html">Nosotros</a>
-      <a href="preguntas.html">Preguntas</a>
+      <a href="precios" aria-current="page">Precios</a>
+      <a href="nosotros">Nosotros</a>
+      <a href="preguntas">Preguntas</a>
     </nav>
-    <a class="btn btn-small" data-evento="cotizar" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros.html#contacto">Cotizar<span class="solo-escritorio"> por WhatsApp</span></a>
+    <a class="btn btn-small" data-evento="cotizar" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros#contacto">Cotizar<span class="solo-escritorio"> por WhatsApp</span></a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
       <svg class="barras" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -54,34 +54,19 @@
     <section class="pagina-head">
       <p class="migas"><a href="./">Inicio</a> / Precios</p>
       <h1>Precios de páginas web, sin letras chiquitas</h1>
-      <p>Tres paquetes, tres mantenimientos opcionales y cuánto suma tu primer año. En pesos mexicanos.</p>
-      <p class="lugares" data-fundador><span class="lugares-puntos" aria-hidden="true"><i class="tomado"></i><i class="tomado"></i><i></i><i></i><i></i></span><span><strong>Quedan 3 lugares de 5 a $4,900.</strong> Del sexto cliente en adelante, $5,900. Al 22 de diciembre de 2026.</span></p>
+      <p>Pago único: 50% para empezar y 50% al entregar. En pesos mexicanos.</p>
     </section>
 
     <section id="paquetes" class="pricing">
-      <div class="section-head">
-        <h2>Tu página</h2>
-        <p>Pagas <strong>50% para empezar</strong> y <strong>50% al entregar</strong>, con contrato simple. Cada tarjeta dice el total sin factura y con factura.</p>
-      </div>
-      <div class="pricing-tools">
-        <p class="guarantee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><strong>Pruebas una demo con el nombre de tu negocio antes de pagar.</strong> La demo inicial es gratis y, si no contratas, no pagas nada.</span></p>
-      </div>
-      <div class="all-include">
-        <h3>Todos los paquetes incluyen</h3>
-        <ul>
-          <li>Diseño hecho para celular</li>
-          <li>Botón de WhatsApp, mapa y horarios</li>
-          <li>Alta en Google Maps al entregar</li>
-          <li>Textos escritos contigo a partir de la primera llamada</li>
-        </ul>
-      </div>
+      <h2 class="oculto">Los tres paquetes</h2>
       <div class="plans development-plans planes-3">
         <article data-paquete="Basica" class="plan" data-acento="basica">
           <svg class="sello sello-fundador" viewBox="0 0 100 100" role="img" aria-label="Precio de fundador"><polygon class="sello-borde" points="50.0,2.0 56.2,6.9 63.5,3.9 68.1,10.4 76.0,9.6 78.5,17.1 86.3,18.6 86.6,26.5 93.7,30.1 91.7,37.7 97.5,43.2 93.5,50.0 97.5,56.8 91.7,62.3 93.7,69.9 86.6,73.5 86.3,81.4 78.5,82.9 76.0,90.4 68.1,89.6 63.5,96.1 56.2,93.1 50.0,98.0 43.8,93.1 36.5,96.1 31.9,89.6 24.0,90.4 21.5,82.9 13.7,81.4 13.4,73.5 6.3,69.9 8.3,62.3 2.5,56.8 6.5,50.0 2.5,43.2 8.3,37.7 6.3,30.1 13.4,26.5 13.7,18.6 21.5,17.1 24.0,9.6 31.9,10.4 36.5,3.9 43.8,6.9"/><circle class="sello-aro" cx="50" cy="50" r="38"/><text class="sello-t1" x="50" y="46" text-anchor="middle">PRECIO DE</text><text class="sello-t3" x="50" y="62" text-anchor="middle">FUNDADOR</text></svg>
           <div class="mini-stack" style="--n:1" aria-hidden="true"><i></i></div>
           <h3>Básica: que te encuentren</h3>
-          <p class="plan-for">Una página con WhatsApp, Google Maps y lo esencial de tu giro.</p>
-          <div class="price-box"><p class="pago-inicial">Empiezas con $2,450 y pagas $2,450 al entregar.</p><p class="price price-doble"><span>$4,900</span> · <span>con factura $5,684</span></p><p class="price-note">Precio de fundador para nuestros primeros 5 clientes. A partir del 6, $5,900. A cambio, nos dejas mostrar tu página como ejemplo.</p><p class="price-note quedan">Quedan 3 de 5, al 22 de diciembre de 2026.</p></div>
+          <p class="para-ti">Para ti si hoy solo tienes Facebook o WhatsApp y quieres que te encuentren en Google.</p>
+          <div class="price-box caja-total"><p class="precio-total">$4,900</p><p class="precio-chico">Empiezas con $2,450 y pagas $2,450 al entregar. Con factura, $5,684.</p><p class="precio-chico">Precio de fundador para nuestros primeros 5 clientes. A partir del 6, $5,900. A cambio, nos dejas mostrar tu página como ejemplo.</p><p class="quedan-lugares"><span class="lugares-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Quedan 5 lugares de 5, al 22 de diciembre de 2026.</span></p></div>
+          <p class="primer-ano-linea"><b>Primer año, sin factura:</b> <span data-primer-ano="Basica">$10,300 con mantenimiento En línea.</span></p>
           <ul>
             <li>Una sección larga con todo lo de tu negocio</li>
             <li>Botón de WhatsApp con mensaje listo</li>
@@ -89,41 +74,159 @@
             <li>Tus servicios con precio</li>
           </ul>
           <p class="plan-time">Entrega en 7 días hábiles</p>
-          <p class="plan-sugiere">Mantenimiento sugerido: <b>En línea</b></p>
-          <p class="mant-linea" data-mantenimiento="Basica">Mantenimiento opcional: $450 al mes. Con él, tu primer año suma $10,300.</p>
-          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa la página básica." href="nosotros.html#contacto">Quiero la básica</a>
+          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa la página básica." href="nosotros#contacto">Quiero la básica</a>
         </article>
         <article data-paquete="Completa" class="plan plan-featured" data-acento="completa">
           <p class="badge">Recomendada si quieres recibir pedidos o citas</p>
           <div class="mini-stack" style="--n:3" aria-hidden="true"><i></i><i></i><i></i></div>
           <h3>Completa: que te pidan por WhatsApp</h3>
-          <p class="plan-for">Varias secciones y la herramienta de la demo de tu giro.</p>
-          <div class="price-box"><p class="pago-inicial">Empiezas con $7,450 y pagas $7,450 al entregar.</p><p class="price price-doble"><span>$14,900</span> · <span>con factura $17,284</span></p></div>
+          <p class="para-ti">Para ti si todo el día contestas lo mismo: precios, horarios y citas.</p>
+          <div class="price-box caja-total"><p class="precio-total">$14,900</p><p class="precio-chico">Empiezas con $7,450 y pagas $7,450 al entregar. Con factura, $17,284.</p></div>
+          <p class="primer-ano-linea"><b>Primer año, sin factura:</b> <span data-primer-ano="Completa">$20,300 con mantenimiento En línea o $31,400 con Al día (el primer mes de Al día va incluido).</span></p>
           <ul>
             <li class="plan-base">Todo lo de la básica, más:</li>
             <li>Varias secciones y más contenido</li>
             <li>La herramienta de tu giro (horario, cotizador, calculadora…), que te manda cada solicitud por WhatsApp</li>
           </ul>
+          <figure class="wa-ejemplo"><figcaption>Así te llega a tu WhatsApp <b class="tag-ejemplo">Ejemplo</b></figcaption><p>Hola, quiero mi clase gratis de Funcional, Lun a las 6:00.</p></figure>
           <p class="plan-time">Entrega desde 14 días hábiles</p>
-          <p class="plan-sugiere">Mantenimiento sugerido: <b>Al día</b></p>
-          <p class="mant-linea" data-mantenimiento="Completa">Mantenimiento opcional: $1,500 al mes. Con él, tu primer año suma $31,400.</p>
-          <a class="btn" data-wa="Hola, Andamio Estudio. Me interesa la página completa." href="nosotros.html#contacto">Quiero la completa</a>
+          <a class="btn" data-wa="Hola, Andamio Estudio. Me interesa la página completa." href="nosotros#contacto">Quiero la completa</a>
         </article>
         <article data-paquete="Pro" class="plan" data-acento="pro">
           <div class="mini-stack" style="--n:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <h3>Pro: que aparten solos</h3>
-          <p class="plan-for">Todo lo de la completa, más agenda o reservas en línea.</p>
-          <div class="price-box"><p class="pago-inicial">Empiezas con $12,500 y pagas $12,500 al entregar.</p><p class="price price-doble"><span>$25,000</span> · <span>con factura $29,000</span></p></div>
+          <p class="para-ti">Para ti si quieres que tus clientes aparten solos, aunque estés atendiendo.</p>
+          <div class="price-box caja-total"><p class="precio-total">$25,000</p><p class="precio-chico">Empiezas con $12,500 y pagas $12,500 al entregar. Con factura, $29,000.</p></div>
+          <p class="primer-ano-linea"><b>Primer año, sin factura:</b> <span data-primer-ano="Pro">$30,400 con mantenimiento En línea o $61,000 con Promoción.</span></p>
           <ul>
             <li class="plan-base">Todo lo de la completa, más:</li>
             <li>Agenda o reservas en línea</li>
           </ul>
           <p class="plan-time">Plazo según el alcance, por escrito antes de empezar</p>
-          <p class="plan-sugiere">Mantenimiento sugerido: <b>con Promoción</b></p>
-          <p class="mant-linea" data-mantenimiento="Pro">Mantenimiento opcional: $3,000 al mes. Con él, tu primer año suma $61,000.</p>
-          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa la página Pro." href="nosotros.html#contacto">Quiero la Pro</a>
+          <p class="sin-demo">Todavía no tiene demo en línea. Te la explicamos en una llamada de 20 minutos.</p>
+          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa la página Pro." href="nosotros#contacto">Quiero la Pro</a>
         </article>
       </div>
+      <div class="notas-planes">
+        <p><strong>Empieza con la Básica. Si creces, pagas solo la diferencia.</strong></p>
+        <p>Sin mantenimiento, tú pagas tu dominio y tu hosting.</p>
+      </div>
+      <p class="garantia-fecha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Si nos atrasamos, te regresamos tu anticipo completo o te descontamos $200 por cada día hábil. Tú escoges.</strong> Aplica cuando el atraso es por causa nuestra.</span></p>
+    </section>
+
+    <!-- Lo que se consulta después de elegir: cerrado, pero siempre en el HTML. sitio.js abre la sección del ancla. -->
+    <section class="temas">
+      <details class="tema" id="mantenimiento">
+        <summary><h2>Mantenimiento mensual</h2><span>Opcional, desde $450 al mes</span></summary>
+        <div class="tema-in">
+      <p>Se paga por adelantado cada mes o en un solo pago al año.</p>
+      <div class="plans policy-plans planes-3">
+        <article data-paquete="PolBasica" class="plan" data-acento="basica">
+          <p class="opcional">Opcional</p>
+          <h3>En línea</h3>
+          <p class="plan-for">Tu página en línea, segura y respaldada. No incluye cambios de contenido. Cada hora de cambios cuesta $450.</p>
+          <div class="price-box caja-total"><p class="precio-total">$450<small> al mes</small></p><p class="precio-chico">Con factura, $522 al mes.</p></div>
+          <p class="mant-anual">O $4,500 al año: ahorras $900</p>
+          <ul>
+            <li>Dominio y hosting a tu nombre</li>
+            <li>Certificado de seguridad SSL</li>
+            <li>Copias de seguridad</li>
+            <li>Revisamos que tu página siga en línea</li>
+            <li>Revisión mensual de velocidad</li>
+          </ul>
+          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa el mantenimiento En línea." href="nosotros#contacto">Quiero el mantenimiento En línea</a>
+        </article>
+        <article data-paquete="Presencia" class="plan plan-featured" data-acento="completa">
+          <p class="opcional">Opcional</p>
+          <h3>Al día</h3>
+          <p class="plan-for">Cambiamos lo que nos pidas y te decimos cuántas personas te vieron y cuántas te escribieron.</p>
+          <div class="price-box caja-total"><p class="precio-total">$1,500<small> al mes</small></p><p class="precio-chico">Con factura, $1,740 al mes.</p></div>
+          <p class="mant-anual">O $15,000 al año: ahorras $3,000</p>
+          <ul>
+            <li class="plan-base">Todo lo de En línea, más:</li>
+            <li>Cambios de textos, fotos, precios y horarios</li>
+            <li>Tu perfil de Google al día</li>
+            <li>Soporte por WhatsApp</li>
+            <li>Reporte mensual de visitas y clics a WhatsApp</li>
+          </ul>
+          <a class="btn" data-wa="Hola, Andamio Estudio. Me interesa el mantenimiento Al día." href="nosotros#contacto">Quiero el mantenimiento Al día</a>
+        </article>
+        <article data-paquete="Crecimiento" class="plan" data-acento="pro">
+          <p class="opcional">Opcional</p>
+          <h3>con Promoción</h3>
+          <p class="plan-for">Para que más personas conozcan tu negocio cada mes.</p>
+          <div class="price-box caja-total"><p class="precio-total">$3,000<small> al mes</small></p><p class="precio-chico">Con factura, $3,480 al mes.</p></div>
+          <p class="mant-anual">O $30,000 al año: ahorras $6,000</p>
+          <ul>
+            <li class="plan-base">Todo lo de Al día, más:</li>
+            <li>Publicaciones o anuncios cada mes, según lo acordado</li>
+            <li>Reporte con recomendaciones de mejora</li>
+            <li>Soporte prioritario</li>
+          </ul>
+          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa el mantenimiento con Promoción." href="nosotros#contacto">Quiero el mantenimiento con Promoción</a>
+        </article>
+      </div>
+      <p class="policy-note"><strong>Si no lo contratas, te entregamos tus archivos y tú pagas tu dominio y tu hosting.</strong> Los tres incluyen hosting y dominio, sin cobro anual aparte. El primer mes de Al día va incluido en el precio de la página completa; En línea y con Promoción se cobran desde el primer mes.</p>
+
+      <figure class="report" id="reporte">
+        <figcaption><span>Así es el reporte mensual que recibes con Al día o con Promoción</span><b class="tag-ejemplo">Ejemplo</b></figcaption>
+        <ul class="report-stats report-2">
+          <li><strong>312</strong><span>visitas a tu página</span></li>
+          <li><strong>41</strong><span>clics al botón de WhatsApp</span></li>
+        </ul>
+        <p class="report-note">Ejemplo ilustrativo. No son cifras de un cliente real.</p>
+      </figure>
+        </div>
+      </details>
+      <details class="tema" id="primer-ano">
+        <summary><h2>Cuánto suma tu primer año</h2><span>Página más mantenimiento, en un solo número</span></summary>
+        <div class="tema-in">
+      <div class="scroll-x">
+        <table class="tabla-ano">
+          <thead><tr><th scope="col">Paquete</th><th scope="col">Mantenimiento</th><th scope="col">Meses que pagas</th><th scope="col">Total del primer año</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Página básica</th><td>En línea</td><td>12 meses</td><td><strong data-total-ano="Basica:PolBasica">$10,300</strong></td></tr>
+            <tr><th scope="row">Página completa</th><td>En línea</td><td>12 meses</td><td><strong data-total-ano="Completa:PolBasica">$20,300</strong></td></tr>
+            <tr><th scope="row">Página completa</th><td>Al día</td><td>11 meses (el primero va incluido)</td><td><strong data-total-ano="Completa:Presencia">$31,400</strong></td></tr>
+            <tr><th scope="row">Página Pro</th><td>En línea</td><td>12 meses</td><td><strong data-total-ano="Pro:PolBasica">$30,400</strong></td></tr>
+            <tr><th scope="row">Página Pro</th><td>con Promoción</td><td>12 meses</td><td><strong data-total-ano="Pro:Crecimiento">$61,000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-note">Página más mantenimiento, sin factura. <span data-fundador>La básica va con precio de fundador; desde el cliente 6 cuesta $5,900.</span> Con pago anual del mantenimiento, el total baja.</p>
+        </div>
+      </details>
+      <details class="tema" id="incluyen">
+        <summary><h2>Lo que incluyen todos los paquetes</h2><span>Diseño, WhatsApp, mapa y textos</span></summary>
+        <div class="tema-in">
+        <ul class="lista-simple">
+          <li>Diseño hecho para celular</li>
+          <li>Botón de WhatsApp, mapa y horarios</li>
+          <li>Alta en Google Maps al entregar</li>
+          <li>Textos escritos contigo a partir de la primera llamada</li>
+        </ul>
+      <p>La demo inicial con el nombre de tu negocio es gratis y, si no contratas, no pagas nada.</p>
+        </div>
+      </details>
+      <details class="tema" id="debes-saber">
+        <summary><h2>Reglas de pago y cancelación</h2><span>Atrasos, cancelaciones y reembolsos</span></summary>
+        <div class="tema-in">
+      <p>Las reglas completas están en los <a href="terminos">términos del servicio</a>.</p>
+      <dl class="debes-lista">
+        <div><dt>Si te atrasas en un pago</dt><dd>Los primeros 5 días no hay recargo. Desde el sexto día se suma el 10% del pago atrasado.</dd></div>
+        <div><dt>Si pasan 15 días</dt><dd>La página se suspende. Reactivarla cuesta $250, además de lo que se deba.</dd></div>
+        <div><dt>Si quieres cancelar el mantenimiento</dt><dd>Nos avisas con un mes de anticipación y te entregamos tus archivos y el acceso a tu dominio.</dd></div>
+        <div><dt>Reembolsos</dt><dd>Si no te entregamos en la fecha del contrato por causa nuestra, tú escoges: te descontamos $200 por cada día hábil de atraso o te regresamos tu anticipo completo. Si cancelas tú cuando ya empezamos, el anticipo no se reembolsa.</dd></div>
+      </dl>
+        </div>
+      </details>
+      <details class="tema" id="extras">
+        <summary><h2>Tiendas, apps y servicios adicionales</h2><span>Se cotizan aparte</span></summary>
+        <div class="tema-in">
+      <ul class="extras-list">
+        <li>Página extra <span>$1,500</span></li>
+        <li>Hora de cambios sin mantenimiento o fuera de lo acordado <span>$450</span></li>
+      </ul>
       <div class="plans plan-medida">
         <article data-paquete="Medida" class="plan">
           <h3>Tiendas en línea y apps a medida</h3>
@@ -137,114 +240,15 @@
             <li>Un precio cerrado antes de empezar</li>
           </ul>
           <p class="plan-time">Plazo según el proyecto</p>
-          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Quiero cotizar una tienda en línea o una app a la medida." href="nosotros.html#contacto">Pedir cotización</a>
+          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Quiero cotizar una tienda en línea o una app a la medida." href="nosotros#contacto">Pedir cotización</a>
         </article>
       </div>
-      <p class="garantia-fecha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Si nos atrasamos, tú escoges.</strong> Te descontamos $200 por cada día hábil o te regresamos tu anticipo completo. Aplica cuando el atraso es por causa nuestra.</span></p>
-      <p class="pdf-paquetes">Para guardarlo o mandarlo a tu socio: hoja de una página con precio, etapas día por día y total del primer año.
-        <a href="paquetes/pagina-basica.pdf" download>PDF de la página básica</a>
-        <a href="paquetes/pagina-completa.pdf" download>PDF de la página completa</a></p>
-    </section>
-
-    <section id="mantenimiento" class="pricing policy-section">
-      <div class="section-head policy-heading">
-        <h2>Mantenimiento de tu página</h2>
-        <p>Es opcional. Cada paquete sugiere uno, del mismo color. Se paga por adelantado cada mes o en un solo pago al año.</p>
-      </div>
-      <div class="plans policy-plans planes-3">
-        <article data-paquete="PolBasica" class="plan" data-acento="basica">
-          <p class="opcional">Opcional</p>
-          <h3>En línea</h3>
-          <p class="plan-for">Tu página en línea, segura y respaldada.</p>
-          <div class="price-box"><p class="price price-doble"><span>$450 al mes</span> · <span>con factura $522</span></p></div>
-          <p class="mant-anual">O $4,500 al año: ahorras $900</p>
-          <ul>
-            <li>Dominio y hosting a tu nombre</li>
-            <li>Certificado de seguridad SSL</li>
-            <li>Copias de seguridad</li>
-            <li>Revisamos que tu página siga en línea</li>
-            <li>Revisión mensual de velocidad</li>
-          </ul>
-          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa el mantenimiento En línea." href="nosotros.html#contacto">Quiero el mantenimiento En línea</a>
-        </article>
-        <article data-paquete="Presencia" class="plan plan-featured" data-acento="completa">
-          <p class="opcional">Opcional</p>
-          <h3>Al día</h3>
-          <p class="plan-for">Tu página al día y sus resultados, mes a mes.</p>
-          <div class="price-box"><p class="price price-doble"><span>$1,500 al mes</span> · <span>con factura $1,740</span></p></div>
-          <p class="mant-anual">O $15,000 al año: ahorras $3,000</p>
-          <ul>
-            <li class="plan-base">Todo lo de En línea, más:</li>
-            <li>Cambios de textos, fotos, precios y horarios</li>
-            <li>Tu perfil de Google al día</li>
-            <li>Soporte por WhatsApp</li>
-            <li>Reporte mensual de visitas y clics a WhatsApp</li>
-          </ul>
-          <a class="btn" data-wa="Hola, Andamio Estudio. Me interesa el mantenimiento Al día." href="nosotros.html#contacto">Quiero el mantenimiento Al día</a>
-        </article>
-        <article data-paquete="Crecimiento" class="plan" data-acento="pro">
-          <p class="opcional">Opcional</p>
-          <h3>con Promoción</h3>
-          <p class="plan-for">Para que más personas conozcan tu negocio cada mes.</p>
-          <div class="price-box"><p class="price price-doble"><span>$3,000 al mes</span> · <span>con factura $3,480</span></p></div>
-          <p class="mant-anual">O $30,000 al año: ahorras $6,000</p>
-          <ul>
-            <li class="plan-base">Todo lo de Al día, más:</li>
-            <li>Publicaciones o anuncios cada mes, según lo acordado</li>
-            <li>Reporte con recomendaciones de mejora</li>
-            <li>Soporte prioritario</li>
-          </ul>
-          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa el mantenimiento con Promoción." href="nosotros.html#contacto">Quiero el mantenimiento con Promoción</a>
-        </article>
-      </div>
-      <p class="policy-note"><strong>Si no lo contratas, te entregamos tus archivos y tú pagas tu dominio y tu hosting.</strong> Los tres incluyen hosting y dominio, sin cobro anual aparte. El primer mes de Al día va incluido en el precio de la página completa; En línea y con Promoción se cobran desde el primer mes.</p>
-
-      <figure class="report" id="reporte">
-        <figcaption><span>Así es el reporte mensual que recibes con Al día o con Promoción</span><b class="tag-ejemplo">Ejemplo</b></figcaption>
-        <ul class="report-stats report-2">
-          <li><strong>312</strong><span>visitas a tu página</span></li>
-          <li><strong>41</strong><span>clics al botón de WhatsApp</span></li>
-        </ul>
-        <p class="report-note">Ejemplo ilustrativo. No son cifras de un cliente real.</p>
-      </figure>
-    </section>
-
-    <section id="primer-ano" class="primer-ano">
-      <div class="section-head">
-        <h2>Cuánto suma tu primer año</h2>
-        <p>Cada paquete con su mantenimiento sugerido, sin factura.</p>
-      </div>
-      <div class="scroll-x">
-        <table class="tabla-ano">
-          <thead><tr><th scope="col">Paquete</th><th scope="col">Mantenimiento sugerido</th><th scope="col">Meses que pagas</th><th scope="col">Total del primer año</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Página básica</th><td>En línea</td><td data-meses-ano="Basica">12 meses</td><td><strong data-total-ano="Basica">$10,300</strong></td></tr>
-            <tr><th scope="row">Página completa</th><td>Al día</td><td data-meses-ano="Completa">11 meses (el primero va incluido)</td><td><strong data-total-ano="Completa">$31,400</strong></td></tr>
-            <tr><th scope="row">Página Pro</th><td>con Promoción</td><td data-meses-ano="Pro">12 meses</td><td><strong data-total-ano="Pro">$61,000</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="compare-note"><span data-fundador>La básica va con precio de fundador; desde el cliente 6 cuesta $5,900.</span> Con pago anual del mantenimiento, el total baja.</p>
-    </section>
-
-    <section id="debes-saber" class="debes-saber">
-      <div class="section-head">
-        <h2>Lo que también debes saber</h2>
-        <p>Las reglas completas están en los <a href="terminos.html">términos del servicio</a>.</p>
-      </div>
-      <dl class="debes-lista">
-        <div><dt>Si te atrasas en un pago</dt><dd>Los primeros 5 días no hay recargo. Desde el sexto día se suma el 10% del pago atrasado.</dd></div>
-        <div><dt>Si pasan 15 días</dt><dd>La página se suspende. Reactivarla cuesta $250, además de lo que se deba.</dd></div>
-        <div><dt>Si quieres cancelar el mantenimiento</dt><dd>Nos avisas con un mes de anticipación y te entregamos tus archivos y el acceso a tu dominio.</dd></div>
-        <div><dt>Reembolsos</dt><dd>Si no te entregamos en la fecha del contrato por causa nuestra, tú escoges: te descontamos $200 por cada día hábil de atraso o te regresamos tu anticipo completo. Si cancelas tú cuando ya empezamos, el anticipo no se reembolsa.</dd></div>
-      </dl>
-    </section>
-
-    <section id="cotizacion" class="cotizacion">
-      <div class="section-head">
-        <h2>Qué debe incluir tu cotización</h2>
-        <p>Pídele esto a cualquier estudio, también a nosotros. Nuestra propuesta trae cada punto por escrito.</p>
-      </div>
+        </div>
+      </details>
+      <details class="tema" id="cotizacion">
+        <summary><h2>Qué debe incluir tu cotización</h2><span>Pídelo a cualquier estudio, también a nosotros</span></summary>
+        <div class="tema-in">
+      <p>Nuestra propuesta trae cada punto por escrito.</p>
       <ul class="cotizacion-lista">
         <li><strong>El precio total y qué incluye</strong><span>Secciones, herramienta y entregables, sin "desde" escondidos.</span></li>
         <li><strong>Cuánto pagas cada mes y por qué</strong><span>Qué cubre el mantenimiento: dominio, hosting, cambios, soporte.</span></li>
@@ -255,14 +259,11 @@
         <li><strong>Cómo se paga</strong><span>Anticipo, pago final y si hay factura.</span></li>
         <li><strong>Qué pasa si cancelas</strong><span>Con cuánto aviso y qué te llevas.</span></li>
       </ul>
-    </section>
-
-    <section class="extras-v2">
-      <div class="section-head"><h2>Servicios adicionales</h2></div>
-      <ul class="extras-list">
-        <li>Página extra <span>$1,500</span></li>
-        <li>Hora de cambios sin mantenimiento o fuera de lo acordado <span>$450</span></li>
-      </ul>
+        </div>
+      </details>
+      <details class="tema" id="es-para-ti">
+        <summary><h2>¿Es para ti?</h2><span>Cuándo sí y cuándo no</span></summary>
+        <div class="tema-in">
       <div class="fit">
         <div>
           <h3>Es para ti si</h3>
@@ -280,13 +281,18 @@
           </ul>
         </div>
       </div>
+        </div>
+      </details>
+      <p class="pdf-paquetes">Para guardarlo o mandarlo a tu socio: hoja de una página con precio, etapas día por día y total del primer año.
+        <a href="paquetes/pagina-basica.pdf" download>PDF de la página básica</a>
+        <a href="paquetes/pagina-completa.pdf" download>PDF de la página completa</a></p>
     </section>
 
     <section class="contact">
       <div class="contact-copy">
         <h2>¿No sabes cuál te conviene? Te decimos en 20 minutos.</h2>
         <div class="actions">
-          <a class="btn btn-yellow" data-wa="Hola, Andamio Estudio. Quiero saber qué paquete me conviene." href="nosotros.html#contacto">Escribir por WhatsApp</a>
+          <a class="btn btn-yellow" data-wa="Hola, Andamio Estudio. Quiero saber qué paquete me conviene." href="nosotros#contacto">Escribir por WhatsApp</a>
           <a class="btn btn-line" href="./#diag">Hacer el diagnóstico de 1 minuto</a>
         </div>
       </div>
@@ -302,7 +308,7 @@
       <div>
         <h2>Contacto</h2>
         <ul>
-          <li><a data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros.html#contacto">WhatsApp 33 2919 2239</a></li>
+          <li><a data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros#contacto">WhatsApp 33 2919 2239</a></li>
           <li><a href="tel:+523329192239">Llamar al 33 2919 2239</a></li>
         </ul>
       </div>
@@ -310,18 +316,18 @@
         <h2>Sitio</h2>
         <ul>
           <li><a href="plantillas/">Todos los giros</a></li>
-          <li><a href="precios.html">Precios</a></li>
-          <li><a href="nosotros.html">Nosotros y contacto</a></li>
-          <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+          <li><a href="precios">Precios</a></li>
+          <li><a href="nosotros">Nosotros y contacto</a></li>
+          <li><a href="preguntas">Preguntas frecuentes</a></li>
         </ul>
       </div>
     </div>
-    <p class="foot-legal"><a href="aviso-de-privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos del servicio</a> · © <span id="year"></span> Andamio Estudio</p>
+    <p class="foot-legal"><a href="aviso-de-privacidad">Aviso de privacidad</a> · <a href="terminos">Términos del servicio</a> · © <span id="year"></span> Andamio Estudio</p>
   </footer>
 
   <script src="main.js?v=53" defer></script>
-  <script src="ventas.js?v=54" defer></script>
-  <script src="sitio.js?v=4" defer></script>
+  <script src="ventas.js?v=55" defer></script>
+  <script src="sitio.js?v=5" defer></script>
   <script src="analitica.js?v=2" defer></script>
 </body>
 </html>

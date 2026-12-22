@@ -2,7 +2,7 @@
 <html lang="es-MX" data-sitio="2">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.170.0/ https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Páginas web para negocios en Guadalajara | Andamio Estudio</title>
@@ -27,8 +27,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="sitio.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="sitio.css?v=7">
 </head>
 <body class="andamio-home v2 con-fija">
   <a class="skip" href="#demos">Saltar a las demos</a>
@@ -41,11 +41,11 @@
     <nav id="menu" aria-label="Principal">
       <a href="#demos">Demos</a>
       <a href="plantillas/">Todos los giros</a>
-      <a href="precios.html">Precios</a>
-      <a href="nosotros.html">Nosotros</a>
-      <a href="preguntas.html">Preguntas</a>
+      <a href="precios">Precios</a>
+      <a href="nosotros">Nosotros</a>
+      <a href="preguntas">Preguntas</a>
     </nav>
-    <a class="btn btn-small" data-evento="cotizar" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros.html#contacto">Cotizar<span class="solo-escritorio"> por WhatsApp</span></a>
+    <a class="btn btn-small" data-evento="cotizar" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros#contacto">Cotizar<span class="solo-escritorio"> por WhatsApp</span></a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
       <svg class="barras" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -56,30 +56,12 @@
     <!-- Encabezado -->
     <section class="hero hero-v2 hero-demo">
       <div class="hero-copy">
-        <h1>Tu página para que te encuentren en Google y te escriban por WhatsApp.</h1>
-        <p class="lead">Lista en 7 días hábiles, desde <span data-precio-basica>$4,900</span>. Pruebas la demo de tu giro con el nombre de tu negocio antes de pagar.</p>
-        <div class="hero-giros">
-          <p class="giro-chips-t">Ve directo a tu giro:</p>
-          <ul class="giro-chips">
-        <li><a href="plantillas/giros/gimnasio.html">Gimnasios</a></li>
-        <li><a href="nutriologos/">Nutriólogos</a></li>
-        <li><a href="consultorios-dentales.html">Dentistas</a></li>
-        <li><a href="psicologos/">Psicólogos</a></li>
-        <li><a href="plantillas/belleza-catalogo.html">Estéticas y belleza</a></li>
-        <li><a href="plantillas/giros/restaurante.html">Restaurantes</a></li>
-        <li><a href="plantillas/giros/academia.html">Escuelas</a></li>
-        <li><a class="todos" href="plantillas/">Todos los giros</a></li>
-      </ul>
-        </div>
-        <div class="actions">
-          <a class="btn" data-heroe data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="#contacto">Escribir por WhatsApp</a>
-          <a class="btn btn-ghost" href="#diag">Hacer el diagnóstico</a>
-        </div>
-        <p class="lugares" data-fundador><span class="lugares-puntos" aria-hidden="true"><i class="tomado"></i><i class="tomado"></i><i></i><i></i><i></i></span><span><strong>Quedan 3 lugares de 5 a $4,900.</strong> Del sexto cliente en adelante, $5,900. Al 22 de diciembre de 2026.</span></p>
+        <h1>Mira la página web de tu negocio antes de pagarla</h1>
+        <p class="lead">Elige tu giro, escribe el nombre y pruébala. Desde <span data-precio-basica>$4,900</span>, lista en 7 días hábiles.</p>
         <p class="hero-nota">Los 7 días hábiles corren desde tu anticipo y tu material completo.</p>
-      </div>
-      <div class="hero-prueba">
-        <form class="prueba-form" id="prueba" action="plantillas/gimnasio.html" method="get">
+        <!-- El ancla #demos se conserva: el menú de todas las páginas llega aquí. -->
+        <div id="demos" class="hero-form" tabindex="-1">
+        <form class="prueba-form" id="prueba" data-heroe action="plantillas/gimnasio" method="get">
           <input type="hidden" name="paquete" value="completa">
           <label for="prueba-giro">Elige tu tipo de negocio</label>
           <span class="prueba-select"><select id="prueba-giro" name="giro">
@@ -91,6 +73,10 @@
           <label for="prueba-negocio">Escribe el nombre de tu negocio</label>
           <span class="prueba-fila"><input id="prueba-negocio" name="negocio" maxlength="50" autocomplete="organization" placeholder="Ej. Gimnasio Zapopan"><button class="btn" type="submit">Ver mi demo</button></span>
         </form>
+        </div>
+        <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="#contacto">Escribir por WhatsApp</a>
+      </div>
+      <div class="hero-prueba">
         <div class="tel-demo" data-prueba-tel><img src="plantillas/img/capturas/gimnasio-celular.webp?v=2" alt="Demo de página para gimnasio vista en un celular" width="390" height="800" fetchpriority="high"></div>
         <p class="prueba-nota"><span data-prueba-nombre>Demo de gimnasio.</span> Precios y dirección de ejemplo.</p>
       </div>
@@ -114,14 +100,6 @@
         </div>
         <p class="busca-nota">El dibujo es una ilustración. Nadie puede garantizarte el primer lugar en Google; nosotros te damos una página que Google puede leer y tu alta en Google Maps.</p>
       </form>
-      <div class="para-que">
-        <h3>Para qué te sirve tener página</h3>
-        <ul>
-          <li><h4>Te encuentran con lo básico resuelto</h4><p>Con horario, mapa y precios a la vista, te pueden escribir sin preguntar lo básico.</p></li>
-          <li><h4>Contesta por ti</h4><p>Tu página contesta precio, horario y ubicación aunque estés atendiendo.</p></li>
-          <li><h4>No dependes de un perfil prestado</h4><p>Facebook e Instagram ponen sus reglas. Si te cierran la cuenta, pierdes ese contacto. Tu dominio es tuyo.</p></li>
-        </ul>
-      </div>
     </section>
 
     <!-- Diagnóstico. Las anclas #plantillas y #giros se conservan porque otras páginas enlazan aquí. -->
@@ -132,10 +110,10 @@
         <p>Contesta tres preguntas y abre la demo de tu giro. Si prefieres ver todos, están en <a href="plantillas/">Todos los giros</a>.</p>
       </div>
       <noscript><p class="diag-noscript">El diagnóstico necesita JavaScript. Puedes ver <a href="plantillas/">todos los giros</a> o <a href="https://wa.me/523329192239">escribirnos por WhatsApp</a>.</p></noscript>
-      <form class="diag" id="diag" action="plantillas/index.html" method="get" novalidate>
+      <form class="diag" id="diag" action="plantillas/" method="get" novalidate>
         <div class="diag-head">
           <h3>Diagnóstico de 1 minuto</h3>
-          <p>Tres preguntas. Al final te decimos qué paquete te conviene, cuánto cuesta y abrimos tu demo con el nombre de tu negocio. No pedimos tu teléfono ni tu correo: <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
+          <p>Tres preguntas. Al final te decimos qué paquete te conviene, cuánto cuesta y abrimos tu demo con el nombre de tu negocio. No pedimos tu teléfono ni tu correo: <a href="aviso-de-privacidad">aviso de privacidad</a>.</p>
           <div class="diag-progress" aria-hidden="true"><i></i></div>
           <p class="diag-count" aria-live="polite"></p>
         </div>
@@ -205,25 +183,6 @@
       </form>
     </section>
 
-    <!-- Dos demos -->
-    <section id="demos" class="demos-v2" tabindex="-1">
-      <div class="section-head">
-        <h2>Prueba cómo se vería tu negocio</h2>
-        <p>Abre una demo, escribe el nombre de tu negocio, cambia los colores y compara la de $4,900 con la de $14,900.</p>
-      </div>
-      <ul class="demo-row demo-row-2">
-        <li><a href="plantillas/gimnasio.html?paquete=completa">
-          <picture><source media="(max-width: 600px)" srcset="plantillas/img/capturas/gimnasio-celular.webp?v=2" width="390" height="800"><img class="demo-shot" src="plantillas/img/capturas/gimnasio.webp?v=2" alt="Captura de la demo de un gimnasio: portada con foto de pesas y el texto Entrena sin pretextos" width="800" height="450" loading="lazy" decoding="async"></picture>
-          <span class="demo-body"><span class="demo-giro">Gimnasio</span><span class="demo-what">Horario de clases, comparador de planes y clase de prueba por WhatsApp.</span><span class="demo-go">Abrir la demo</span></span>
-        </a></li>
-        <li><a href="plantillas/consultorio-dental.html?paquete=completa">
-          <picture><source media="(max-width: 600px)" srcset="plantillas/img/capturas/consultorio-dental-celular.webp?v=2" width="390" height="800"><img class="demo-shot" src="plantillas/img/capturas/consultorio-dental.webp?v=2" alt="Captura de la demo de un consultorio dental: la doctora con un paciente y el botón Agenda por WhatsApp" width="800" height="450" loading="lazy" decoding="async"></picture>
-          <span class="demo-body"><span class="demo-giro">Consultorio dental</span><span class="demo-what">Tratamientos, doctora y calculadora de pagos a meses.</span><span class="demo-go">Abrir la demo</span></span>
-        </a></li>
-      </ul>
-      <p class="demo-nota">Los negocios, precios y reseñas de las demos son de ejemplo. <a href="plantillas/">Ver todos los giros</a></p>
-    </section>
-
     <!-- Precios -->
     <section id="precio" class="pricing precio-v2">
       <span id="paquetes" class="ancla" aria-hidden="true"></span>
@@ -236,35 +195,44 @@
           <svg class="sello sello-fundador" viewBox="0 0 100 100" role="img" aria-label="Precio de fundador"><polygon class="sello-borde" points="50.0,2.0 56.2,6.9 63.5,3.9 68.1,10.4 76.0,9.6 78.5,17.1 86.3,18.6 86.6,26.5 93.7,30.1 91.7,37.7 97.5,43.2 93.5,50.0 97.5,56.8 91.7,62.3 93.7,69.9 86.6,73.5 86.3,81.4 78.5,82.9 76.0,90.4 68.1,89.6 63.5,96.1 56.2,93.1 50.0,98.0 43.8,93.1 36.5,96.1 31.9,89.6 24.0,90.4 21.5,82.9 13.7,81.4 13.4,73.5 6.3,69.9 8.3,62.3 2.5,56.8 6.5,50.0 2.5,43.2 8.3,37.7 6.3,30.1 13.4,26.5 13.7,18.6 21.5,17.1 24.0,9.6 31.9,10.4 36.5,3.9 43.8,6.9"/><circle class="sello-aro" cx="50" cy="50" r="38"/><text class="sello-t1" x="50" y="46" text-anchor="middle">PRECIO DE</text><text class="sello-t3" x="50" y="62" text-anchor="middle">FUNDADOR</text></svg>
           <div class="mini-stack" style="--n:1" aria-hidden="true"><i></i></div>
           <h3>Básica: que te encuentren</h3>
+          <p class="para-ti">Para ti si hoy solo tienes Facebook o WhatsApp y quieres que te encuentren en Google.</p>
+          <div class="price-box caja-total"><p class="precio-total">$4,900</p><p class="precio-chico">Empiezas con $2,450 y pagas $2,450 al entregar. Con factura, $5,684.</p><p class="precio-chico">Precio de fundador para nuestros primeros 5 clientes. A partir del 6, $5,900. A cambio, nos dejas mostrar tu página como ejemplo.</p><p class="quedan-lugares"><span class="lugares-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Quedan 5 lugares de 5, al 22 de diciembre de 2026.</span></p></div>
+          <p class="primer-ano-linea"><b>Primer año, sin factura:</b> <span data-primer-ano="Basica">$10,300 con mantenimiento En línea.</span></p>
           <p class="plan-for">Una página con WhatsApp, Google Maps y lo esencial de tu giro.</p>
-          <div class="price-box"><p class="pago-inicial">Empiezas con $2,450 y pagas $2,450 al entregar.</p><p class="price price-doble"><span>$4,900</span> · <span>con factura $5,684</span></p><p class="price-note">Precio de fundador para nuestros primeros 5 clientes. A partir del 6, $5,900. A cambio, nos dejas mostrar tu página como ejemplo.</p><p class="price-note quedan">Quedan 3 de 5, al 22 de diciembre de 2026.</p></div>
           <p class="plan-time">Entrega en 7 días hábiles</p>
-          <p class="mant-linea" data-mantenimiento="Basica">Mantenimiento opcional: $450 al mes. Con él, tu primer año suma $10,300.</p>
-          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa la página básica." href="nosotros.html#contacto">Quiero la básica</a>
+          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa la página básica." href="nosotros#contacto">Quiero la básica</a>
         </article>
         <article data-paquete="Completa" class="plan plan-featured" data-acento="completa">
           <p class="badge">Recomendada si quieres recibir pedidos o citas</p>
           <div class="mini-stack" style="--n:3" aria-hidden="true"><i></i><i></i><i></i></div>
           <h3>Completa: que te pidan por WhatsApp</h3>
+          <p class="para-ti">Para ti si todo el día contestas lo mismo: precios, horarios y citas.</p>
+          <div class="price-box caja-total"><p class="precio-total">$14,900</p><p class="precio-chico">Empiezas con $7,450 y pagas $7,450 al entregar. Con factura, $17,284.</p></div>
+          <p class="primer-ano-linea"><b>Primer año, sin factura:</b> <span data-primer-ano="Completa">$20,300 con mantenimiento En línea o $31,400 con Al día (el primer mes de Al día va incluido).</span></p>
           <p class="plan-for">Varias secciones y la herramienta de la demo de tu giro.</p>
-          <div class="price-box"><p class="pago-inicial">Empiezas con $7,450 y pagas $7,450 al entregar.</p><p class="price price-doble"><span>$14,900</span> · <span>con factura $17,284</span></p></div>
+          <figure class="wa-ejemplo"><figcaption>Así te llega a tu WhatsApp <b class="tag-ejemplo">Ejemplo</b></figcaption><p>Hola, quiero mi clase gratis de Funcional, Lun a las 6:00.</p></figure>
           <p class="plan-time">Entrega desde 14 días hábiles</p>
-          <p class="mant-linea" data-mantenimiento="Completa">Mantenimiento opcional: $1,500 al mes. Con él, tu primer año suma $31,400.</p>
-          <a class="btn" data-wa="Hola, Andamio Estudio. Me interesa la página completa." href="nosotros.html#contacto">Quiero la completa</a>
+          <a class="btn" data-wa="Hola, Andamio Estudio. Me interesa la página completa." href="nosotros#contacto">Quiero la completa</a>
         </article>
         <article data-paquete="Pro" class="plan" data-acento="pro">
           <div class="mini-stack" style="--n:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <h3>Pro: que aparten solos</h3>
+          <p class="para-ti">Para ti si quieres que tus clientes aparten solos, aunque estés atendiendo.</p>
+          <div class="price-box caja-total"><p class="precio-total">$25,000</p><p class="precio-chico">Empiezas con $12,500 y pagas $12,500 al entregar. Con factura, $29,000.</p></div>
+          <p class="primer-ano-linea"><b>Primer año, sin factura:</b> <span data-primer-ano="Pro">$30,400 con mantenimiento En línea o $61,000 con Promoción.</span></p>
           <p class="plan-for">Todo lo de la completa, más agenda o reservas en línea.</p>
-          <div class="price-box"><p class="pago-inicial">Empiezas con $12,500 y pagas $12,500 al entregar.</p><p class="price price-doble"><span>$25,000</span> · <span>con factura $29,000</span></p></div>
           <p class="plan-time">Plazo según el alcance, por escrito antes de empezar</p>
-          <p class="mant-linea" data-mantenimiento="Pro">Mantenimiento opcional: $3,000 al mes. Con él, tu primer año suma $61,000.</p>
-          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa la página Pro." href="nosotros.html#contacto">Quiero la Pro</a>
+          <p class="sin-demo">Todavía no tiene demo en línea. Te la explicamos en una llamada de 20 minutos.</p>
+          <a class="btn btn-ghost" data-wa="Hola, Andamio Estudio. Me interesa la página Pro." href="nosotros#contacto">Quiero la Pro</a>
         </article>
       </div>
-      <p class="garantia-fecha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Si nos atrasamos, tú escoges.</strong> Te descontamos $200 por cada día hábil o te regresamos tu anticipo completo. Aplica cuando el atraso es por causa nuestra.</span></p>
+      <div class="notas-planes">
+        <p><strong>Empieza con la Básica. Si creces, pagas solo la diferencia.</strong></p>
+        <p>Sin mantenimiento, tú pagas tu dominio y tu hosting.</p>
+      </div>
+      <p class="garantia-fecha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Si nos atrasamos, te regresamos tu anticipo completo o te descontamos $200 por cada día hábil. Tú escoges.</strong> Aplica cuando el atraso es por causa nuestra.</span></p>
       <div class="precio-mas">
-        <a class="btn btn-yellow" href="precios.html">Ver qué incluye cada paquete y cada mantenimiento</a>
+        <a class="btn btn-yellow" href="precios">Ver qué incluye cada paquete y cada mantenimiento</a>
         <p>¿Tienda en línea o app? Se cotiza aparte.</p>
       </div>
     </section>
@@ -272,61 +240,38 @@
     <!-- Garantías y proceso -->
     <section id="confianza" class="trust">
       <div class="section-head">
-        <h2>Qué te garantizamos y cómo trabajamos</h2>
-        <p data-fundador>Somos nuevos y buscamos a nuestros primeros 5 clientes. Ellos pagan $4,900; del sexto en adelante cuesta $5,900. A cambio, nos dejas enseñar tu página.</p>
+        <h2>Para qué te sirve y cómo trabajamos</h2>
       </div>
-      <div class="metodo-lista">
+      <div class="metodo-grid">
         <div>
-          <h3>Lo que te garantizamos</h3>
+          <h3>Lo que ganas con tu página</h3>
           <ul class="promises">
-          <li>
-          <svg class="prom-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 6h6M8 10h8v6H8z"/><path d="m10.5 13 1.2 1.2 2.3-2.4"/></svg>
-          <h4>Pruebas una demo con el nombre de tu negocio antes de pagar</h4>
-          <p>La abres en tu celular y, si no contratas, no pagas nada.</p>
-        </li>
-          <li>
-          <svg class="prom-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 4v14H7z" /><path d="M17 3v4h4M10 11h8M10 15h8M10 19h5"/></svg>
-          <h4>Todo por escrito</h4>
-          <p>Un contrato sencillo con lo que incluye, cuántos cambios tienes y los tiempos de entrega.</p>
-        </li>
-          <li>
-          <svg class="prom-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="m8 15 2 2 4-4"/></svg>
-          <h4>Pagas la mitad al empezar</h4>
-          <p>50% para empezar y 50% al entregar. El mantenimiento es opcional y se paga mes a mes.</p>
-        </li>
-          <li>
-          <svg class="prom-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M17 5l2 2M14 8l2 2"/></svg>
-          <h4>Todo queda a tu nombre</h4>
-          <p>Dominio, accesos y archivos. Si cambias de proveedor, te los llevas.</p>
-        </li>
-          <li>
-          <svg class="prom-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.4"/><circle cx="19" cy="10" r="2.4"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6M1.5 19c0-2.2 1.6-4 3.5-4M22.5 19c0-2.2-1.6-4-3.5-4"/></svg>
-          <h4>Tres personas en tu proyecto</h4>
-          <p>Si alguien se enferma, otro sigue tu proyecto. Respondemos en menos de 24 horas, de lunes a viernes.</p>
-        </li>
             <li>
-          <svg class="prom-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <h4>Entregamos en la fecha del contrato</h4>
-          <p>Si no te entregamos en la fecha del contrato por causa nuestra, tú escoges: te descontamos $200 por cada día hábil de atraso o te regresamos tu anticipo completo.</p>
-        </li>
+              <svg class="prom-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 6h6M8 10h8v6H8z"/><path d="m10.5 13 1.2 1.2 2.3-2.4"/></svg>
+              <h4>Contesta por ti</h4>
+              <p>Precio, horario y ubicación quedan a la vista, aunque estés atendiendo.</p>
+            </li>
+            <li>
+              <svg class="prom-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M17 5l2 2M14 8l2 2"/></svg>
+              <h4>Todo queda a tu nombre</h4>
+              <p>Dominio, accesos y archivos. Si una red social te cierra la cuenta o cambias de proveedor, tu página sigue siendo tuya.</p>
+            </li>
+            <li>
+              <svg class="prom-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 4v14H7z" /><path d="M17 3v4h4M10 11h8M10 15h8M10 19h5"/></svg>
+              <h4>Todo por escrito</h4>
+              <p>Un contrato sencillo con lo que incluye, cuántos cambios tienes y la fecha de entrega.</p>
+            </li>
+            <li>
+              <svg class="prom-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.4"/><circle cx="19" cy="10" r="2.4"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6M1.5 19c0-2.2 1.6-4 3.5-4M22.5 19c0-2.2-1.6-4-3.5-4"/></svg>
+              <h4>Tres personas en tu proyecto</h4>
+              <p>Si alguien se enferma, otro sigue. Respondemos en menos de 24 horas, de lunes a viernes.</p>
+            </li>
           </ul>
         </div>
-      </div>
-      <div id="proceso" class="proceso-v2">
-        <div class="hero-stage proceso-3d" aria-hidden="true">
-          <span class="stage-label">De la idea a tu sitio</span>
-          <canvas id="stack3d"></canvas>
-          <div class="stage-fallback">
-            <div class="fallback-capas">
-              <div class="fallback-page"><span class="fallback-bar">● ● ● <b>En línea</b></span><div class="fallback-body"><span>La Espiga</span><strong>Pan recién<br>horneado.</strong><i></i><i></i><i></i></div></div>
-            </div>
-          </div>
-          <div class="stage-capas"><span>Estructura</span><span>Diseño</span><span>Contenido</span><span>En línea</span></div>
-        </div>
-        <div>
+        <div id="proceso">
           <h3>Cómo trabajamos</h3>
           <ol class="steps">
-            <li><h4>Platicamos sin costo</h4><p>Una llamada de 20 minutos para entender qué vendes, a quién y qué quieres que la gente haga al entrar.</p></li>
+            <li><h4>Platicamos sin costo</h4><p>Una llamada de 20 minutos para entender qué vendes, a quién y qué quieres que la gente haga al entrar. Si no contratas, no pagas nada.</p></li>
             <li><h4>Contrato y anticipo</h4><p>Por escrito: qué incluye, cuántos cambios tienes y en qué tiempo entregamos. Pagas 50% para empezar.</p></li>
             <li><h4>Diseño y revisión</h4><p>Ves tu página en un enlace privado y nos pides tus cambios.</p></li>
             <li><h4>Entrega y Google Maps</h4><p>Pagas el otro 50%, publicamos tu página, te damos de alta en Google Maps y dejamos tu WhatsApp listo.</p></li>
@@ -347,7 +292,7 @@
         <li><span class="socio-foto" aria-hidden="true">PC</span><h3>Perla Esmeralda Cerpa Rodríguez</h3><p class="socio-rol">Diseño e interfaces</p></li>
         <li><span class="socio-foto" aria-hidden="true">SR</span><h3>Saúl Ernesto Rojo Suárez</h3><p class="socio-rol">Estrategia y atención a clientes</p></li>
       </ul>
-      <p class="faq-mas"><a href="nosotros.html">Conócenos y contáctanos</a></p>
+      <p class="faq-mas"><a href="nosotros">Conócenos y contáctanos</a></p>
     </section>
 
     <!-- Preguntas -->
@@ -359,7 +304,7 @@
         <div class="faq-column">
           <details>
             <summary>¿Cuánto cuesta una página web en Guadalajara?</summary>
-            <p>Con Andamio Estudio, la página básica cuesta $4,900 (precio de fundador), la completa $14,900 y la Pro $25,000, en un pago único: mitad para empezar y mitad al entregar. El mantenimiento es opcional, desde $450 al mes. <a href="precios.html">Ver qué incluye cada una</a>.</p>
+            <p>Con Andamio Estudio, la página básica cuesta $4,900 (precio de fundador), la completa $14,900 y la Pro $25,000, en un pago único: mitad para empezar y mitad al entregar. El mantenimiento es opcional, desde $450 al mes. <a href="precios">Ver qué incluye cada una</a>.</p>
           </details>
           <details>
             <summary>¿Necesito tener mi logo, fotos y textos listos?</summary>
@@ -389,11 +334,11 @@
           </details>
           <details>
             <summary>¿Dan factura?</summary>
-            <p>Sí. Al precio se le suma el 16% de IVA. En <a href="preguntas.html#dan-factura">Preguntas frecuentes</a> puedes mandarnos tus datos fiscales.</p>
+            <p>Sí. Al precio se le suma el 16% de IVA. En <a href="preguntas#dan-factura">Preguntas frecuentes</a> puedes mandarnos tus datos fiscales.</p>
           </details>
         </div>
       </div>
-      <p class="faq-mas"><a href="preguntas.html">Ver todas las preguntas</a></p>
+      <p class="faq-mas"><a href="preguntas">Ver todas las preguntas</a></p>
     </section>
 
     <!-- Contacto -->
@@ -402,9 +347,9 @@
         <h2>¿Qué página le queda a tu negocio? Lo vemos en 20 minutos.</h2>
         <p>Cuéntanos qué vendes y te decimos qué paquete conviene, sin compromiso.</p>
         <div class="actions">
-          <a class="btn btn-yellow" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros.html#contacto">Escribir por WhatsApp</a>
+          <a class="btn btn-yellow" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros#contacto">Escribir por WhatsApp</a>
           <!-- [PENDIENTE: enlace de agenda (Google Calendar o Cal.com)]. Mientras, pide la llamada por WhatsApp. -->
-          <a class="btn btn-line" data-wa="Hola, Andamio Estudio. Quiero pedir una llamada de 20 minutos. Me acomoda este día y hora: " href="nosotros.html#contacto">Pide una llamada de 20 minutos</a>
+          <a class="btn btn-line" data-wa="Hola, Andamio Estudio. Quiero pedir una llamada de 20 minutos. Me acomoda este día y hora: " href="nosotros#contacto">Pide una llamada de 20 minutos</a>
         </div>
       </div>
     </section>
@@ -419,7 +364,7 @@
       <div>
         <h2>Contacto</h2>
         <ul>
-          <li><a data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros.html#contacto">WhatsApp 33 2919 2239</a></li>
+          <li><a data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros#contacto">WhatsApp 33 2919 2239</a></li>
           <li><a href="tel:+523329192239">Llamar al 33 2919 2239</a></li>
         </ul>
       </div>
@@ -427,23 +372,48 @@
         <h2>Sitio</h2>
         <ul>
           <li><a href="plantillas/">Todos los giros</a></li>
-          <li><a href="precios.html">Precios</a></li>
-          <li><a href="nosotros.html">Nosotros y contacto</a></li>
-          <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+          <li><a href="precios">Precios</a></li>
+          <li><a href="nosotros">Nosotros y contacto</a></li>
+          <li><a href="preguntas">Preguntas frecuentes</a></li>
         </ul>
       </div>
     </div>
-    <p class="foot-legal"><a href="aviso-de-privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos del servicio</a> · © <span id="year"></span> Andamio Estudio</p>
+    <nav class="foot-giros" aria-label="Páginas web por giro">
+      <h2>Páginas web por giro</h2>
+      <ul>
+        <li><a href="plantillas/giros/gimnasio">Gimnasios</a></li>
+        <li><a href="nutriologos/">Nutriólogos</a></li>
+        <li><a href="consultorios-dentales">Dentistas</a></li>
+        <li><a href="psicologos/">Psicólogos</a></li>
+        <li><a href="plantillas/giros/veterinaria">Veterinarias</a></li>
+        <li><a href="plantillas/belleza-catalogo">Belleza</a></li>
+        <li><a href="plantillas/giros/estetica">Estéticas</a></li>
+        <li><a href="plantillas/giros/barberia">Barberías</a></li>
+        <li><a href="plantillas/giros/unas">Uñas</a></li>
+        <li><a href="plantillas/giros/pestanas">Pestañas y cejas</a></li>
+        <li><a href="plantillas/giros/cabello">Cortes y peinados</a></li>
+        <li><a href="plantillas/giros/coloracion">Tintes</a></li>
+        <li><a href="plantillas/giros/extensiones-cabello">Extensiones</a></li>
+        <li><a href="plantillas/giros/maquillaje">Maquillaje</a></li>
+        <li><a href="plantillas/giros/restaurante">Restaurantes</a></li>
+        <li><a href="plantillas/giros/salon-eventos">Salones de eventos</a></li>
+        <li><a href="plantillas/giros/academia">Academias</a></li>
+        <li><a href="plantillas/giros/inmobiliaria">Inmobiliarias</a></li>
+        <li><a href="plantillas/giros/despacho-contable">Contadores</a></li>
+        <li><a href="plantillas/giros/constructora">Constructoras</a></li>
+        <li><a href="plantillas/giros/taller-mecanico">Talleres mecánicos</a></li>
+      </ul>
+    </nav>
+    <p class="foot-legal"><a href="aviso-de-privacidad">Aviso de privacidad</a> · <a href="terminos">Términos del servicio</a> · © <span id="year"></span> Andamio Estudio</p>
   </footer>
 
   <div class="dp-fija">
-    <a class="btn btn-yellow" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros.html#contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8 18.6z"/></svg>Escribir por WhatsApp</a>
+    <a class="btn btn-yellow" data-wa="Hola, Andamio Estudio. Quiero cotizar una página web." href="nosotros#contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8 18.6z"/></svg>Escribir por WhatsApp</a>
   </div>
 
   <script src="main.js?v=53" defer></script>
-  <script src="ventas.js?v=54" defer></script>
-  <script src="sitio.js?v=4" defer></script>
-  <script src="escena3d.js?v=1" defer></script>
+  <script src="ventas.js?v=55" defer></script>
+  <script src="sitio.js?v=5" defer></script>
   <script src="analitica.js?v=2" defer></script>
 </body>
 </html>

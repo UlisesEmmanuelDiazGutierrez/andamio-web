@@ -136,6 +136,11 @@ Formato: fecha · archivo y sección · qué cambió · por qué (punto de la li
 | 21/12/2026 | `main.js`, `CORREO_ANDAMIO` | Se deja igual (lo usan las páginas de Perla y la de dentistas) con nota `[PENDIENTE]` | Regla de no tocar páginas ajenas |
 | 21/12/2026 | `plantillas/img/capturas/`, `plantillas/img/mini/` | Capturas WebP de celular (390 px) y escritorio de las demos, tomadas con Chrome | Puntos 8 y 9 |
 | 21/12/2026 | GitHub Pages (paso A) | Rama unida a `main` (`fbc4760`) y publicada. En vivo responden 200: inicio, Precios, nutriólogos, psicólogos, las seis demos revisadas, dentistas, lista de giros y `analitica.js`; una ruta inexistente da 404 con estilos y enlaces correctos; totales del inicio $10,300 / $31,400 / $61,000; sin errores en consola | Punto 11-A. Cloudflare (paso B) espera la revisión de los socios |
+| 22/12/2026 | Fase 6: inicio y precios | Primera pantalla con selector, nombre y "Ver mi demo"; fuera la escena 3D (`escena3d.js`), las dos demos sueltas y los giros sueltos (ahora en el pie). Precios: tres paquetes primero y lo demás en secciones que se abren | Pedido de Uli, fase 1 |
+| 22/12/2026 | Fase 6: `ventas.js`, tarjetas | Lugares de fundador en 0 tomados, solo en la tarjeta de la Básica; total en grande, para quién es, total del primer año, mensaje de WhatsApp de ejemplo y aviso de que la Pro no tiene demo | Todavía no hay clientes |
+| 22/12/2026 | Fase 6: demos y calculadora | "Ver la de $14,900" baja a la herramienta; la calculadora de gimnasio dice cuántos socios son | Pedido de Uli, fase 1 |
+| 22/12/2026 | Fase 6: SEO | 7 páginas más en `sitemap.xml`, enlaces sin `.html`, títulos nuevos, un solo H1 por página, `favicon.ico` y base `/` en `404.html` | Pedido de Uli, fase 1 |
+| 22/12/2026 | Páginas de Perla | No se editaron. Su HTML todavía trae "Quedan 3 de 5"; `ventas.js` lo cambia a "Quedan 5 lugares de 5" al abrir la página | Regla de no tocar páginas ajenas |
 
 ## No hecho (y por qué)
 

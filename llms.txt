@@ -5,13 +5,13 @@
 Precios en pesos mexicanos, sin IVA. Con factura se suma el 16%.
 
 ## Paquetes
-- Página básica: $4,900. Una página con servicios, precios, mapa, horario y WhatsApp. Entrega en 7 días hábiles. Precio de fundador para nuestros primeros 5 clientes. A partir del 6, $5,900. A cambio, nos dejas mostrar tu página como ejemplo. Quedan 3 de 5, al 22 de diciembre de 2026.
+- Página básica: $4,900. Una página con servicios, precios, mapa, horario y WhatsApp. Entrega en 7 días hábiles. Precio de fundador para nuestros primeros 5 clientes. A partir del 6, $5,900. A cambio, nos dejas mostrar tu página como ejemplo. Quedan 5 lugares de 5, al 22 de diciembre de 2026.
 - Página completa: $14,900. Varias secciones y la herramienta del giro (horario, cotizador, calculadora). Entrega desde 14 días hábiles.
-- Página Pro: $25,000. Todo lo de la completa, más agenda o reservas en línea.
+- Página Pro: $25,000. Todo lo de la completa, más agenda o reservas en línea. Todavía no tiene demo en línea.
 - Tiendas en línea y apps: se cotizan aparte.
 
 ## Mantenimiento opcional, por mes
-- En línea: $450. Dominio, hosting, SSL y copias de seguridad.
+- En línea: $450. Dominio, hosting, SSL y copias de seguridad. No incluye cambios de contenido; cada hora de cambios cuesta $450.
 - Al día: $1,500. Además, cambios de contenido, perfil de Google al día y reporte mensual.
 - Con Promoción: $3,000. Además, publicaciones o anuncios según lo acordado.
 
