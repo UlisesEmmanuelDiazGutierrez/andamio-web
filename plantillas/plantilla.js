@@ -857,6 +857,7 @@
     }
     const c = chips('Filtrar propiedades', ['Todas', 'En venta', 'En renta'], 0, (i) => { est.op = i; aplicar(); });
     c.classList.add('filtro-props');
+    c.setAttribute('data-extra', '');   // en la básica no hay filtro: se ven todas las propiedades
     sec.querySelector('.cards').before(c);
     sec.querySelector('.cards').after(vacio);
     document.querySelectorAll('[data-buscador]').forEach((f) => f.addEventListener('submit', (ev) => {
@@ -966,6 +967,7 @@ document.querySelectorAll('.dc-ba').forEach((box) => {
   // En la básica se ocultan las secciones extra; lo que apuntaba a ellas abre WhatsApp o desaparece
   if (paquete === 'basica') {
     document.querySelectorAll('[data-extra]').forEach((s) => { s.hidden = true; });
+    document.querySelectorAll('[data-basica]').forEach((p) => { p.textContent = p.dataset.basica; });   // textos que prometían la herramienta
     document.querySelectorAll('body > header a[href^="#"], main a[href^="#"], body > footer a[href^="#"]').forEach((a) => {
       const id = a.getAttribute('href').slice(1);
       if (!id || !document.getElementById(id)?.closest('[data-extra]')) return;

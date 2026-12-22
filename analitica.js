@@ -9,7 +9,7 @@
 // La CSP de cada página ya permite www.googletagmanager.com y *.google-analytics.com. El aviso de privacidad lo menciona.
 (function () {
   var GA_ID = '';
-  if (!GA_ID) return;
+  if (!GA_ID || /[?&]vista=1/.test(location.search)) return;   // la demo incrustada en el inicio no cuenta como visita
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }

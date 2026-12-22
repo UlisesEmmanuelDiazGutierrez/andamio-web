@@ -31,6 +31,24 @@ Se edita en la carpeta fuente y se genera. El número es el punto de la lista de
 - `Precio sin factura`: 1, en `ventas.js`, en la parte que solo usan las páginas de Perla.
 - `póliza`: 0 en páginas. En `ventas.js` y `styles.css` queda lo que usan las páginas de Perla.
 
+## Auditoría con subagentes (22/12/2026)
+
+La tabla de arriba la hizo la sesión principal, sin subagentes. Después, explorador (Haiku) ubicó pendientes y enlaces, revisor (Opus) comparó el código con los 49 puntos, desarrollador (Sonnet) corrigió y la sesión principal revisó el diff y las páginas. Desde aquí la página de dentistas tampoco se toca.
+
+| Fecha | Archivo | Qué cambió | Punto | Encontró | Hizo |
+|---|---|---|---|---|---|
+| 22/12/2026 | `plantillas/inmobiliaria.html`, `plantilla.js` | La versión de $4,900 ya no muestra buscador, filtro ni "Calcular mensualidad" | 21 | revisor | desarrollador |
+| 22/12/2026 | `plantillas/salon-eventos.html`, `nutriologo.html`, `psicologo.html` | En la versión de $4,900, la portada (y el cierre en nutriólogo y psicólogo) ya no promete la herramienta | 21 | revisor | desarrollador |
+| 22/12/2026 | Diez demos propias (todas menos la dental) | Listas para medir con Google y Cloudflare; sigue apagado | 44 | revisor | desarrollador |
+| 22/12/2026 | `analitica.js` y su versión en las demos | La demo incrustada en el inicio no cuenta como visita de Google | 44 | desarrollador | sesión principal |
+| 22/12/2026 | Generador y script de PDF (no se publican) | Con 5 lugares de fundador tomados, el PDF también cambia a $5,900 y no se altera el precio de ejemplo del gimnasio | 19 | revisor | desarrollador |
+| 22/12/2026 | `paquetes/pagina-completa.pdf` | El alta en Google Maps pasa del día 9 al 14, como dice Precios | 9 | revisor | desarrollador; PDF generado por la sesión principal |
+| 22/12/2026 | `precios.html`, `preguntas.html` | Fuera "con un costo mensual fijo" y "según lo que agregues", que contradecían el mantenimiento opcional y el precio fijo | 12, 13 | revisor | desarrollador |
+
+**Pruebas.** 41 vistas a 390 y a 1366 px, sin errores nuevos; las cuatro demos corregidas se abrieron en sus dos versiones. Las 20 páginas de Perla conservan texto, enlaces y alto (solo cambia el letrero de abierto o cerrado, por la hora). Página y demo de dentistas sin cambios.
+
+**Sin corregir, por ser de dentistas:** `plantillas/consultorio-dental.html` no está lista para medir (44).
+
 ## Sugerencias para Perla (22/12/2026)
 
 - **Urgente:** belleza, barbería y fonda siguen con la lista vieja ("antes $5,900", completa de $14,900 a $24,900, Crecimiento a $2,500). La vigente es $4,900 / $14,900 / $25,000 y mantenimiento de $450 / $1,500 / $3,000.

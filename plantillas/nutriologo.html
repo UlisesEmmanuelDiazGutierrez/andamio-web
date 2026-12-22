@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nutrición Raíz · Demo de página para nutriólogo en Guadalajara</title>
@@ -58,7 +58,7 @@
       <div class="wrap">
         <div class="hero-copy">
           <h1>Come mejor con un plan que sí puedes seguir.</h1>
-          <p class="lead">Consulta de nutrición en Providencia o en línea. Ves los precios, eliges tu servicio y nos escribes con todo listo.</p>
+          <p class="lead" data-basica="Consulta de nutrición en Providencia o en línea. Ves los precios y nos escribes por WhatsApp.">Consulta de nutrición en Providencia o en línea. Ves los precios, eliges tu servicio y nos escribes con todo listo.</p>
           <div class="actions">
             <a class="btn" href="#agenda">Agendar mi consulta</a>
             <a class="btn btn-ghost" href="#primera">Cómo es la primera consulta</a>
@@ -160,7 +160,7 @@
       <div class="wrap">
         <div class="cta-txt">
           <h2>¿Empezamos tu plan?</h2>
-          <p>Elige tu servicio y agenda en un minuto.</p>
+          <p data-basica="Escríbenos por WhatsApp y te ayudamos a elegir tu servicio.">Elige tu servicio y agenda en un minuto.</p>
         </div>
         <a class="btn" href="#agenda">Agendar mi consulta</a>
       </div>
@@ -188,8 +188,8 @@
   </footer>
 
   <a class="wa-float" data-wa="Hola, Nutrición Raíz. Quiero agendar una consulta." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6z"/></svg></a>
-  <script src="plantilla.js?v=52" defer></script>
+  <script src="plantilla.js?v=53" defer></script>
   <script src="consulta.js?v=2" defer></script>
-  <script src="../analitica.js?v=1" defer></script>
+  <script src="../analitica.js?v=2" defer></script>
 </body>
 </html>

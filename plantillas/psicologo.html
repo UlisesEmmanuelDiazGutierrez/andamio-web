@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Espacio Brújula · Demo de página para psicólogo en Guadalajara</title>
@@ -61,7 +61,7 @@
       <div class="wrap">
         <div class="hero-copy">
           <h1>Un espacio para hablar con calma y entenderte mejor.</h1>
-          <p class="lead">Terapia para adultos, parejas y adolescentes en Chapalita o en línea. Eliges el tipo de sesión y el horario; nosotros te confirmamos el día.</p>
+          <p class="lead" data-basica="Terapia para adultos, parejas y adolescentes en Chapalita o en línea. Nos escribes por WhatsApp y te confirmamos el día.">Terapia para adultos, parejas y adolescentes en Chapalita o en línea. Eliges el tipo de sesión y el horario; nosotros te confirmamos el día.</p>
           <div class="actions">
             <a class="btn" href="#agenda">Agendar una sesión</a>
             <a class="btn btn-ghost" href="#primera">Cómo es la primera sesión</a>
@@ -190,7 +190,7 @@
       <div class="wrap">
         <div class="cta-txt">
           <h2>Cuando quieras empezar, aquí estamos.</h2>
-          <p>Elige tu sesión y te confirmamos el día por WhatsApp.</p>
+          <p data-basica="Escríbenos por WhatsApp y te confirmamos el día.">Elige tu sesión y te confirmamos el día por WhatsApp.</p>
         </div>
         <a class="btn" href="#agenda">Agendar una sesión</a>
       </div>
@@ -218,8 +218,8 @@
   </footer>
 
   <a class="wa-float" data-wa="Hola, Espacio Brújula. Quiero agendar una sesión." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6z"/></svg></a>
-  <script src="plantilla.js?v=52" defer></script>
+  <script src="plantilla.js?v=53" defer></script>
   <script src="consulta.js?v=2" defer></script>
-  <script src="../analitica.js?v=1" defer></script>
+  <script src="../analitica.js?v=2" defer></script>
 </body>
 </html>
