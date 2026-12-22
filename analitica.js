@@ -8,8 +8,20 @@
 //   clic_cotizar       botón "Cotizar" del encabezado
 // La CSP de cada página ya permite www.googletagmanager.com y *.google-analytics.com. El aviso de privacidad lo menciona.
 (function () {
+  if (/[?&]vista=1/.test(location.search)) return;   // la demo incrustada en el inicio no cuenta como visita
+
+  // Cloudflare Web Analytics: visitas, sin cookies. No cuenta las pruebas en la computadora.
+  var CF_TOKEN = 'a15b742cc542480a85bcc8b276520f83';
+  if (CF_TOKEN && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    var cf = document.createElement('script');
+    cf.defer = true;
+    cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    cf.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
+    document.head.appendChild(cf);
+  }
+
   var GA_ID = '';
-  if (!GA_ID || /[?&]vista=1/.test(location.search)) return;   // la demo incrustada en el inicio no cuenta como visita
+  if (!GA_ID) return;
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
