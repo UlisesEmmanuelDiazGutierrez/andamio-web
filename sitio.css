@@ -358,3 +358,11 @@
 .metodo-grid .promises li { grid-template-columns: 40px 1fr; }
 .andamio-home .plan .plan-for { margin-bottom: 1rem; }
 .andamio-home .plan .plan-time { margin-top: auto; }
+
+/* Caso real */
+.caso-fila { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.caso-foto { display: block; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; }
+.caso-foto img { display: block; width: 100%; height: auto; }
+.caso-texto ul { display: grid; gap: .7rem; margin: 1rem 0 1.5rem; padding-left: 1.2rem; }
+@media (max-width: 800px) { .caso-fila { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .caso-foto { max-width: 260px; margin-inline: auto; } .caso-texto .btn { width: 100%; } }

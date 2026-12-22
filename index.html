@@ -28,7 +28,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=55">
-  <link rel="stylesheet" href="sitio.css?v=7">
+  <link rel="stylesheet" href="sitio.css?v=8">
 </head>
 <body class="andamio-home v2 con-fija">
   <a class="skip" href="#demos">Saltar a las demos</a>
@@ -181,6 +181,28 @@
         </div>
         <div class="diag-result" tabindex="-1" hidden></div>
       </form>
+    </section>
+
+    <!-- Caso real. Sin reseña: se agrega cuando la clienta mande la suya, con su permiso. -->
+    <section id="caso" class="caso">
+      <div class="section-head">
+        <h2>Una página que ya está en línea</h2>
+        <p>Colornauta es una imprenta de Guadalajara. Diseñamos y programamos su página.</p>
+      </div>
+      <div class="caso-fila">
+        <a class="caso-foto" href="https://colornauta.pages.dev/" target="_blank" rel="noopener">
+          <picture><source media="(max-width: 600px)" srcset="plantillas/img/caso-colornauta-celular.webp" width="390" height="780"><img src="plantillas/img/caso-colornauta.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Página de Colornauta, imprenta en Guadalajara (abre en otra pestaña)"></picture>
+        </a>
+        <div class="caso-texto">
+          <h3>Colornauta, imprenta</h3>
+          <ul>
+            <li>28 productos en cuatro categorías, con el pedido mínimo a la vista.</li>
+            <li>El cliente arma su pedido y lo manda por WhatsApp.</li>
+            <li>Formas de pago, preguntas y ubicación en la misma página.</li>
+          </ul>
+          <a class="btn" href="https://colornauta.pages.dev/" target="_blank" rel="noopener">Ver la página de Colornauta</a>
+        </div>
+      </div>
     </section>
 
     <!-- Precios -->
