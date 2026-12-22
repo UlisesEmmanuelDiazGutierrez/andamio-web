@@ -46,6 +46,7 @@ La tabla de arriba la hizo la sesión principal, sin subagentes. Después, explo
 | 22/12/2026 | `precios.html`, `preguntas.html` | Fuera "con un costo mensual fijo" y "según lo que agregues", que contradecían el mantenimiento opcional y el precio fijo | 12, 13 | revisor | desarrollador |
 | 22/12/2026 | `analitica.js` y generador | Medición de visitas de Cloudflare encendida, sin cookies. No cuenta la demo incrustada en el inicio ni las pruebas locales. No mide las páginas de Perla ni la demo dental | 44 | Uli dio el token | sesión principal |
 | 22/12/2026 | `index.html`, `<head>` | Etiqueta de verificación de Google Search Console | Pedido de Uli | Uli dio la etiqueta | sesión principal |
+| 22/12/2026 | `analitica.js`, `aviso-de-privacidad.html` | Google Analytics encendido: visitas, clics a WhatsApp, "La quiero", diagnóstico y cotizar. El aviso ya lo nombra como activo | 44 | Uli dio el ID | sesión principal |
 
 **Pruebas.** 41 vistas a 390 y a 1366 px, sin errores nuevos; las cuatro demos corregidas se abrieron en sus dos versiones. Las 20 páginas de Perla conservan texto, enlaces y alto (solo cambia el letrero de abierto o cerrado, por la hora). Página y demo de dentistas sin cambios.
 

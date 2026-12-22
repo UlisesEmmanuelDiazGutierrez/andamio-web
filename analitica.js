@@ -10,9 +10,11 @@
 (function () {
   if (/[?&]vista=1/.test(location.search)) return;   // la demo incrustada en el inicio no cuenta como visita
 
-  // Cloudflare Web Analytics: visitas, sin cookies. No cuenta las pruebas en la computadora.
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;   // las pruebas en la computadora tampoco
+
+  // Cloudflare Web Analytics: visitas, sin cookies.
   var CF_TOKEN = 'a15b742cc542480a85bcc8b276520f83';
-  if (CF_TOKEN && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  if (CF_TOKEN) {
     var cf = document.createElement('script');
     cf.defer = true;
     cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
@@ -20,14 +22,14 @@
     document.head.appendChild(cf);
   }
 
-  var GA_ID = '';
+  var GA_ID = 'G-ZP61P07GT3';
   if (!GA_ID) return;
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   gtag('js', new Date());
-  gtag('config', GA_ID, { anonymize_ip: true });
+  gtag('config', GA_ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
 
   function cargar() {
     var s = document.createElement('script');
