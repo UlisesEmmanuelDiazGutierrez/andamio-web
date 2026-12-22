@@ -366,3 +366,8 @@
 .caso-texto ul { display: grid; gap: .7rem; margin: 1rem 0 1.5rem; padding-left: 1.2rem; }
 @media (max-width: 800px) { .caso-fila { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .caso-foto { max-width: 260px; margin-inline: auto; } .caso-texto .btn { width: 100%; } }
+.caso-resena { margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; padding: clamp(1.25rem, 3vw, 2rem); background: #fff; border: 2px solid var(--ink); border-radius: 18px; }
+.caso-resena blockquote { margin: 0; }
+.caso-resena blockquote p { max-width: 70ch; font-size: 1.0625rem; line-height: 1.6; }
+.caso-resena figcaption { display: grid; gap: .2rem; margin-top: 1rem; }
+.caso-resena figcaption span { color: var(--ink-soft); font-size: .9375rem; }

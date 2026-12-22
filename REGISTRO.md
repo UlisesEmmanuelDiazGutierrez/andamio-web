@@ -141,7 +141,7 @@ Formato: fecha · archivo y sección · qué cambió · por qué (punto de la li
 | 22/12/2026 | Fase 6: demos y calculadora | "Ver la de $14,900" baja a la herramienta; la calculadora de gimnasio dice cuántos socios son | Pedido de Uli, fase 1 |
 | 22/12/2026 | Fase 6: SEO | 7 páginas más en `sitemap.xml`, enlaces sin `.html`, títulos nuevos, un solo H1 por página, `favicon.ico` y base `/` en `404.html` | Pedido de Uli, fase 1 |
 | 22/12/2026 | Páginas de Perla | No se editaron. Su HTML todavía trae "Quedan 3 de 5"; `ventas.js` lo cambia a "Quedan 5 lugares de 5" al abrir la página | Regla de no tocar páginas ajenas |
-| 22/12/2026 | Inicio: caso real | Colornauta (imprenta) con capturas, lo que hace su página y enlace | Es una página nuestra en línea. Va sin reseña hasta tener la de la clienta |
+| 22/12/2026 | Inicio: caso real | Colornauta (imprenta) con capturas, lo que hace su página y enlace | Es una página nuestra en línea. Lleva un extracto de su reseña, sin las frases de precio, y la nota de que el proyecto no se cobró |
 
 ## No hecho (y por qué)
 
