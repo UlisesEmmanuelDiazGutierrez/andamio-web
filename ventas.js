@@ -3,7 +3,7 @@
 
 // Precio de fundador. Al llegar tomados a 5 (o con activo en false) todo el sitio muestra solo el precio normal.
 // tomados y fecha se llenan desde la configuración del sitio; sin esos datos no se muestra cuántos lugares quedan.
-const FUNDADOR = { activo: true, lugares: 5, tomados: null, fecha: '' };
+const FUNDADOR = { activo: true, lugares: 5, tomados: 2, fecha: '22 de diciembre de 2026' };
 const PRECIOS = {
   Basica: { pagina: 5900, fundador: 4900 },     // con FUNDADOR.activo se cobra el de fundador
   Completa: { pagina: 14900, hasta: 24900 },    // el precio final depende de secciones y funciones
@@ -88,7 +88,7 @@ function bloquePrecioV2(paquete) {
   return partes;
 }
 const textoQuedan = () => (fundadorVigente() && FUNDADOR.tomados != null && FUNDADOR.fecha
-  ? `Quedan ${FUNDADOR.lugares - FUNDADOR.tomados} de ${FUNDADOR.lugares}, al ${FUNDADOR.fecha}.` : '');
+  ? `${FUNDADOR.lugares - FUNDADOR.tomados === 1 ? 'Queda' : 'Quedan'} ${FUNDADOR.lugares - FUNDADOR.tomados} de ${FUNDADOR.lugares}, al ${FUNDADOR.fecha}.` : '');
 const textoMantenimiento = (p) => `Mantenimiento opcional: ${pesos(V2[SUGERIDA[p]])} al mes. Con él, tu primer año suma ${pesos(totalAnoV2(p))}.`;
 
 function bloquePrecio(paquete) {

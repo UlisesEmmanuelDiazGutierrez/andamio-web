@@ -1153,3 +1153,16 @@ main > .report-sec {
 .temporada { margin: .9rem 0 0; padding: .6rem .9rem; border-left: 4px solid #FFC93C; border-radius: 0 10px 10px 0; background: rgba(255, 201, 60, .16); color: var(--ink); font-size: 1rem; line-height: 1.45; max-width: 36rem; }
 .temporada strong { white-space: nowrap; }
 .dp-page .temporada { margin: 0 0 .8rem; font-size: .95rem; }
+
+/* Páginas de belleza, barbería y fonda: precios vigentes con los tres paquetes y mantenimientos (22/12/2026) */
+.dp-page:not(.v2) .pago-inicial { margin: .4rem 0; font-weight: 700; line-height: 1.35; }
+.dp-page:not(.v2) .price.price-doble { margin: 0 0 .6rem; font: 600 1.05rem/1.4 var(--body); letter-spacing: 0; font-variation-settings: normal; }
+.dp-page:not(.v2) .price-doble span { white-space: nowrap; }
+.dp-page:not(.v2) .policy-section .plans.policy-plans.planes-tres { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+.dp-page:not(.v2) .garantia-fecha { max-width: 46rem; margin: 1.75rem auto 0; padding: 1rem 1.2rem; border: 2px solid var(--ink); border-radius: 16px; background: #fff; color: var(--ink); }
+.dp-page:not(.v2) .garantia-fecha svg { display: none; }
+@media (max-width: 1000px) { .dp-page:not(.v2) .policy-section .plans.policy-plans.planes-tres { grid-template-columns: minmax(0, 1fr); max-width: 30rem; margin-inline: auto; } }
+.dp-page:not(.v2) .price-doble span:first-child { font: 800 2rem/1.1 var(--display); }
+.dp-page:not(.v2) .plan ul { align-content: start; }
+.dp-page:not(.v2) .founder-amount ~ .price-note { color: #fff; margin: .4rem 0 0; }
+.dp-page:not(.v2) .founder-amount ~ .btn { margin-top: 1.1rem; }

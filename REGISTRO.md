@@ -22,6 +22,12 @@ Se edita en la carpeta fuente y se genera. El número es el punto de la lista de
 | 22/12/2026 | `paquetes/*.pdf` | Regenerados: $10,300 y $31,400 el primer año; completa a precio fijo y sin agenda en línea | 9 |
 | 22/12/2026 | `sitemap.xml`, `robots.txt`, `_headers`, `security.txt` | Fecha, contacto sin correo personal y permisos sin la escena 3D | 40, 45 |
 | 22/12/2026 | `plantillas/img/capturas/`, `plantillas/img/mini/` | Capturas nuevas de las demos | 4, 24 |
+| 22/12/2026 | Todo el sitio | Quedan 3 de 5 lugares de fundador; garantía por atraso: $200 por día hábil o anticipo completo | Uli |
+| 22/12/2026 | `index.html`, `escena3d.js` | Escena 3D en Cómo trabajamos; menú de 20 negocios en la mini demo; sección "Tu cliente ya te está buscando"; dos preguntas nuevas | Uli |
+| 22/12/2026 | Páginas de giro, dentistas incluida | Contador, garantía y prueba de Google con una búsqueda del giro. Dentistas, sin `.html` | Uli |
+| 22/12/2026 | `llms.txt` | Precios, plazos y condiciones en texto para asistentes de IA | Uli |
+| 22/12/2026 | `plantillas/belleza-catalogo.html` y nueve de `plantillas/giros/` | Solo precios y condiciones: Pro, tres mantenimientos, fundador, garantía y preguntas. Fotos, encabezados y demos no cambian | Uli |
+| 22/12/2026 | `paquetes/*.pdf` | Garantía por atraso nueva | Uli |
 
 **Pruebas (22/12/2026).** Revisión automática a 390 y 1366 px de 41 vistas por ancho: sin desborde horizontal ni imágenes rotas. Las herramientas de las once demos responden sin errores. Las 20 páginas de Perla se compararon antes y después a los dos anchos: mismo texto, enlaces y alto.
 
@@ -143,6 +149,8 @@ Formato: fecha · archivo y sección · qué cambió · por qué (punto de la li
 - **PDF de paquetes**: siguen con los precios anteriores. `[PENDIENTE: regenerar con docs/paquetes-pdf/hacer_pdf.py]`, que no se publica.
 
 ## Sugerencias para Perla
+
+Los precios de sus páginas de venta ya se actualizaron el 22/12/2026 con permiso de Uli. Las sugerencias de precio de abajo quedan como historial.
 
 - `plantillas/gimnasio.html`: cambiar "Hermosillo" por una colonia de Guadalajara (por ejemplo, Providencia), para que coincida con el resto del sitio.
 - `plantillas/giros/*.html` y `belleza-catalogo.html`:

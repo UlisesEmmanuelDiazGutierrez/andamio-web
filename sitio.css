@@ -317,3 +317,67 @@
 .v2 .nav .btn-small { gap: .28em; }
 .v2 .btn { text-align: center; }
 @media (max-width: 1099px) { .v2 .planes-3 .plan-featured { padding-top: 2.6rem; } }
+
+/* ===== Ganchos: lugares de fundador, garantía de entrega y prueba de Google (22/12/2026) ===== */
+.lugares { display: flex; align-items: center; gap: .85rem; margin: 1.25rem 0 0; padding: .7rem 1rem; border-radius: 14px; background: #FFF3CC; color: var(--ink); line-height: 1.4; max-width: 38rem; }
+.lugares-puntos { flex: none; display: flex; gap: .3rem; }
+.lugares-puntos i { width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 50%; background: var(--signal); }
+.lugares-puntos i.tomado { background: var(--ink); }
+.hero-demo .lugares { order: 1; }
+.garantia-fecha { display: flex; align-items: flex-start; gap: .9rem; max-width: 46rem; margin: 2rem auto 0; padding: 1rem 1.2rem; border: 2px solid var(--ink); border-radius: 16px; background: #fff; color: var(--ink); line-height: 1.5; }
+.garantia-fecha svg { flex: none; width: 30px; height: 30px; fill: none; stroke: var(--cobalt); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.busca { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-top: 1.75rem; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 24px; background: #DDE3FF; color: var(--ink); }
+.busca h3 { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height: 1.15; }
+.busca-txt > p { margin: .6rem 0 1.1rem; }
+.busca label { display: block; margin-bottom: .45rem; font-weight: 700; }
+.busca-fila { display: flex; gap: .5rem; }
+.busca-fila input { flex: 1; min-width: 0; min-height: 48px; padding: 0 .9rem; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+.busca-fila .btn { flex: none; }
+.busca-ilus { padding: 1.1rem; border-radius: 18px; background: #fff; box-shadow: 0 24px 50px -34px rgba(20,27,61,.6); }
+.busca-barra { display: flex; align-items: center; gap: .6rem; margin: 0; padding: .55rem .9rem; border: 1px solid #c6cff3; border-radius: 999px; font-weight: 600; }
+.busca-barra span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.busca-barra svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--cobalt); stroke-width: 2.4; stroke-linecap: round; }
+.busca-ilus ol { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.busca-ilus li { padding: .6rem .8rem; border-radius: 12px; background: #EEF0F5; }
+.busca-ilus li b { display: block; font-size: 1rem; }
+.busca-ilus li i { display: block; width: 68%; height: 8px; margin-top: .4rem; border-radius: 4px; background: #CDD2E0; }
+.busca-ilus li.tu { border: 2px dashed var(--cobalt); background: #fff; color: var(--cobalt); }
+.busca-ilus li.tu i { background: #DDE3FF; }
+.busca-nota { grid-column: 1 / -1; margin: 0; font-size: 1rem; color: var(--ink-soft); }
+.dp-problema .busca { margin-top: 2rem; }
+.problema-v2 .para-que { border-top: 0; padding-top: 0; }
+@media (max-width: 860px) { .busca { grid-template-columns: minmax(0, 1fr); } }
+
+/* Menú para elegir el negocio en la mini demo */
+.prueba-select { position: relative; display: block; margin-bottom: 1rem; }
+.prueba-select select { width: 100%; min-height: 48px; padding: 0 2.8rem 0 .9rem; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 600; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.prueba-select::after { content: ""; position: absolute; right: 1.15rem; top: 50%; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+@media (max-width: 480px) { .prueba-fila, .busca-fila { flex-direction: column; } .prueba-fila input, .busca-fila input { flex: none; width: 100%; } .prueba-fila .btn, .busca-fila .btn { width: 100%; justify-content: center; } }
+
+/* Garantías en tres columnas y proceso con la escena 3D (escena3d.js) */
+.metodo-lista { margin-top: 1.75rem; }
+.metodo-lista h3, .proceso-v2 h3 { font-size: 1.5rem; margin: 0 0 1.1rem; }
+.metodo-lista .promises { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 0; }
+.metodo-lista .promises li { grid-column: auto; }
+.metodo-lista .promises h4 { font-size: 1.1rem; margin: 0; }
+.metodo-lista .promises p { margin: .3rem 0 0; }
+.proceso-v2 { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-top: clamp(2rem, 5vw, 3.5rem); }
+.proceso-v2 .steps { grid-template-columns: 1fr; gap: 1rem; margin: 0; }
+.proceso-v2 .steps li { padding-top: .8rem; }
+.proceso-v2 .steps h4 { font-size: 1.1rem; margin: 0 0 .2rem; }
+.hero-stage.proceso-3d {
+  position: relative; isolation: isolate; margin: 0; height: clamp(360px, 40vw, 540px); border-radius: clamp(18px, 2.7vw, 30px); overflow: hidden; border: 1px solid #ccd5ff;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(253,253,255,.98), rgba(235,238,255,.1) 67%),
+    linear-gradient(rgba(64,83,180,.07) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(90deg, rgba(64,83,180,.07) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(145deg, #f8f9ff, #e1e7ff);
+}
+.proceso-3d #stack3d { cursor: default; }
+.proceso-3d .stage-label { font-size: 1rem; }
+.proceso-3d .stage-capas span { font-size: .95rem; }
+@media (max-width: 900px) { .metodo-lista .promises { grid-template-columns: repeat(2, minmax(0, 1fr)); } .proceso-v2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 799px) { .hero-stage.proceso-3d { height: clamp(290px, 74vw, 380px); } .proceso-3d .stage-capas { flex-wrap: wrap; } .proceso-3d .stage-capas span { font-size: .85rem; } }
+@media (max-width: 600px) { .metodo-lista .promises { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 901px) { .proceso-v2 { align-items: start; } .hero-stage.proceso-3d { position: sticky; top: 6.5rem; } }
+@media (max-width: 799px) { .proceso-3d .stage-fallback { padding-top: 1.6rem; } .hero-stage.proceso-3d { height: clamp(320px, 84vw, 400px); } }

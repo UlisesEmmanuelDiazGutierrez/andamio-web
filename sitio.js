@@ -23,26 +23,59 @@
   new IntersectionObserver(function (es) { barra.classList.toggle('apartada', es[0].isIntersecting); }).observe(heroe);
 })();
 
-// Portada: al escribir el nombre, el teléfono carga la demo con ese nombre
+// Portada: se elige el giro y se escribe el nombre; el teléfono enseña esa demo con ese nombre
 (function () {
   var form = document.getElementById('prueba'), tel = document.querySelector('[data-prueba-tel]');
   if (!form || !tel) return;
-  var campo = form.elements.negocio, espera, marco;
+  var campo = form.elements.negocio, giro = form.elements.giro, foto = tel.querySelector('img');
+  var nota = document.querySelector('[data-prueba-nombre]'), espera, marco, marcoGiro;
+  var EJEMPLOS = { gimnasio: 'Gimnasio Zapopan', nutriologo: 'Nutrición Providencia', 'consultorio-dental': 'Dental Chapalita', psicologo: 'Consultorio Americana',
+    veterinaria: 'Veterinaria Huellas', estetica: 'Estética Lupita', barberia: 'Barbería Don Memo', unas: 'Uñas by Karla', pestanas: 'Pestañas Mariana',
+    cabello: 'Salón Andares', coloracion: 'Color Studio', 'extensiones-cabello': 'Extensiones Sofía', maquillaje: 'Maquillaje Regina', restaurante: 'Tacos Don Beto',
+    'salon-eventos': 'Jardín Los Arcos', academia: 'Academia Tapatía', inmobiliaria: 'Casas Minerva', 'despacho-contable': 'Despacho Ramírez',
+    constructora: 'Construcciones Díaz', 'taller-mecanico': 'Taller El Güero' };
   function nombre() { return campo.value.replace(/\s+/g, ' ').trim(); }
+  function quitarMarco() { if (marco) marco.remove(); marco = null; tel.classList.remove('viva'); }
   function cargar() {
     var n = nombre();
-    if (!n) return;
-    if (marco && marco.contentDocument && marco.contentDocument.querySelector('[data-negocio]')) {
-      marco.contentDocument.querySelectorAll('body [data-negocio]').forEach(function (e) { e.textContent = n; });
+    if (!n) { quitarMarco(); return; }
+    if (marco && marcoGiro === giro.value) {
+      if (marco.contentDocument) marco.contentDocument.querySelectorAll('body [data-negocio]').forEach(function (e) { e.textContent = n; });
       return;
     }
-    if (marco) return;
-    marco = document.createElement('iframe');
-    marco.title = 'Demo de gimnasio con el nombre de tu negocio';
-    marco.tabIndex = -1;
-    marco.src = form.action + '?paquete=completa&vista=1&negocio=' + encodeURIComponent(n);
-    marco.addEventListener('load', function () { cargar(); tel.classList.add('viva'); });
-    tel.append(marco);
+    quitarMarco();
+    var nuevo = document.createElement('iframe');
+    marco = nuevo; marcoGiro = giro.value;
+    nuevo.title = 'Demo con el nombre de tu negocio';
+    nuevo.tabIndex = -1;
+    nuevo.src = form.action + '?paquete=completa&vista=1&negocio=' + encodeURIComponent(n);
+    nuevo.addEventListener('load', function () { if (marco !== nuevo) return; var barra = nuevo.contentDocument && nuevo.contentDocument.querySelector('.demo-bar'); if (barra) barra.hidden = true; cargar(); tel.classList.add('viva'); });
+    tel.append(nuevo);
   }
+  function elegir() {
+    var g = giro.value, texto = giro.options[giro.selectedIndex].text;
+    form.action = 'plantillas/' + g + '.html';
+    campo.placeholder = 'Ej. ' + (EJEMPLOS[g] || 'Tu negocio');
+    foto.src = 'plantillas/img/capturas/' + g + '-celular.webp?v=2';
+    foto.alt = 'Demo de página para ' + texto.toLowerCase() + ' vista en un celular';
+    if (nota) nota.textContent = 'Demo de ' + texto.toLowerCase() + '.';
+    cargar();
+  }
+  giro.addEventListener('change', elegir);
   campo.addEventListener('input', function () { clearTimeout(espera); espera = setTimeout(cargar, 350); });
+  // Al volver con "atrás", el navegador puede traer otro giro ya elegido
+  addEventListener('pageshow', function () { if (giro.value !== 'gimnasio' || nombre()) elegir(); });
 })();
+
+// Prueba "¿apareces tú o tu competencia?": abre Google con lo que escribió el visitante
+document.querySelectorAll('[data-busca]').forEach(function (form) {
+  var campo = form.elements.q, ir = form.querySelector('[data-busca-ir]'), eco = form.querySelector('[data-busca-eco]');
+  function pintar() {
+    var q = campo.value.trim();
+    ir.href = 'https://www.google.com/search?q=' + encodeURIComponent(q || campo.defaultValue);
+    if (eco) eco.textContent = q || campo.defaultValue;
+  }
+  campo.addEventListener('input', pintar);
+  form.addEventListener('submit', function (e) { e.preventDefault(); pintar(); ir.click(); });
+  pintar();
+});

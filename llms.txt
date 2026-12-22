@@ -1,0 +1,46 @@
+# Andamio Estudio
+
+> Estudio de tres personas en Guadalajara, Jalisco, México. Hace páginas web por giro para negocios pequeños: página, Google Maps y WhatsApp trabajando juntos. Atiende en todo México, en español.
+
+Precios en pesos mexicanos, sin IVA. Con factura se suma el 16%.
+
+## Paquetes
+- Página básica: $4,900. Una página con servicios, precios, mapa, horario y WhatsApp. Entrega en 7 días hábiles. Precio de fundador para nuestros primeros 5 clientes. A partir del 6, $5,900. A cambio, nos dejas mostrar tu página como ejemplo. Quedan 3 de 5, al 22 de diciembre de 2026.
+- Página completa: $14,900. Varias secciones y la herramienta del giro (horario, cotizador, calculadora). Entrega desde 14 días hábiles.
+- Página Pro: $25,000. Todo lo de la completa, más agenda o reservas en línea.
+- Tiendas en línea y apps: se cotizan aparte.
+
+## Mantenimiento opcional, por mes
+- En línea: $450. Dominio, hosting, SSL y copias de seguridad.
+- Al día: $1,500. Además, cambios de contenido, perfil de Google al día y reporte mensual.
+- Con Promoción: $3,000. Además, publicaciones o anuncios según lo acordado.
+
+## Condiciones
+- Se paga 50% para empezar y 50% al entregar.
+- Se prueba una demo con el nombre del negocio antes de pagar. Es gratis.
+- Los plazos corren desde el anticipo y el material completo.
+- Si no se entrega en la fecha del contrato por causa de Andamio, el cliente escoge: $200 de descuento por cada día hábil de atraso o la devolución completa del anticipo.
+- El dominio queda a nombre del cliente. Al terminar de pagar, los archivos son suyos.
+
+## Páginas
+- [Inicio](https://andamio-estudio.pages.dev/)
+- [Precios](https://andamio-estudio.pages.dev/precios)
+- [Preguntas frecuentes](https://andamio-estudio.pages.dev/preguntas)
+- [Nosotros y contacto](https://andamio-estudio.pages.dev/nosotros)
+- [Todos los giros](https://andamio-estudio.pages.dev/plantillas/)
+- [Nutriólogos](https://andamio-estudio.pages.dev/nutriologos/)
+- [Psicólogos](https://andamio-estudio.pages.dev/psicologos/)
+- [Dentistas](https://andamio-estudio.pages.dev/consultorios-dentales)
+- [Gimnasios](https://andamio-estudio.pages.dev/plantillas/giros/gimnasio)
+- [Escuelas y academias](https://andamio-estudio.pages.dev/plantillas/giros/academia)
+- [Salones de eventos](https://andamio-estudio.pages.dev/plantillas/giros/salon-eventos)
+- [Despachos contables o legales](https://andamio-estudio.pages.dev/plantillas/giros/despacho-contable)
+- [Inmobiliarias](https://andamio-estudio.pages.dev/plantillas/giros/inmobiliaria)
+- [Construcción y remodelación](https://andamio-estudio.pages.dev/plantillas/giros/constructora)
+- [Veterinarias](https://andamio-estudio.pages.dev/plantillas/giros/veterinaria)
+- [Talleres mecánicos](https://andamio-estudio.pages.dev/plantillas/giros/taller-mecanico)
+
+## Contacto
+- WhatsApp: https://wa.me/523329192239
+
+Los negocios, precios y reseñas de las demos en /plantillas/ son de ejemplo; no son clientes ni precios de Andamio.
