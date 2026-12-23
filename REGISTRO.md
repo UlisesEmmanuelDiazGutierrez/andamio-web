@@ -145,6 +145,10 @@ Formato: fecha · archivo y sección · qué cambió · por qué (punto de la li
 | 22/12/2026 | Páginas de venta de Perla | Lugares de fundador, garantía y versión de `ventas.js` y `styles.css` al día en el HTML, con `precios_perla.py` | Autorizado por Uli; el HTML decía "Quedan 3 de 5" |
 | 22/12/2026 | Precios: Al día | Dice visitas y toques al botón de WhatsApp, no mensajes recibidos | Es lo que mide el reporte |
 | 22/12/2026 | Nosotros y precios | Quién contesta WhatsApp, trabajo a distancia y cómo se paga el dominio, sin cifra | Uli lo dejó a criterio; el precio del dominio varía mucho entre empresas |
+| 22/12/2026 | `consultorios-medicos.html` | Página de venta para médicos y consultorios, con ilustración y sin demo | Pedido de Uli, fase 2. No hay demo médica y no se usa la dental |
+| 22/12/2026 | `guias/` | Índice y tres guías: costo, cotización y Google Maps. Los pasos de Maps se cotejaron con la ayuda oficial de Google | Pedido de Uli, fase 2 |
+| 22/12/2026 | Precios | La lista de la cotización pasó a su guía; quedaron dos enlaces en `#cotizacion` | Pedido de Uli, fase 2 |
+| 22/12/2026 | Enlaces | Guías en los pies, enlaces en precios y en las preguntas del inicio, Médicos en giros, sitemap (33 direcciones), `llms.txt`, `/medicos` y `/doctores` | Pedido de Uli, fase 2 |
 
 ## No hecho (y por qué)
 

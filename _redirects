@@ -4,6 +4,8 @@
 # Nutriólogos y psicólogos ya tienen carpeta propia: /nutriologos/ y /psicologos/.
 /gimnasios            /plantillas/giros/gimnasio            301
 /dentistas            /consultorios-dentales                301
+/medicos              /consultorios-medicos                 301
+/doctores             /consultorios-medicos                 301
 /esteticas            /plantillas/belleza-catalogo          301
 /barberias            /plantillas/giros/barberia            301
 /restaurantes         /plantillas/giros/restaurante         301
