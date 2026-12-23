@@ -144,6 +144,7 @@ Formato: fecha · archivo y sección · qué cambió · por qué (punto de la li
 | 22/12/2026 | Inicio: caso real | Colornauta (imprenta) con capturas, lo que hace su página y enlace | Es una página nuestra en línea. Lleva un extracto de su reseña, sin las frases de precio, y la nota de que el proyecto no se cobró |
 | 22/12/2026 | Páginas de venta de Perla | Lugares de fundador, garantía y versión de `ventas.js` y `styles.css` al día en el HTML, con `precios_perla.py` | Autorizado por Uli; el HTML decía "Quedan 3 de 5" |
 | 22/12/2026 | Precios: Al día | Dice visitas y toques al botón de WhatsApp, no mensajes recibidos | Es lo que mide el reporte |
+| 22/12/2026 | Nosotros y precios | Quién contesta WhatsApp, trabajo a distancia y cómo se paga el dominio, sin cifra | Uli lo dejó a criterio; el precio del dominio varía mucho entre empresas |
 
 ## No hecho (y por qué)
 
