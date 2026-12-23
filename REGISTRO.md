@@ -149,6 +149,7 @@ Formato: fecha · archivo y sección · qué cambió · por qué (punto de la li
 | 22/12/2026 | `guias/` | Índice y tres guías: costo, cotización y Google Maps. Los pasos de Maps se cotejaron con la ayuda oficial de Google | Pedido de Uli, fase 2 |
 | 22/12/2026 | Precios | La lista de la cotización pasó a su guía; quedaron dos enlaces en `#cotizacion` | Pedido de Uli, fase 2 |
 | 22/12/2026 | Enlaces | Guías en los pies, enlaces en precios y en las preguntas del inicio, Médicos en giros, sitemap (33 direcciones), `llms.txt`, `/medicos` y `/doctores` | Pedido de Uli, fase 2 |
+| 23/12/2026 | `muestras/` (nuevo) y `_headers` | Diez muestras de la página básica para consultorios. Datos de su ficha pública de Google Maps; fotos de ejemplo; precios, cédula y reseñas como espacios por llenar; no se indexan ni van en el sitemap ni se enlazan desde el sitio | Pedido de Uli. Si alguien pide quitar la suya, se borran su `.html` y su imagen en `muestras/img/` |
 
 ## No hecho (y por qué)
 

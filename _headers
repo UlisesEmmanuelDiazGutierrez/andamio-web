@@ -11,3 +11,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
+
+# Muestras: que no salgan en buscadores (también lo dice cada página).
+/muestras/*
+  X-Robots-Tag: noindex, nofollow
